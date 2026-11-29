@@ -61,6 +61,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/SpectoLabs/hoverfly","path":"github.com/SpectoLabs/hoverfly"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/StacklokLabs/mkp","path":"github.com/StacklokLabs/mkp"}
 {"checked_at":"2026-11-19T16:11:12Z","module":"github.com/StacklokLabs/sqlite-mcp","path":"github.com/StacklokLabs/sqlite-mcp"}
+{"checked_at":"2026-11-29T15:58:40Z","module":"github.com/StevenWeathers/thunderdome-planning-poker","path":"github.com/StevenWeathers/thunderdome-planning-poker"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/TecharoHQ/anubis","path":"github.com/TecharoHQ/anubis"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Tencent/WeKnora","path":"github.com/Tencent/WeKnora"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ThalesGroup/crypto11","path":"github.com/ThalesGroup/crypto11"}
@@ -789,6 +790,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-git/go-git/v5","path":"github.com/go-git/go-git/v5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-git/go-git/v6","path":"github.com/go-git/go-git/v6"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-gitea/gitea","path":"github.com/go-gitea/gitea"}
+{"checked_at":"2026-11-29T15:58:40Z","module":"github.com/go-gost/gosocks5","path":"github.com/go-gost/gosocks5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-jose/go-jose/v3","path":"github.com/go-jose/go-jose/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-jose/go-jose/v4","path":"github.com/go-jose/go-jose/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/jsonpointer","path":"github.com/go-openapi/jsonpointer"}
@@ -908,6 +910,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jkroepke/openvpn-auth-oauth2","path":"github.com/jkroepke/openvpn-auth-oauth2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jlaffaye/ftp","path":"github.com/jlaffaye/ftp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jmpsec/osctrl","path":"github.com/jmpsec/osctrl/cmd/admin"}
+{"checked_at":"2026-11-29T15:58:40Z","module":"github.com/johnkerl/miller/v6","path":"github.com/johnkerl/miller/v6"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jon4hz/jellysweep","path":"github.com/jon4hz/jellysweep"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jon4hz/jellysweep","path":"github.com/jon4hz/jellysweep/api"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/jon4hz/jellysweep","path":"github.com/jon4hz/jellysweep/cache"}
@@ -1250,6 +1253,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/trufflesecurity/trufflehog/v3","path":"github.com/trufflesecurity/trufflehog/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tursodatabase/turso-cli","path":"github.com/tursodatabase/turso-cli"}
 {"checked_at":"2026-11-24T18:20:50Z","module":"github.com/tus/tusd/v2","path":"github.com/tus/tusd/v2"}
+{"checked_at":"2026-11-29T15:58:40Z","module":"github.com/ulikunitz/xz","path":"github.com/ulikunitz/xz"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ulikunitz/xz","path":"github.com/ulikunitz/xz/lzma"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ultravioletrs/cocos","path":"github.com/ultravioletrs/cocos"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/umputun/remark42","path":"github.com/umputun/remark42"}
