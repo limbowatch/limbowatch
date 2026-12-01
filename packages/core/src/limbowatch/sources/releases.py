@@ -57,6 +57,9 @@ class Feed:
     releases: list[Release]
     complete: bool  # reached `since`; False if a page failed or the page cap was hit
     cursor: str | None = None  # where the next run starts (the feed's own position when it has one)
+    # Stopped at the page cap, every page read: the cursor still moves on, or a newest-first feed would read the cap
+    # every run without ever reaching its old position (npm, stuck from 2026-11-11 to 12-01, F-234)
+    capped: bool = False
 
     @property
     def newest(self) -> datetime | None:
@@ -80,9 +83,9 @@ async def ecosystems(
     out: list[Release] = []
     floor = since - overlap
 
-    def done(complete: bool) -> Feed:
+    def done(complete: bool, capped: bool = False) -> Feed:
         newest = max((r.published_at for r in out), default=since)
-        return Feed(registry, out, complete, max(newest, since).isoformat().replace("+00:00", "Z"))
+        return Feed(registry, out, complete, max(newest, since).isoformat().replace("+00:00", "Z"), capped)
 
     for page in range(1, max_pages + 1):
         url = (f"{ECOSYSTEMS_API}/{quote(registry)}/packages?sort=latest_release_published_at&order=desc"
@@ -100,7 +103,7 @@ async def ecosystems(
                                p.get("dependent_repos_count")))  # fmt: skip
         if len(r.body) < 1000:
             return done(True)
-    return done(False)
+    return done(False, capped=True)
 
 
 async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> Feed:
@@ -125,7 +128,7 @@ async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> F
             out.append(Release("proxy.golang.org", path, go_repo(path), when))
         if len(lines) < 2000:
             return Feed("proxy.golang.org", out, True, cursor.isoformat().replace("+00:00", "Z"))
-    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"))
+    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"), capped=True)
 
 
 async def packagist(http: HttpClient, since: datetime) -> Feed:

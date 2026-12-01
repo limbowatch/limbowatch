@@ -3650,7 +3650,7 @@ Answered:
 - **Sources:** https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow ; https://docs.github.com/en/actions/concepts/security/github_token ; https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions ; https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions
 
 ### F-231
-- **Date:** 2026-11-24 · **Status:** confirmed (direct observation) for the OSV listing; tentative for the time split (estimated, not measured per step)
+- **Date:** 2026-11-24 · **Status:** confirmed (direct observation) for the OSV listing; time split superseded by [F-234](#f-234) (measured per step: release feeds, not OSV, were the largest)
 - **Question:** The daily `tracker` run takes 19–28 minutes, and its Track step takes almost all of that. Where does the time go, and what can be cut without lowering coverage?
 - **Method:**
   - `gh run view --log` for tracker run 45238040225 (2026-11-23) and site runs 45364740750 and 45242560706; per-step times from `gh run view --json jobs`.
@@ -3696,6 +3696,25 @@ Answered:
 - **Caveats:** One PR.
 - **Implication:** With GITHUB_TOKEN, every Dependabot uv PR needs a manual approval before its CI shows, and the dispatched ci adds nothing. The workflow now pushes with a GitHub App installation token kept in Dependabot secrets (LIMBOWATCH_BOT_CLIENT_ID, LIMBOWATCH_BOT_PRIVATE_KEY) and no longer dispatches ci. ci.yml dropped its `workflow_dispatch` trigger. Untested until the App exists and the next Dependabot uv PR arrives.
 - **Sources:** GitHub REST API (actions runs, approve); https://github.com/limbowatch/limbowatch/pull/6 ; https://docs.github.com/en/rest/actions/workflow-runs#approve-a-workflow-run-for-a-fork-pull-request
+
+### F-234
+- **Date:** 2026-12-01 · **Status:** confirmed (direct observation)
+- **Question:** With per-step times recorded since F-231, where does the daily tracker run's time go now, and why?
+- **Method:**
+  - `RunReport.phases` and `releases` from `state/runs.jsonl` on `tracker-data`: the 7 scheduled runs 2026-11-24 to 11-30 (after 4595aca).
+  - The `releases:npmjs.org` cursor in `state/cursors.jsonl` at each `tracker-data` commit back to 2026-11-07.
+  - Pages 1, 30 and 60 of `GET https://packages.ecosyste.ms/api/v1/registries/npmjs.org/packages?sort=latest_release_published_at&order=desc&per_page=1000&page=N`, 2026-12-01 10:13 UTC, with the tracker's User-Agent.
+- **Result:**
+  - **Per step (s), 7 runs:** collect_releases 342–1,193 (median 794); poll 266–340; assess 36–81 (OSV now one download, F-231); resolve_git_tags 31–96; sync_cve_delta 6–47; sync_reviewed 6; checkpoint 5; go modules 1–3. Totals 794–1,609 s.
+  - **The npm release cursor has been stuck at 2026-11-11T11:52:17Z since the 2026-11-12 run.** Every run since has read the 60-page cap (60,000 releases), reported `complete: false`, and so left the cursor where it was. The feed is newest first, so a run can never reach an older cursor once more than 60 pages separate it from the newest release: it read all 60 pages every day.
+  - **Each npm page took 9.5 s (page 1), 18.2 s (page 30) and 26.1 s (page 60)**, 5.0–5.6 MB each, slower the deeper the page. 1,000 packages span about 1.2 hours (page 1: 10:11 to 09:15 UTC); 60 pages reached back to 2026-11-27 17:43, about 3.6 days. A day's npm releases are about 20 pages, 25 with the 6-hour overlap.
+  - **ecosyste.ms refuses a default client User-Agent:** `429` with "Default HTTP client User-Agent blocked", `x-ratelimit-limit: 5000`, tier anonymous. The tracker's own User-Agent gets 200.
+- **Caveats:** the page times are one request each, from a laptop. The step times don't split the release feeds, which run side by side, so how much of `collect_releases` is npm and how much is Maven (7,387 requests at 4 at a time) isn't measured yet.
+- **Implication:**
+  - A feed that stops at its page cap (`Feed.capped`) now moves its cursor to the newest release it saw, like a complete one. A feed whose page failed still keeps its place. Releases older than the cap's reach are missed either way and fall back to the routine schedule; the report says `capped: true`.
+  - npm should drop from 60 pages to about 25 a run. At the page times above, that's roughly 15 minutes of pages down to about 5.
+  - Each release feed's seconds are now in `releases.<feed>.seconds`, to measure npm against Maven.
+- **Sources:** `tracker-data` state; ecosyste.ms packages API.
 
 ## Archive
 

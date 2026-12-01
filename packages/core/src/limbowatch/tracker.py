@@ -11,7 +11,7 @@ import asyncio
 import logging
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -531,14 +531,23 @@ class Tracker:
             }  # fmt: skip
             return poll.feed
 
+        seconds: dict[str, int] = {}  # per feed: they run side by side, so the slowest sets the step's time (F-234)
+
+        async def timed(source: str, feed: Awaitable[releases.Feed]) -> releases.Feed:
+            t = time.monotonic()
+            try:
+                return await feed
+            finally:
+                seconds[source] = round(time.monotonic() - t)
+
         feeds = await asyncio.gather(
             *(
-                releases.ecosystems(self.http, reg, since(reg), releases.ECOSYSTEMS_OVERLAP)
+                timed(reg, releases.ecosystems(self.http, reg, since(reg), releases.ECOSYSTEMS_OVERLAP))
                 for reg in releases.ECOSYSTEMS_REGISTRIES
             ),
-            releases.go_index(self.http, since("proxy.golang.org")),
-            releases.packagist(self.http, since("packagist.org")),
-            *([maven()] if maven_due else []),
+            timed("proxy.golang.org", releases.go_index(self.http, since("proxy.golang.org"))),
+            timed("packagist.org", releases.packagist(self.http, since("packagist.org"))),
+            *([timed("maven-central", maven())] if maven_due else []),
             return_exceptions=True,
         )
         with self.store.session() as s:
@@ -574,9 +583,11 @@ class Tracker:
             report.releases[feed.source] = {
                 "releases": len(feed.releases), "watched": len(hit) - len(new), "added": added,
                 "complete": feed.complete, "newest": _iso(feed.newest),  # a stale "newest" means the feed lags
+                "capped": feed.capped, "seconds": seconds.get(feed.source),
             }  # fmt: skip
-            # A complete feed moves on to its own position (now for Packagist); a partial one keeps its place
-            if feed.complete:
+            # A complete feed moves on to its own position (now for Packagist). One that failed keeps its place; one
+            # that stopped at its page cap moves on too: newest first, it would never get back to the old place (F-234)
+            if feed.complete or feed.capped:
                 self.store.set_cursor(f"releases:{feed.source}", feed.cursor or _iso(now) or "")
         log.info("releases collected", extra={"feeds": report.releases})
 

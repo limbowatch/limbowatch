@@ -54,6 +54,37 @@ async def test_ecosystems_feed_stops_at_since(no_sleep: Any) -> None:
     assert feed.cursor == iso(NOW - timedelta(minutes=5))  # the newest release seen, not the time of the run
 
 
+async def test_a_feed_at_its_page_cap_moves_its_cursor_on(no_sleep: Any) -> None:
+    """Newest first, a feed that stops at its page cap can never get back to an older cursor: kept, it made every
+    npm run read all 60 pages for three weeks (F-234). A capped feed moves on and says it was capped; one whose page
+    failed keeps its place."""
+    old = NOW - timedelta(days=20)
+    full = [{"name": f"p{i}", "latest_release_published_at": iso(NOW - timedelta(minutes=i)), "repository_url": None}
+            for i in range(1000)]  # fmt: skip
+    store = Store()
+    store.set_cursor("releases:npmjs.org", iso(old))
+    store.set_cursor("releases:pypi.org", iso(old))
+    with respx.mock() as router:
+        router.get(url__startswith=releases.ECOSYSTEMS_API + "/npmjs.org").mock(
+            return_value=httpx.Response(200, json=full)
+        )
+        router.get(url__startswith=releases.ECOSYSTEMS_API + "/pypi.org").mock(return_value=httpx.Response(500))
+        router.get(url__startswith=releases.ECOSYSTEMS_API).mock(return_value=httpx.Response(200, json=[]))
+        router.get(url__startswith=releases.GO_INDEX).mock(return_value=httpx.Response(200, text=""))
+        no_changes = httpx.Response(200, json={"actions": []})
+        router.get(url__startswith=releases.PACKAGIST_CHANGES).mock(return_value=no_changes)
+        async with HttpClient(sleep=no_sleep) as http:
+            feed = await releases.ecosystems(http, "npmjs.org", old, max_pages=2)
+            report = RunReport(started_at=iso(NOW))
+            await Tracker(store, http, TrackerConfig(releases=True)).collect_releases(report)
+    assert (feed.complete, feed.capped, len(feed.releases)) == (False, True, 2000)
+    npm = report.releases["npmjs.org"]
+    assert (npm["complete"], npm["capped"], npm["releases"]) == (False, True, 60_000)
+    assert store.cursor("releases:npmjs.org") == iso(NOW)  # the newest release seen
+    assert (report.releases["pypi.org"]["capped"], store.cursor("releases:pypi.org")) == (False, iso(old))
+    assert all(isinstance(f["seconds"], int) for f in report.releases.values() if "seconds" in f)
+
+
 async def test_a_lagging_ecosystems_feed_is_not_skipped_past(no_sleep: Any) -> None:
     """ecosyste.ms lists some releases late (F-105): the cursor stays at the feed's newest release, never moves
     back, and the next run re-reads an overlap before it."""
@@ -128,7 +159,7 @@ async def test_tracker_marks_released_repos_and_adds_popular_ones(no_sleep: Any,
     assert "me/toy" not in rows  # 3 dependents: not added
     assert report.releases["npmjs.org"] == {
         "releases": 3, "watched": 1, "added": 0 if only_seeds else 1, "complete": True,
-        "newest": iso(rel.replace(microsecond=0)),
+        "newest": iso(rel.replace(microsecond=0)), "capped": False, "seconds": 0,
     }  # fmt: skip
     assert report.releases["proxy.golang.org"]["complete"] is False  # a failing feed is reported, not silent
     assert store.cursor("releases:npmjs.org") and store.cursor("releases:proxy.golang.org") is None
