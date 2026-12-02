@@ -76,6 +76,17 @@ def test_unclear_ranges_are_possible_findings_never_passes() -> None:
     assert b.affected is None and "fixed version" in b.evidence
 
 
+def test_ranges_naming_commits_are_possible_findings() -> None:
+    ix = index(
+        rec("GHSA-5", "o/c", ("Go", "github.com/o/c", "<= 4b24f1e", None)),  # read as 4.0.0-b24f1e, it hit v1 (F-238)
+        rec("GHSA-6", "o/d", ("npm", "d", "*", "592ce1becb9b6824badc14a803bcd9268cbea382")),
+    )
+    [c] = match(dep("go", "github.com/o/c", "v1.0.5"), ix, None)
+    assert c.affected is None and "names a commit, not a release" in c.evidence
+    [d] = match(dep("npm", "d", "3.0.0"), ix, None)
+    assert d.affected is None and "fix is named as a commit" in d.evidence
+
+
 def test_go_packages_inside_a_module_and_major_versions() -> None:
     ix = index(
         rec("GHSA-5", "x/y", ("Go", "github.com/x/y/pkg/sub", "< 1.2.0", "1.2.0")),

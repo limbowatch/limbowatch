@@ -47,6 +47,7 @@ from limbowatch.versions import (
     affected,
     already_fixed,
     alternatives,
+    commit_note,
     dotdot_readings,
     fixed_versions,
     tag_for,
@@ -152,6 +153,8 @@ def by_version(version: str | None, p: AdvisoryPackage) -> tuple[bool | None, st
             hit = verdicts.pop() if len(verdicts) == 1 and None not in verdicts else None
         if hit is False:
             return False, ""
+        if note := commit_note(version, rng, patched):
+            return None, note
         if hit is None:
             return None, f"the advisory's range “{rng}” can't be evaluated exactly"
         if already_fixed(UPSTREAM, version, patched):

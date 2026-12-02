@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "packages/core/src/limbowatch/publish/**"
+      - "packages/core/src/limbowatch/versions.py"  # converts every range the feed publishes
       - "packages/cli/src/limbowatch_cli/**"
       - "brand/assets/**"
       - "docs/screenshots/**"

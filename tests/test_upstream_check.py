@@ -207,6 +207,14 @@ def test_pin_by_tag_and_version() -> None:
     assert uc.by_version("8.10.0", _pkg("< 8.11.0", "8.11.0"))[0] is True
 
 
+def test_upstream_ranges_naming_commits_are_possible() -> None:
+    hit, why = uc.by_version("3.0.0", _pkg("< 28924c0644fdcf6eda6c32ab55e4c89e06a3bfaf", None))
+    assert hit is None and "names a commit" in why  # F-238
+    hit, why = uc.by_version("3.1.0", _pkg(">= 3.0.0", "1aa4c7690892fb458d2c61ff86739f368e34769d"))
+    assert hit is None and "fix is named as a commit" in why
+    assert uc.by_version("2.9.0", _pkg(">= 3.0.0", "1aa4c7690892fb458d2c61ff86739f368e34769d"))[0] is False
+
+
 def _cand(gid: str, *pkgs: AdvisoryPackage, cves: tuple[str, ...] = ()) -> Candidate:
     adv = RepoAdvisory(ghsa_id=gid, repo="o/x", state="published", packages=pkgs, html_url=f"https://x/{gid}")
     return Candidate(adv, CveLabel.NONE, cves, "feed")

@@ -1,5 +1,15 @@
 import pytest
-from limbowatch.versions import affected, already_fixed, go_relation, osv_ranges
+from limbowatch.versions import (
+    UPSTREAM,
+    affected,
+    already_fixed,
+    alternatives,
+    commit_note,
+    fixed_versions,
+    go_relation,
+    names_commit,
+    osv_ranges,
+)
 
 # Ranges as maintainers actually wrote them (FINDINGS F-030, F-044)
 CASES = [
@@ -304,3 +314,40 @@ def test_several_upper_bounds_are_one_per_release_line() -> None:
     assert osv_ranges("go", "<= 2.11.15, <= 2.12.6", "2.12.0, 2.12.7") is None
     assert osv_ranges("npm", "=< 2.11.15, =< 2.12.6", "2.11.15, 2.12.6") is None
     assert osv_ranges("npm", "<= 3.4.0, <= 2.11.5", "3.5.0, 2.11.6") is not None  # FreeRDP: a new major's fix
+
+
+# Ranges and fixes maintainers entered as commits (F-238): version parsers read "4b24f1e" as 4.0.0-b24f1e
+COMMIT_RANGES = [
+    ("go", "<= 4b24f1e", None),
+    ("actions", "< 585c6a591440cd39f92374230ac5d65d7dd23d6a", "585c6a591440cd39f92374230ac5d65d7dd23d6a"),
+    ("maven", "< 36a1107de6a77f8353dd0aa14690aa3c7c3550ef", ">= 36a1107de6a77f8353dd0aa14690aa3c7c3550ef"),
+    ("other", ">= cbbd829, < 4d3e5d7", "4d3e5d7"),
+    ("other", "1f25f6ae91088627103f1e3b6da76fa78e78ff8d1f25f6ae91088627103f1e3b6da76fa78e78ff8d~1", None),  # commit~1
+    ("discourse", "<= 9543d188", "> 9543d188"),
+]
+
+
+@pytest.mark.parametrize(("eco", "rng", "fix"), COMMIT_RANGES)
+def test_a_range_naming_a_commit_is_never_compared(eco: str, rng: str, fix: str | None) -> None:
+    assert alternatives(eco, rng) is None and names_commit(rng)
+    for v in ("0.0.1", "1.99.0", "5.0.0"):
+        assert affected(eco, v, rng) is None
+    assert osv_ranges(eco, rng, fix) is None and osv_ranges(UPSTREAM, rng, fix) is None
+    assert "names a commit" in (commit_note("1.0.0", rng, fix) or "")
+
+
+def test_a_fix_naming_a_commit_isnt_a_fixed_version() -> None:
+    sha = "592ce1becb9b6824badc14a803bcd9268cbea382"
+    assert fixed_versions(sha) is None and fixed_versions(f">= {sha}") is None
+    assert already_fixed("actions", "600.0.0", sha) is None
+    assert fixed_versions("20240101") == ["20240101"]  # digits only: a version
+    assert affected("pip", "2024.1", "<= 2024.1") is True and commit_note("2024.1", "<= 2024.1", sha) is None
+    note = commit_note("3.1.0", "*", sha)  # an open range whose fix is only a commit: which release has it?
+    assert note is not None and "fix is named as a commit" in note
+
+
+def test_a_go_pseudo_version_isnt_a_commit() -> None:
+    rng = "< v0.0.0-20191109021931-daa7c04131f5"
+    assert not names_commit(rng)
+    assert affected("go", "v0.0.0-20180101000000-aaaaaaaaaaaa", rng) is True
+    assert affected("go", "v0.0.0-20200101000000-aaaaaaaaaaaa", rng) is False

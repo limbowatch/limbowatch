@@ -26,6 +26,7 @@ A daily job that counts published GitHub security advisories still **in limbo**:
    - `feed/all.zip`: OSV schema, one `<GHSA>.json` per advisory in limbo, same layout as OSV's bulk exports;
      - package names are cleaned only where the result is certain (stray spaces, URL wrappers, PyPI's PEP 503 form, lowercase Packagist names); the original is kept in `name_as_entered`, and names that still don't fit the ecosystem's rules get `name_valid: false`;
      - a range that can't be converted exactly is left as text (`range_converted: false`), never published open-ended when a fix is listed;
+     - so is a range or fix that names a commit (`<= 4b24f1e`): version tools would compare the hash as a version (F-238);
      - Go packages name their module, as OSV's Go records do: when the advisory's path is a package inside a module, `package.name` is the module and the path is in `ecosystem_specific.imports`; `database_specific.go_module` marks a resolved module (F-113);
      - `database_specific.limbowatch.quality` sums up both, per record (F-069);
    - `feed/index.json`;

@@ -233,6 +233,35 @@ _OP = r"(?:<=|>=|=<|=>|==|!=|<|>|=)"
 _VER = r"v?\d[0-9A-Za-z.\-+_]*"
 _TOKEN = re.compile(rf"({_OP})?\s*({_VER}|\*)")
 _SEMVER = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?")
+# A commit hash ("4b24f1e", "585c6a59…"), which some maintainers enter as a bound or a fix. Version parsers read one
+# leniently, univers and OSV-Scanner alike ("4b24f1e" as 4.0.0-b24f1e), so "<= 4b24f1e" would match every release
+# below 4.0.0. A range or fix that names one is left unread instead (F-238). Only a whole value counts: a Go
+# pseudo-version ends in a hash and is a version.
+_COMMIT = re.compile(r"(?=[0-9]*[a-f])[0-9a-f]{7,}")  # SHA-1, SHA-256, or several run together
+
+
+def is_commit(value: str) -> bool:
+    return _COMMIT.fullmatch(value.lstrip("v")) is not None
+
+
+def names_commit(text: str | None) -> bool:
+    """A range or fixed-version field names a commit hash where a version goes."""
+    return any(is_commit(t) for t in re.split(r"[\s,;|<>=~^]+", text or "") if t)
+
+
+def commit_note(version: str, rng: str | None, patched: str | None) -> str | None:
+    """Why a verdict on `version` can't be given because the advisory names commits (F-238), or None. A range that
+    names one can't be read; an open-ended range whose fix is a commit ("*", fixed in 592ce1b…) can be, but which
+    release has the fix isn't known."""
+    if names_commit(rng):
+        return f"the advisory's range “{rng}” names a commit, not a release, so it can't be compared with a version"
+    if names_commit(patched) and _open_ended(rng):
+        return f"{version} is in the range “{rng}”; the fix is named as a commit (“{patched}”), not a release"
+    return None
+
+
+def _open_ended(rng: str | None) -> bool:
+    return any(not any(op in ("<", "<=", "=") for op, _ in alt) for alt in parse_range(rng or "") or [])
 
 
 def _caret_tilde(op: str, ver: str) -> Alternative | None:
@@ -321,6 +350,8 @@ def parse_range(rng: str) -> list[Alternative] | None:
             alts += [[c] for c in cons]  # "1.0.1, 1.0.2": a list; no version equals two
             continue
         alts.append(cons)
+    if any(is_commit(v) for c in alts for _, v in c):
+        return None  # a commit isn't a version (F-238)
     return alts
 
 
@@ -589,8 +620,8 @@ def fixed_versions(patched: str | None) -> list[str] | None:
         return None
     text = re.sub(r"(?:>=|=>)\s*", "", patched.strip())
     parts = [("v" + x[1:]) if x[:1] == "V" else x for x in re.split(r"[\s,;]+", text) if x]
-    if not parts or not all(re.fullmatch(_VER, x) for x in parts):
-        return None
+    if not parts or not all(re.fullmatch(_VER, x) and not is_commit(x) for x in parts):
+        return None  # words, a range, or a commit (F-238)
     return parts
 
 
@@ -689,9 +720,6 @@ def go_relation(advisory_path: str, module: str) -> str | None:
     return None
 
 
-_COMMIT = re.compile(r"(?=[0-9]*[a-f])[0-9a-f]{7,40}")
-
-
 def _fix_for(ghsa_ecosystem: str, low: str | None, patched: str | None) -> str | None:
     """The fixed version that closes an open-ended range starting at `low`, if it's unambiguous.
 
@@ -705,8 +733,8 @@ def _fix_for(ghsa_ecosystem: str, low: str | None, patched: str | None) -> str |
     if len(fixes) > 1 and low is not None:
         same = [f for f in fixes if f.lstrip("v").split(".")[:2] == low.lstrip("v").split(".")[:2]]
         fixes = same
-    if len(fixes) != 1 or _COMMIT.fullmatch(fixes[0]):
-        return None  # a commit hash isn't a version, though semver reads "592ce1b…" as 592.0.0-ce1b… (F-236)
+    if len(fixes) != 1:
+        return None
     try:
         if low is not None and not _mk(cls, fixes[0]) > _mk(cls, low):
             return None

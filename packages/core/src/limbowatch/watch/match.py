@@ -20,7 +20,7 @@ import re
 
 from limbowatch.ecosystems import package_name
 from limbowatch.models import AdvisoryPackage, Dependency, Finding, MatchKind
-from limbowatch.versions import affected, already_fixed, dotdot_readings, go_relation, norm_name
+from limbowatch.versions import affected, already_fixed, commit_note, dotdot_readings, go_relation, norm_name
 from limbowatch.watch.candidates import Candidate, Index
 
 
@@ -40,6 +40,8 @@ def _version(dep: Dependency, p: AdvisoryPackage) -> tuple[bool | None, str]:
             hit = verdicts.pop()  # both readings of "A .. B" agree (F-069)
     if hit is False:
         return False, ""
+    if note := commit_note(dep.version, rng, p.patched_versions):
+        return None, note
     if hit is None:
         return None, f"the advisory's range “{rng or ''}” can't be evaluated exactly"
     fixed = already_fixed(dep.ecosystem, dep.version, p.patched_versions)

@@ -139,11 +139,12 @@ Open:
 - Q30. Does the GitHub integration work unchanged on GitHub Enterprise Server (API under `/api/v3`) and on GHE.com (data residency)? Neither is tested, and the maintainer has neither (2026-11-12): it waits for a user report. The GitHub docs read for [F-145](#f-145) and [F-148](#f-148) don't name GHE.com's API host; in Actions the job's `GITHUB_API_URL` is used, so both should work from their own Actions.
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
-- Q32. How should the feed publish the 159 ranges maintainers entered as commits (`< 28924c06…`)? As ECOSYSTEM range events they compare as versions, so they match nothing or the wrong thing; a GIT range needs the repository ([F-237](#f-237)).
+- Q34. Should the upstream check read a range or fix given as a full commit by ancestry, in the clone it already makes of a pinned upstream? 187 entries without a package name a full commit, and are *possible* findings today ([F-238](#f-238)).
 - Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).
 
 Answered:
 
+- ~~Q32. How should the feed publish the ranges maintainers entered as commits (`< 28924c06…`)?~~ **Answered 2026-12-02: as text (`range_converted: false`), and the watcher calls them *possible*. A commit compared as a version matches by its first digit, in our parser and in OSV-Scanner alike, and a GIT range on a package entry is ignored by OSV-Scanner ([F-238](#f-238)).**
 - ~~Q29. On GitHub, does issue creation create a label that doesn't exist, and do labels set with `GITHUB_TOKEN` (`issues: write`) stick, or are they "silently dropped"? The watcher finds its issues by label ([F-145](#f-145)).~~ **Answered 2026-11-12: a missing label is created, and labels set with `GITHUB_TOKEN` stick ([F-147](#f-147)).**
 - ~~Q27. How often is an upstream verdict wrong when read against the advisory itself?~~ **Answered 2026-11-11: 95% agree with OSV's version ranges, 3% possible, 1.6% disagree, each traced disagreement a conflict between the advisory and the CVE record ([F-139](#f-139)).**
 - ~~Q26. For limbo advisories without a package, how often does the patched version map to a tag upstream, and how many of the 1,858 repos are libraries?~~ **Answered 2026-11-11: 95 repos (1,472 records) are libraries in vcpkg, BCR or conan-center; every patched version maps to a tag for 82% of their advisories ([F-136](#f-136)).**
@@ -3758,7 +3759,7 @@ Answered:
 - **Sources:** https://github.com/google/osv-scalibr/tree/v0.5.3/extractor/filesystem ; probe output in the session scratchpad.
 
 ### F-237
-- **Date:** 2026-12-02 · **Status:** confirmed (direct observation)
+- **Date:** 2026-12-02 · **Status:** confirmed (direct observation); the count of ranges naming a commit is refined by [F-238](#f-238)
 - **Question:** Does reading CI files ([F-236](#f-236)) work on a real repository, and what does giving GitHub Actions a version ordering change in the feed?
 - **Method:**
   - This repository (main at 5935290 plus the change): `limbowatch inventory . --no-resolve-maven [--ci-files] --format json`, and `limbowatch scan . --ci-files --no-resolve-maven --audit-log …` with a GitHub token, OSV-Scanner 2.7.1.
@@ -3772,6 +3773,24 @@ Answered:
 - **Caveats:** one repository, all of whose actions are pinned by commit and tagged upstream; install commands in real projects are likely to be unpinned far more often. The anyio finding the scan made (GHSA-g36m-r6gw-cj73 in `uv.lock`) comes from the lockfile, not from this change.
 - **Implication:** Workflow actions are read by default and checked at their release; `--ci-files` stays opt-in because most install commands name no version. The 159 commit-hash ranges are an open question for the feed: OSV's ECOSYSTEM ranges compare versions, so a commit there matches nothing, or the wrong thing.
 - **Sources:** this repository; `tracker-data` state; output in the session scratchpad.
+
+### F-238
+- **Date:** 2026-12-02 · **Status:** confirmed (direct observation)
+- **Question:** What do version tools do with a range or fixed version that names a commit (`<= 4b24f1e`, `< 585c6a59…`), how many feed records carry one, and how should the feed publish them (Q32)?
+- **Method:**
+  - OSV-Scanner 2.7.1, offline, against a hand-made local database with three Go records for one module: no ranges; only a GIT range; an ECOSYSTEM range `introduced 0, last_affected 4b24f1e`. Dependencies at v0.0.1, v1.0.5, v1.99.0, v4.0.0+incompatible, v5.0.0+incompatible and a pseudo-version ending in `4b24f1e…`.
+  - `limbowatch.versions` (univers) on the same ranges.
+  - Live feed `all.zip` (2026-12-02 18:27 UTC, 30,323 records): every range event and `versions` entry that is a hex string of 7 or more characters with a letter. `tracker-data` state (2026-12-02: 48,290 advisories, 68,424 package entries): `alternatives`, `fixed_versions` and `osv_ranges` (by ecosystem and as an upstream) before and after the change. A local feed rebuilt from that state, compared record by record with the live one and read by watchers 0.1.0a1 and 0.1.0a22.
+- **Result:**
+  - **A commit compared as a version matches by its first digit.** OSV-Scanner matched `<= 4b24f1e` for v0.0.1, v1.0.5, v1.99.0 and the pseudo-version, and not for v4 or v5. univers does the same (`4b24f1e` → 4.0.0-b24f1e), so the watcher called Go v1.2.3 affected and v5.0.0 not; Maven compared `36a1107d…` the same way.
+  - **OSV-Scanner skips a package entry with no ranges, and one with only a GIT range**: neither matched any version.
+  - **The live feed had 17 records with a commit as a version:** 5 as range events (2 Go, 2 GitHub Actions, 1 Maven) and 12 as exact `versions` (5 GitHub Actions, 5 crates.io, 1 Go, 1 npm), e.g. `versions: ["87ab9215"]` from a range of just a commit. F-237's 159 counted every advisory in the state, not the feed.
+  - **In the state, 329 package entries (328 advisories) name a commit** in the range or fix and were read by the parser; 283 have no package. With the change, every one of them is read as "can't tell", and nothing else in the 68,424 is read differently. 203 lose an OSV conversion. One range was two SHA-1s run together plus `~1` (`<hash><hash>~1`, git's "parent of"), read as a span, so a hash is any hex string of 7 or more characters, not only up to 40.
+  - **8 entries have an open range whose only fix is a commit** (`*`, fixed in `592ce1b…`; `>= 3.0.0`, fixed in `1aa4c769…`). The range reads, but which release has the fix isn't known.
+  - **Rebuilt feed:** exactly those 17 records change, to `range_converted: false` with the text kept; no published event or version is a hash. Watchers 0.1.0a1 and 0.1.0a22 read all 30,323 records.
+- **Caveats:** a hex-only version of 7 or more characters with a letter (`2024010a`) would be taken for a commit; none was seen. A Go pseudo-version ends in a hash but is compared whole, so it stays a version.
+- **Implication:** A range or fix that names a commit is left as text in the feed, and the watcher reports the dependency as *possible* with the reason ("names a commit, not a release"; "the fix is named as a commit"), never affected or clear by accident. No GIT range is built for package entries: OSV-Scanner ignores it there, and the watcher compares releases. Entries without a package could be read by commit ancestry in the upstream check's clone (Q34).
+- **Sources:** OSV-Scanner 2.7.1 output; the live feed and `tracker-data` state; output in the session scratchpad.
 
 ## Archive
 
