@@ -220,10 +220,11 @@ VERSION_CLASS: dict[str, Any] = {
     "rubygems": RubygemsVersion,
     "maven": MavenVersion,
     "nuget": NugetVersion,
-    # Hex, Pub and Swift package versions are semantic versions (Swift tags may carry a leading "v", stripped)
+    # Hex, Pub, Swift and GitHub Actions versions are semantic versions (tags may carry a leading "v", stripped)
     "erlang": SemverVersion,
     "pub": SemverVersion,
     "swift": SemverVersion,
+    "actions": SemverVersion,  # release tags such as v4.1.2; univers reads "v4" and "4.1" as 4.0.0 and 4.1.0
     UPSTREAM: UpstreamVersion,
 }
 SEMVER_ECOSYSTEMS = {"npm", "go", "rust"}
@@ -688,6 +689,9 @@ def go_relation(advisory_path: str, module: str) -> str | None:
     return None
 
 
+_COMMIT = re.compile(r"(?=[0-9]*[a-f])[0-9a-f]{7,40}")
+
+
 def _fix_for(ghsa_ecosystem: str, low: str | None, patched: str | None) -> str | None:
     """The fixed version that closes an open-ended range starting at `low`, if it's unambiguous.
 
@@ -701,8 +705,8 @@ def _fix_for(ghsa_ecosystem: str, low: str | None, patched: str | None) -> str |
     if len(fixes) > 1 and low is not None:
         same = [f for f in fixes if f.lstrip("v").split(".")[:2] == low.lstrip("v").split(".")[:2]]
         fixes = same
-    if len(fixes) != 1:
-        return None
+    if len(fixes) != 1 or _COMMIT.fullmatch(fixes[0]):
+        return None  # a commit hash isn't a version, though semver reads "592ce1b…" as 592.0.0-ce1b… (F-236)
     try:
         if low is not None and not _mk(cls, fixes[0]) > _mk(cls, low):
             return None

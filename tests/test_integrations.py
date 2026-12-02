@@ -465,7 +465,7 @@ def _sparse_checkout(repo: Path, patterns: str, paths: list[str]) -> set[str]:
 def test_sealed_template_checks_out_every_file_the_scan_reads_and_nothing_else(tmp_path: Path) -> None:
     """deploy/sealed/: the collect job's sparse checkout is the whole of what reaches the scan, so it must hold every
     file OSV-Scanner and Limbowatch read (else a dependency would go unreported) and nothing more."""
-    from limbowatch.inventory import osv_scanner, upstream
+    from limbowatch.inventory import ci, osv_scanner, upstream
 
     assert osv_scanner.TESTED_VERSION == "2.7.1", "a new OSV-Scanner: check OSV_SCANNER_FILES against its extractors"
     checkout = next(s for s in _sealed()["jobs"]["collect"]["steps"] if "actions/checkout@" in s.get("uses", ""))
@@ -474,13 +474,20 @@ def test_sealed_template_checks_out_every_file_the_scan_reads_and_nothing_else(t
             f"{upstream.MESON_WRAP_DIR}/zlib.wrap", *osv_scanner.GRADLE_BUILDS,
             *(f"m/{m}" for m in upstream.MANAGED_VENDOR)]  # fmt: skip
     ours = [p if "/" in p else f"b/{p}" for p in ours]
+    # OSV-Scanner's github/actions plugin (osv_scanner.EXTRA_PLUGINS) and composite actions (F-236); --ci-files reads
+    # more, but the sealed scan doesn't pass it
+    assert osv_scanner.EXTRA_PLUGINS == "github/actions"
+    ours += [".github/workflows/ci.yml", ".github/workflows/r.yaml", "sub/.github/workflows/ci.yml",
+             *ci.ACTION_FILES, *(f".github/actions/x/{a}" for a in ci.ACTION_FILES)]  # fmt: skip
+    assert all(ci.is_workflow(p) or ci.is_action(p) for p in ours[-7:])
     assert all(upstream._wanted(p) for p in ours if p.rsplit("/", 1)[-1] in upstream.UPSTREAM_FILES)
     licenses = [f"{root}/lib/{n}" for root in upstream.VENDOR_ROOTS for n in ("LICENSE", "COPYING.txt", "license.md")]
     assert all(upstream.LICENSE.match(p.rsplit("/", 1)[-1]) for p in licenses)
     wanted = [*OSV_SCANNER_FILES, *ours, *licenses]
     not_wanted = ["src/app.py", "third_party/zlib/zlib.c", "node_modules/left/package.json",
                   "node_modules/left/yarn.lock", "src/license.go", "LICENSE", "docs/COPYING", "src/workspace/app.ts",
-                  "README.md", ".github/workflows/ci.yml", "Makefile", "requirements.md"]  # fmt: skip
+                  "README.md", ".github/workflows/sub/x.yml", ".github/dependabot.yml", "Makefile", "requirements.md",
+                  "src/myaction.yml"]  # fmt: skip
     got = _sparse_checkout(tmp_path, checkout["with"]["sparse-checkout"], wanted + not_wanted)
     assert sorted(set(wanted) - got) == [] and sorted(got & set(not_wanted)) == []
 

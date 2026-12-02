@@ -25,6 +25,7 @@ classifiers = [
 dependencies = [
     "httpx>=0.27",
     "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
     "sqlalchemy>=2.0",
     "univers>=30",
 ]

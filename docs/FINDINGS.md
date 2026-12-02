@@ -139,6 +139,8 @@ Open:
 - Q30. Does the GitHub integration work unchanged on GitHub Enterprise Server (API under `/api/v3`) and on GHE.com (data residency)? Neither is tested, and the maintainer has neither (2026-11-12): it waits for a user report. The GitHub docs read for [F-145](#f-145) and [F-148](#f-148) don't name GHE.com's API host; in Actions the job's `GITHUB_API_URL` is used, so both should work from their own Actions.
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
+- Q32. How should the feed publish the 159 ranges maintainers entered as commits (`< 28924c06…`)? As ECOSYSTEM range events they compare as versions, so they match nothing or the wrong thing; a GIT range needs the repository ([F-237](#f-237)).
+- Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).
 
 Answered:
 
@@ -3735,6 +3737,41 @@ Answered:
   - Joining ecosyste.ms's polite pool needs a contact email in the tracker's requests to that host. Which address to publish there is the maintainer's decision.
   - A run that comes more than 24 hours after the last misses Packagist releases, and the schedule delay makes that common. Starting the run from a timer that fires on time, or more than once a day, would keep gaps under 24 hours.
 - **Sources:** `tracker-data` state; GitHub Actions run 46798791422; Packagist metadata changes API; https://ecosyste.ms/api
+
+### F-236
+- **Date:** 2026-12-02 · **Status:** confirmed (source code and direct observation)
+- **Question:** What does OSV-Scanner 2.7.1 already read from CI files and Dockerfiles, beyond lockfiles?
+- **Method:**
+  - osv-scalibr v0.5.3 source (the version in OSV-Scanner 2.7.1), from proxy.golang.org: `extractor/filesystem/list/list.go`, `misc/githubactions`, `containers/dockerbaseimage`, `containers/dockercomposeimage`.
+  - On this repo (main, 5935290): `osv-scanner scan source --offline … --all-packages -r .` with the default plugins, then with `--x-no-default-plugins --x-plugins github/actions,containers/dockerbaseimage,containers/dockercomposeimage`.
+- **Result:**
+  - **The default run reads none of them:** 269 packages, all from lockfiles and manifests. The watcher's `osv_scanner.command` uses the defaults, so today it sees no CI or Docker dependency.
+  - **`github/actions`** (group `MiscSource`) reads `*.yml`/`*.yaml` directly in a `.github/workflows/` directory: `jobs.<id>.uses` and `jobs.<id>.steps[].uses`. Each `owner/repo[/path]@ref` becomes a `GitHub Actions` package named `owner/repo`, version = the ref as written (a tag, branch or commit SHA; a 40-hex SHA is also set as the commit). It skips `./local` and `docker://` references. On this repo: 33 references in 10 workflow files, all pinned by SHA, so the version is a SHA, not a tag.
+  - **Not read by `github/actions`:** a composite action's own `action.yml` (`runs.steps[].uses`, e.g. `integrations/action/action.yml`), and workflow files outside `.github/workflows/`.
+  - **`containers/dockerbaseimage`** reads `Dockerfile` and `*.dockerfile`, and gives each stage's `FROM` image (`python:3.14-slim`, `golang:1.27-bookworm`, `ghcr.io/astral-sh/uv:0.13.7`, version = the pinned digest), with no ecosystem. `containers/dockercomposeimage` does the same for Compose `image:`. No extractor reads `RUN` lines (`pip install`, `npm install -g`, `go install`, `curl … | sh`).
+  - **Nothing reads GitLab CI** (`.gitlab-ci.yml` `include: component:`, `image:`, `script:` installs).
+- **Caveats:** read from source and one repo; how OSV-Scanner's matcher compares a SHA version with GHSA's tag-based `GitHub Actions` ranges wasn't tested (the run was against empty databases).
+- **Implication:**
+  - Actions used in workflows can be inventoried by turning on OSV-Scanner's `github/actions` plugin instead of writing a parser (F-036). Matching them needs SHA → tag resolution, since pinning by SHA is the norm.
+  - Base images have no advisory ecosystem the limbo feed covers; they belong to container image scanning, which OSV-Scanner already does (`scan image`).
+  - Package installs in `RUN` lines and CI `script:` steps, composite actions' `uses:`, and GitLab CI components aren't read by anything; covering them is new work, and versions there are often unpinned, so many would be reported as can't be checked.
+- **Sources:** https://github.com/google/osv-scalibr/tree/v0.5.3/extractor/filesystem ; probe output in the session scratchpad.
+
+### F-237
+- **Date:** 2026-12-02 · **Status:** confirmed (direct observation)
+- **Question:** Does reading CI files ([F-236](#f-236)) work on a real repository, and what does giving GitHub Actions a version ordering change in the feed?
+- **Method:**
+  - This repository (main at 5935290 plus the change): `limbowatch inventory . --no-resolve-maven [--ci-files] --format json`, and `limbowatch scan . --ci-files --no-resolve-maven --audit-log …` with a GitHub token, OSV-Scanner 2.7.1.
+  - `tracker-data` `state/advisories.jsonl` (2026-12-02: 48,290 advisories, 68,424 package entries): `versions.osv_ranges` for every entry with and without a version class for `actions`.
+- **Result:**
+  - **Actions:** 32 references in 11 workflow files, 15 distinct (action, commit) pins, every one a commit. `git ls-remote --tags` once per action repository turned all 15 into the release tag the workflow's own `# vX.Y.Z` comment names (e.g. `actions/checkout@3d3c42e…` → `v7.0.1`). No composite action here uses another action.
+  - **`--ci-files`:** 1 package installed with an exact version (`go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1` in the Dockerfile), checked as the module `github.com/google/osv-scanner/v2` after 3 Go proxy requests. 10 not checked: 5 local wheels (`pip install dist/*.whl`, the project's own build), 2 `uvx twine` with no version, 3 includes of the project's own GitLab component. Two `npx` calls with no version (`vitest`, `wrangler`) run the copies in `deploy/worker`'s lockfile and were first reported as unpinned; they're now left to the lockfile.
+  - **The feed:** 350 package entries are GitHub Actions. With a version ordering (semver, as GitHub's tags are), 17 publish OSV ranges they didn't before: open ranges closed by the fixed version (`>=1.13.2`, fixed `1.13.6`), and one bound per release line (`<=1.1.0, <=2.1.0`). No other ecosystem's entries change.
+  - **univers reads a commit hash as a semver version:** `592ce1becb9b…` → `592.0.0-ce1becb9b…`, so a range `*` with that commit as its fix would have been published as `fixed: 592ce1b…`. A commit hash no longer closes a range.
+  - **Separately, 159 entries (159 advisories, many ecosystems, most `other`) already publish a commit hash as a range event,** from ranges maintainers enter as commits (`< 28924c06…`, `<= 9543d188`).
+- **Caveats:** one repository, all of whose actions are pinned by commit and tagged upstream; install commands in real projects are likely to be unpinned far more often. The anyio finding the scan made (GHSA-g36m-r6gw-cj73 in `uv.lock`) comes from the lockfile, not from this change.
+- **Implication:** Workflow actions are read by default and checked at their release; `--ci-files` stays opt-in because most install commands name no version. The 159 commit-hash ranges are an open question for the feed: OSV's ECOSYSTEM ranges compare versions, so a commit there matches nothing, or the wrong thing.
+- **Sources:** this repository; `tracker-data` state; output in the session scratchpad.
 
 ## Archive
 

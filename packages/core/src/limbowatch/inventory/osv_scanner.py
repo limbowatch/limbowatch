@@ -40,6 +40,9 @@ _PATH_ERROR = re.compile(r"^(.+?): (.+)$")
 # The resolver's errors, one per pom.xml, each on its own line, the first also after "Error during extraction" (F-132).
 _FAILED_RESOLUTION = re.compile(r"failed resolution for (.+?): (.+)$")
 MAVEN_PLUGINS = "java/pomxml,transitivedependency/pomxml"
+# Added to the defaults: the actions a GitHub workflow uses (`uses: owner/repo@ref` in .github/workflows/), as GitHub
+# Actions packages whose version is the ref as written (F-236)
+EXTRA_PLUGINS = "github/actions"
 GRADLE_BUILDS = ("build.gradle", "build.gradle.kts")
 _NOT_WALKED = {".git", ".gradle", "node_modules", "build", "target", ".idea"}
 
@@ -76,10 +79,10 @@ def version(binary: str = "osv-scanner") -> str | None:
 
 def command(binary: str, project: Path, db: Path, include_ignored: bool = False) -> list[str]:
     """OSV-Scanner skips files a .gitignore excludes, an enclosing repo's included (F-085); `include_ignored`
-    passes --no-ignore."""
+    passes --no-ignore. `--x-plugins` adds to the default plugins (F-236)."""
     return [
         binary, "scan", "source", "--offline", "--offline-vulnerabilities", "--local-db-path", str(db),
-        "--no-call-analysis=all", "--all-packages", "--format", "json",
+        "--x-plugins", EXTRA_PLUGINS, "--no-call-analysis=all", "--all-packages", "--format", "json",
         *(["--no-ignore"] if include_ignored else []), "-r", str(project),
     ]  # fmt: skip
 

@@ -28,6 +28,7 @@ from limbowatch.hosts import gitea as gitea_host
 from limbowatch.hosts import github as github_host
 from limbowatch.hosts import gitlab as gitlab_host
 from limbowatch.http import BudgetExhausted, HttpClient
+from limbowatch.inventory import ci as ci_inventory
 from limbowatch.inventory import osv_scanner, sbom
 from limbowatch.inventory import upstream as upstream_inventory
 from limbowatch.models import Inventory, Unchecked
@@ -423,6 +424,15 @@ ResolveMaven = Annotated[
         "Without it, only direct dependencies with a literal version are checked."
     ),
 ]
+CiFiles = Annotated[
+    bool,
+    typer.Option(
+        "--ci-files",
+        help="Also read the packages Dockerfiles and CI scripts install by name (pip install, npm install -g, "
+        "go install, ...) and the GitLab CI components a pipeline includes. Actions used in GitHub workflows and "
+        "composite actions are read either way.",
+    ),
+]
 AuditLog = Annotated[
     Path | None,
     typer.Option(
@@ -458,9 +468,14 @@ def _record_network(ctx: typer.Context, audit_log: Path | None, show_network: bo
 
 
 def load_inventory(
-    path: Path, sbom_file: Path | None, binary: str, include_ignored: bool = False, resolve_maven: bool = True
+    path: Path,
+    sbom_file: Path | None,
+    binary: str,
+    include_ignored: bool = False,
+    resolve_maven: bool = True,
+    ci_files: bool = False,
 ) -> Inventory:
-    """A project's dependencies, from an SBOM or by running OSV-Scanner over its tree."""
+    """A project's dependencies, from an SBOM or by running OSV-Scanner over its tree, plus its CI files'."""
     if sbom_file is not None:
         return sbom.parse(sbom_file.read_text(errors="replace"), sbom_file.name)
     _check_osv_scanner(binary)
@@ -468,7 +483,13 @@ def load_inventory(
         inv = osv_scanner.run(path, binary, include_ignored=include_ignored, resolve_maven=resolve_maven)
     except osv_scanner.InventoryError as e:
         raise typer.Exit(_fail(str(e))) from e
-    return upstream_inventory.combine(inv, upstream_inventory.detect_safely(path, include_ignored=include_ignored))
+    return tree_inventory(path, inv, include_ignored, ci_files)
+
+
+def tree_inventory(path: Path, inv: Inventory, include_ignored: bool = False, ci_files: bool = False) -> Inventory:
+    """OSV-Scanner's inventory plus what Limbowatch reads itself: upstream sources and CI files."""
+    inv = upstream_inventory.combine(inv, upstream_inventory.detect_safely(path, include_ignored=include_ignored))
+    return ci_inventory.combine(inv, ci_inventory.detect_safely(path, include_ignored, install_commands=ci_files))
 
 
 def _check_osv_scanner(binary: str) -> None:
@@ -500,12 +521,13 @@ def inventory(
     binary: Annotated[str, typer.Option("--osv-scanner", help="OSV-Scanner executable.")] = "osv-scanner",
     fmt: Annotated[str, typer.Option("--format", help="table or json.")] = "table",
     resolve_maven: ResolveMaven = True,
+    ci_files: CiFiles = False,
     audit_log: AuditLog = None,
     show_network: ShowNetwork = False,
 ) -> None:
     """List the dependencies Limbowatch would check, and every one it can't, with the reason."""
     _record_network(ctx, audit_log, show_network)
-    inv = load_inventory(path, sbom_file, binary, resolve_maven=resolve_maven)
+    inv = load_inventory(path, sbom_file, binary, resolve_maven=resolve_maven, ci_files=ci_files)
     if fmt == "json":
         typer.echo(inv.model_dump_json(indent=1))
         return
@@ -582,6 +604,7 @@ def scan(
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Show the evidence for every finding.")] = False,
     scan_ignored: Annotated[bool, typer.Option(help="Also read lockfiles a .gitignore excludes.")] = False,
     resolve_maven: ResolveMaven = True,
+    ci_files: CiFiles = False,
     osv_commits: OsvCommits = True,
     issues: Annotated[
         str | None, typer.Option(help="Open and update issues: gitlab, gitea (also Forgejo) or github.")
@@ -633,7 +656,7 @@ def scan(
             raise typer.BadParameter(str(e), param_hint="--issues-url") from e
     _record_network(ctx, audit_log, show_network)
     cache = cache or _cache_dir()
-    inv = load_inventory(path, sbom_file, binary, scan_ignored, resolve_maven)
+    inv = load_inventory(path, sbom_file, binary, scan_ignored, resolve_maven, ci_files)
     for skipped in inv.skipped:
         typer.echo(f"limbowatch: skipped {skipped}: a report from an earlier Limbowatch scan, not an SBOM", err=True)
     old = json.loads(state_file.read_text()) if state_file and state_file.exists() else None
@@ -859,6 +882,7 @@ def repos(
     jobs: Annotated[int, typer.Option(help="Projects cloned and inventoried at a time.")] = 4,
     scan_ignored: Annotated[bool, typer.Option(help="Also read lockfiles a .gitignore excludes.")] = False,
     resolve_maven: ResolveMaven = True,
+    ci_files: CiFiles = False,
     allow_insecure_http: AllowInsecureHttp = False,
     audit_log: AuditLog = None,
     show_network: ShowNetwork = False,
@@ -878,7 +902,7 @@ def repos(
         _check_osv_scanner(binary)
     invs: list[tuple[str, Inventory]] = []
     for d in dirs:
-        invs.append((str(d), load_inventory(d, None, binary, scan_ignored, resolve_maven)))
+        invs.append((str(d), load_inventory(d, None, binary, scan_ignored, resolve_maven, ci_files)))
     for f in sbom_file or []:
         invs.append((str(f), load_inventory(Path("."), f, binary)))
     problems: list[str] = []  # projects that couldn't be cloned or inventoried
@@ -886,8 +910,7 @@ def repos(
     skipped: list[tuple[str, str]] = []  # listed projects not read: archived, empty, excluded (each is reported)
 
     def take(path: Path) -> Inventory:
-        inv = osv_scanner.run(path, binary, resolve_maven=resolve_maven)
-        return upstream_inventory.combine(inv, upstream_inventory.detect_safely(path))
+        return tree_inventory(path, osv_scanner.run(path, binary, resolve_maven=resolve_maven), ci_files=ci_files)
 
     async def run() -> repos_mod.SourceRepos:
         async with HttpClient(_token(), plain_http=hosts.plain_http_hosts(src.bases)) as http:
@@ -1115,6 +1138,7 @@ def watch(
     binary: Annotated[str, typer.Option("--osv-scanner", help="OSV-Scanner executable.")] = "osv-scanner",
     jobs: Annotated[int, typer.Option(help="Projects cloned and inventoried at a time.")] = 4,
     resolve_maven: ResolveMaven = True,
+    ci_files: CiFiles = False,
     osv_commits: OsvCommits = True,
     verbose: Annotated[
         bool, typer.Option("--verbose", "-v", help="Show every project's unchecked dependencies.")
@@ -1169,8 +1193,7 @@ def watch(
     rate_limited: set[str] = set()  # hosts whose issue writes hit a rate limit this run: no more tries there
 
     def take(path: Path) -> Inventory:
-        inv = osv_scanner.run(path, binary, resolve_maven=resolve_maven)
-        return upstream_inventory.combine(inv, upstream_inventory.detect_safely(path))
+        return tree_inventory(path, osv_scanner.run(path, binary, resolve_maven=resolve_maven), ci_files=ci_files)
 
     async def run() -> org_output.OrgReport:
         async with HttpClient(_token(), plain_http=hosts.plain_http_hosts(bases)) as http:

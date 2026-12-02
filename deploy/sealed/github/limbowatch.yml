@@ -49,8 +49,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      # Every file Limbowatch reads, by name, and nothing else (OSV-Scanner 2.7.1's lockfile and SBOM readers, and
-      # Limbowatch's own). In most repositories that's a handful of files.
+      # Every file Limbowatch reads, by name, and nothing else (OSV-Scanner 2.7.1's lockfile, SBOM and workflow
+      # readers, and Limbowatch's own). In most repositories that's a handful of files.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: src
@@ -147,6 +147,11 @@ jobs:
             **/deps/*/[Cc][Oo][Pp][Yy][Ii][Nn][Gg]*
             **/contrib/*/[Ll][Ii][Cc][Ee][Nn][CcSs][Ee]*
             **/contrib/*/[Cc][Oo][Pp][Yy][Ii][Nn][Gg]*
+            # GitHub Actions: the actions workflows and composite actions use
+            **/.github/workflows/*.yml
+            **/.github/workflows/*.yaml
+            action.yml
+            action.yaml
             # never inside installed packages
             !**/node_modules/**
       # The checked-out files (git marks them H; the rest are S, skipped), copied without .git: exactly what leaves

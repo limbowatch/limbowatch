@@ -125,6 +125,9 @@ class Unchecked(StrEnum):
     TRANSITIVE = "transitive dependencies not resolved"
     NO_GRADLE_LOCKFILE = "Gradle build without a lockfile"
     NO_PURL = "SBOM component without a package URL"
+    # A GitHub action pinned to a commit or a branch, or a moving tag such as v4, whose release couldn't be found
+    # among its repository's tags (FINDINGS F-236)
+    ACTION_RELEASE = "the action's release is unknown"
     # Partly checked: matched against the feed by name, but not against its source repo.
     # Upstream source dependencies (C/C++ and other code taken in by git or archive, PHASE0_PLAN §13.18, F-136).
     UPSTREAM_UNKNOWN = "upstream repository unknown"
@@ -153,6 +156,7 @@ class Dependency(Frozen):
     line: int = 1  # where to point an alert; 1 when the package can't be located in the file
     purl: str | None = None
     note: str | None = None  # e.g. why a package OSV-Scanner skipped is checked anyway
+    installed_by: str | None = None  # the command that installs it in a Dockerfile or CI script (`pip install`, ...)
 
 
 class UnresolvedDependency(Frozen):

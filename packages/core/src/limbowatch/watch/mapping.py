@@ -1,6 +1,6 @@
 """A dependency's source repo (PHASE0_PLAN §5, FINDINGS F-020, F-085, F-103).
 
-- Go and Swift: the module path or package URL names the repo.
+- Go and Swift: the module path or package URL names the repo. GitHub Actions: the action's name is its repo.
 - RubyGems: rubygems.org metadata. Composer: Packagist metadata. Hex, Pub: ecosyste.ms.
 - Everything else: deps.dev; for Maven, when deps.dev names no GitHub repo, the POM's `<scm>`, following
   parent POMs.
@@ -35,6 +35,19 @@ POM_PARENTS = 4  # how far up the parent chain to look for <scm>
 class Mapped:
     repo: str | None  # owner/name on GitHub, lower case
     method: str  # how it was found, or why not
+
+
+_OWNER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")
+_REPO = re.compile(r"[A-Za-z0-9._-]+")
+
+
+def action_repo(name: str) -> str | None:
+    """An action's `owner/repo`, lower case, or None when it isn't a GitHub repository name. The name comes from a
+    workflow file, so it reaches a URL only in this shape: never `..`, `%`, `?` or another path segment."""
+    owner, _, repo = name.partition("/")
+    if _OWNER.fullmatch(owner) and _REPO.fullmatch(repo) and repo not in (".", ".."):
+        return f"{owner}/{repo}".lower()
+    return None
 
 
 def go_repo(module: str) -> str | None:
@@ -146,6 +159,9 @@ async def _maven_scm(http: HttpClient, name: str, version: str) -> Mapped | None
 async def repo_of(http: HttpClient, dep: Dependency) -> Mapped:
     if dep.ecosystem == "go" and (repo := go_repo(dep.name)):
         return Mapped(repo, "go module path")
+    if dep.ecosystem == "actions":
+        repo = action_repo(dep.name)
+        return Mapped(repo, "the action's repository" if repo else "not a GitHub repository name")
     if dep.ecosystem == "swift" and (repo := go_repo(dep.name.removeprefix("https://")) or github_repo(dep.name)):
         return Mapped(repo, "swift package URL")
     if dep.ecosystem == "rubygems" and (m := await _rubygems(http, dep.name)) is not None:

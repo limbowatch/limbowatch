@@ -27,6 +27,7 @@ from limbowatch.hosts import Listing, Project, Skip, excluded
 from limbowatch.hosts import git as git_host
 from limbowatch.http import HttpClient
 from limbowatch.models import Dependency, Inventory
+from limbowatch.watch import pins
 from limbowatch.watch.scan import ScanResult, Shared, assess, prepare
 
 InventoryFn = Callable[[Path], Inventory]
@@ -140,6 +141,8 @@ async def run(
         else:
             taken.append((checked, inv))
     out.skipped.sort(key=lambda s: s[0].name)
+    resolved = iter(await pins.resolve([inv for _, inv in taken if inv is not None], http, online=upstream_check))
+    taken = [(c, next(resolved) if inv is not None else None) for c, inv in taken]
     deps: dict[tuple[str, str, str], Dependency] = {}
     for _, inv in taken:
         for d in inv.dependencies if inv else ():

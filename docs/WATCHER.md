@@ -30,6 +30,11 @@ It can keep one issue per finding up to date in GitLab, Gitea/Forgejo or GitHub.
 
    Each gives the upstream repo and the commit or tag it builds from. Registry names are looked up when scanning: a Bazel module's source archive in the Bazel Central Registry, a vcpkg port's version in the baseline and its repo and tag in the port's portfile, and a Conan package's source URL in its ConanCenter recipe. On 85 popular C/C++ projects, 763 of the 857 upstream sources found end with a repo and a tag or commit (FINDINGS F-137). Directories copied into `third_party/`, `3rdparty/`, `vendor/`, `external/` and the like, recognised by a license file, are reported as **vendored**: nothing says which version was copied. A C/C++ project that declares no dependency this way (libraries from the system, through `find_package` or pkg-config) is reported as such; an SBOM (`--sbom`) covers it.
 
+   **CI files and Dockerfiles** (FINDINGS F-236):
+   - **GitHub Actions, always.** The actions workflows use (`uses: owner/repo@ref` in `.github/workflows/`, read by OSV-Scanner's `github/actions` plugin) and the ones composite actions use (`runs.steps[].uses` in `action.yml`). Most are pinned to a commit, and advisories name releases, so when scanning, each ref is turned into the release tag at the same commit, from the action repository's tags (`git ls-remote`, no API quota): `actions/checkout@3d3c42e…` is checked as `v7.0.1`, and a moving tag such as `@v4` as the release it points at today. A branch, or a commit no release tag points at, is reported as not checked; so is every ref but a full version with `--no-upstream`. Local actions (`./x`) are the project's own code; `docker://` images aren't read.
+   - **Packages installed by name, with `--ci-files`.** Dockerfile `RUN` instructions (with `ARG` defaults and `ENV` values from the same file filled in), workflow and composite action `run:` steps, and GitLab CI `script:`, `before_script:` and `after_script:`: `pip install`, `uv pip install`, `uvx`, `uv tool`, `pipx`, `npm install`/`npx`, yarn, pnpm and bun, `go install`/`go run`, `cargo install`/`binstall`, `gem install`, `composer require` and `dotnet tool install`. A package with an exact version is checked; one with no version, a range, a dist-tag, a Git URL, a local path or a variable is reported as not checked, with the command. A `go install` path is checked as the module the Go module proxy says contains it. `npx tool` with no version runs the lockfile's copy when the project has one, so it's left to the lockfile. Commands that install from a lockfile or manifest (`npm ci`, `pip install -r`) are left to the readers of those files.
+   - **GitLab CI components, with `--ci-files`** (`include: - component: …@1.2.3`) are listed as not checked: their code is on a GitLab instance, where no repository advisories are published.
+
    Nothing is dropped.
 2. **Matching.** Each dependency is matched against the [limbo feed](https://limbo.watch/feed/) (or, with `--feed none`, only against what step 3 reads from GitHub: [No feed](#no-feed)):
    - **By package and version.** If the advisory's range can't be evaluated exactly, or contradicts its own fixed version, the finding is *possible*, never a silent pass.
@@ -102,6 +107,7 @@ Every format carries the CC BY 4.0 attribution for the advisory data. SARIF 2.1.
 | `--no-resolve-maven` | Don't send a `pom.xml`'s dependencies to deps.dev and Maven Central to resolve its transitive ones |
 | `--no-osv-commits` | Don't ask OSV about the commits the project pins for its upstream sources |
 | `--scan-ignored` | Also read lockfiles a `.gitignore` excludes, including an enclosing repo's (F-085) |
+| `--ci-files` | Also read the packages Dockerfiles and CI scripts install by name, and the GitLab CI components a pipeline includes ([How it works](#how-it-works)). The actions GitHub workflows and composite actions use are read either way |
 | `--feed limbo.watch\|URL\|DIR\|none` | Where advisories in limbo come from (`LIMBOWATCH_FEED`): the limbo feed (default); a feed you build and host yourself, by https URL or directory ([OWN_FEED.md](OWN_FEED.md)); or `none`, no feed: every dependency's source repo is read on GitHub during the scan ([No feed](#no-feed)) |
 | `--verify-feed auto\|require\|off` | Check the feed against its signed build attestation before using it (default `auto`; `LIMBOWATCH_VERIFY_FEED`). [Security and data](#security-and-data) |
 | `--allow-insecure-http` | Allow plain `http://` to the tracker URL you name on another machine, and send the issues token there. Refused by default: everything is https only ([Security and data](#security-and-data)); `LIMBOWATCH_ALLOW_INSECURE_HTTP=1` |
@@ -296,7 +302,7 @@ Reports say which way they were made: the table's header reads "no feed", the JS
 For companies that want the scan to see as little as possible and send nothing: [`deploy/sealed/github/limbowatch.yml`](../deploy/sealed/github/limbowatch.yml), one GitHub Actions workflow. Copy it to `.github/workflows/`. It needs no secrets and no settings, and uses only GitHub's own actions, pinned by commit.
 
 - **collect** (`contents: read`). No Limbowatch code runs in this job.
-  - It checks out only the dependency files, by name: every file OSV-Scanner's lockfile and SBOM readers and Limbowatch's own read, and nothing else. A sparse checkout fetches no other file's contents, so the code never reaches the runner. The job summary lists every file that leaves the job, and a test keeps the list in step with what Limbowatch reads.
+  - It checks out only the dependency files, by name: every file OSV-Scanner's lockfile, SBOM and GitHub workflow readers and Limbowatch's own read, and nothing else. A sparse checkout fetches no other file's contents, so the code never reaches the runner. The job summary lists every file that leaves the job, and a test keeps the list in step with what Limbowatch reads.
   - It downloads the [limbo feed](https://limbo.watch/feed/) whole, which tells limbo.watch nothing about the project.
   - With GitHub's `gh`, it checks that the feed was built by this repository's `site.yml` on `main`, with both files from one build, and that the image was built by `image.yml`.
 - **scan** (`permissions: {}`, no secrets, no repository, no token used). It runs the image pinned by digest with `--network none`, a read-only root, no capabilities and no new privileges, as `nobody`. The image sees only the dependency files and the feed, both read-only. Even a compromised image can send nothing anywhere: its only way out is the report.
@@ -306,7 +312,7 @@ For companies that want the scan to see as little as possible and send nothing: 
 
 **What it costs.** It's the feed-only mode (`--no-upstream --no-resolve-maven`), so:
 - **Freshness.** An advisory is found once the tracker has checked its repository: daily for active repositories, weekly for quiet ones. On Open WebUI's and Gitea's lockfiles on 2026-11-19 it found 75 findings, against 77 with the default scan and 81 with [no feed](#no-feed). Every finding it missed was 0 to 2 days old.
-- **Not checked, and reported so:** C/C++ sources taken in by git or archive, copies under `third_party/` and the like, and Maven's transitive dependencies (commit a lockfile, or pass an SBOM).
+- **Not checked, and reported so:** C/C++ sources taken in by git or archive, copies under `third_party/` and the like, Maven's transitive dependencies (commit a lockfile, or pass an SBOM), and actions used at a commit or a moving tag (`@v4`), since finding their release takes the action repository's tags. Actions used at a full version (`@v4.2.2`) are checked.
 
 On Open WebUI (7 of its 5,383 files), Gitea (4 of 6,431) and FreeRDP (506 of 3,170, mostly CMake files), scanning only the files it checks out gave the same dependencies, findings and unchecked entries as scanning the whole checkout. A scan takes seconds. Bump the image line with each release.
 
@@ -351,7 +357,7 @@ GitHub allows the job token 1,000 requests an hour (15,000 on Enterprise Cloud).
 
 The scan runs where your code already is, in your CI job or on your machine. It doesn't upload files or source code, and nothing here asks you to take that on trust: every point below is something you can check or enforce yourself.
 
-**What it reads.** Lockfiles and SBOMs, through OSV-Scanner run offline. For C/C++ and other source taken in by git or archive, also the build files that declare it: `.gitmodules`, `CMakeLists.txt` and `*.cmake`, `MODULE.bazel`, `WORKSPACE` and `.bzl` files, `vcpkg.json`, Conan and meson files. It lists directories to find these, and to spot vendored copies by their license files; it doesn't read your source code.
+**What it reads.** Lockfiles and SBOMs, through OSV-Scanner run offline, and GitHub workflows (`.github/workflows/*.yml`) and composite actions (`action.yml`) for the actions they use. For C/C++ and other source taken in by git or archive, also the build files that declare it: `.gitmodules`, `CMakeLists.txt` and `*.cmake`, `MODULE.bazel`, `WORKSPACE` and `.bzl` files, `vcpkg.json`, Conan and meson files. With `--ci-files`, also Dockerfiles and `.gitlab-ci.yml`. It lists directories to find these, and to spot vendored copies by their license files; it doesn't read your source code.
 
 **What it sends, and where.** Only package names, versions, repository names, commit hashes and advisory IDs, to public services, to find out whether a dependency is affected. Every lookup can be turned off:
 
@@ -363,7 +369,8 @@ The scan runs where your code already is, in your CI job or on your machine. It 
 | bcr.bazel.build, raw.githubusercontent.com, center2.conan.io | Bazel module, vcpkg port and Conan package names (and the vcpkg baseline commit) | `--no-upstream` |
 | api.github.com | The SHA-256 of the feed and watchlist just downloaded, to check their build attestation (once per new feed) | `--verify-feed off` |
 | api.github.com | Names of source repositories the tracker hasn't checked in 10 days (with `--feed none`, of every one), to read their published advisories | `--no-upstream` |
-| github.com | Clones, commits and tags only, of upstream repositories that have advisories in limbo | `--no-upstream` |
+| github.com | Clones, commits and tags only, of upstream repositories that have advisories in limbo; the tag list of each action used at a commit, a branch or a moving tag | `--no-upstream` |
+| proxy.golang.org | With `--ci-files`, the path of each package `go install` names, to find its module | `--no-upstream` |
 | cveawg.mitre.org | CVE IDs those repositories' advisories cite, to read their state | `--no-upstream` |
 | api.osv.dev | Advisory IDs; the commits the project pins for its upstream sources; with `--state`, IDs of findings that went away since the last run; with `--issues`, the package name and installed versions of an open issue whose advisory is now in OSV, to decide whether to close it | `--no-upstream`, `--no-osv-commits`; no `--state`, no `--issues` |
 | Your own GitLab, GitHub, Gitea or Forgejo | Findings, as issues | Leave out `--issues` |
@@ -422,6 +429,7 @@ Report a security problem in Limbowatch itself as [SECURITY.md](../SECURITY.md) 
 
 - **Only as fresh as the tracker** for watched repos: quiet repos are checked weekly. Advisories published since the tracker's last check of a repo are missed until its next run. With `--feed none` every repo is read during the scan, at the cost described in [No feed](#no-feed).
 - **Only what the lockfiles list.** The inventory runs offline, so a `requirements.txt` gives its direct entries only; plain OSV-Scanner resolves Python's transitive dependencies online (F-088). Pin them with `pip-compile` or `uv pip compile` to have them checked.
+- **Install commands name only the top package** (`--ci-files`). What `pip install tool==1.2` pulls in isn't known from the command, so only `tool` is checked; install tools from a lockfile to have the rest checked. Shell is read, not run: a version built in a script, or a command assembled from variables set elsewhere, is reported as not checked. Container base images and OS packages (`apt-get`, `apk`) aren't read; the limbo feed covers registry packages only, and OSV-Scanner's `scan image` covers images.
 - **Maven resolution is close to Maven's, not identical** (F-132):
   - profiles that activate by JDK version, OS or property aren't evaluated, so their dependencies are missed (9 test dependencies of commons-text);
   - a module that depends on an unreleased sibling module (`1.0-SNAPSHOT` from the same build) can't be resolved; it's reported, with its direct dependencies still checked;

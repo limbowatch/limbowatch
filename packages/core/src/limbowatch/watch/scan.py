@@ -28,7 +28,7 @@ from limbowatch.models import (
     Upstream,
     UpstreamKind,
 )
-from limbowatch.watch import feedtrust, mapping, upstream
+from limbowatch.watch import feedtrust, mapping, pins, upstream
 from limbowatch.watch import upstream_check as upcheck
 from limbowatch.watch.candidates import FeedTooLarge, FeedUnreadable, Index, from_feed_zip
 from limbowatch.watch.match import match
@@ -512,6 +512,7 @@ async def scan(
     git_cache: Path | None = None,
     osv_commits: bool = True,
 ) -> ScanResult:
+    inv = (await pins.resolve([inv], http, online=upstream_check))[0]
     sh = await prepare(list(inv.dependencies), http, feed_zip=feed_zip, watchlist=watchlist, now=now,
                        upstream_check=upstream_check, upstreams=inv.upstreams, git_cache=git_cache,
                        osv_commits=osv_commits)  # fmt: skip
