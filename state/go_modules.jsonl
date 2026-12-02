@@ -69,6 +69,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/TomWright/dasel","path":"github.com/TomWright/dasel"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/VictoriaMetrics/VictoriaMetrics","path":"github.com/VictoriaMetrics/VictoriaMetrics"}
 {"checked_at":"2026-11-27T17:07:20Z","module":"github.com/VirusTotal/yara-x/go","path":"github.com/VirusTotal/yara-x/go"}
+{"checked_at":"2026-12-02T03:12:57Z","module":"github.com/WebReflection/flatted/golang","path":"github.com/WebReflection/flatted/golang"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Wei-Shaw/sub2api","path":"github.com/Wei-Shaw/sub2api"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/alexandre-daubois/ember","path":"github.com/alexandre-daubois/ember"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/almeidapaulopt/tsdproxy","path":"github.com/almeidapaulopt/tsdproxy"}
@@ -984,6 +985,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/linkerd/linkerd2","path":"github.com/linkerd/linkerd2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lucasdillmann/nginx-ignition","path":"github.com/lucasdillmann/nginx-ignition"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/luskaner/ageLANServer/server","path":"github.com/luskaner/ageLANServer/server"}
+{"checked_at":"2026-12-02T03:12:57Z","module":"github.com/luskaner/ageServer/server","path":"github.com/luskaner/ageServer/server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lxc/incus/v6","path":"github.com/lxc/incus/v6/client"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lxc/incus/v6","path":"github.com/lxc/incus/v6/cmd/incus"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lxc/incus/v6","path":"github.com/lxc/incus/v6/cmd/incusd"}
