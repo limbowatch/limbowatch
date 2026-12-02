@@ -57,9 +57,10 @@ class Feed:
     releases: list[Release]
     complete: bool  # reached `since`; False if a page failed or the page cap was hit
     cursor: str | None = None  # where the next run starts (the feed's own position when it has one)
-    # Stopped at the page cap, every page read: the cursor still moves on, or a newest-first feed would read the cap
-    # every run without ever reaching its old position (npm, stuck from 2026-11-11 to 12-01, F-234)
-    capped: bool = False
+    # Skipped releases it can never go back for: a newest-first feed stopped at its page cap (npm was stuck from
+    # 2026-11-11 to 12-01 re-reading 60 pages a run, F-234), or Packagist answered `resync` because `since` was more
+    # than 24 hours ago (F-235). Not complete, but the cursor moves on: keeping it would only repeat the gap.
+    gap: bool = False
 
     @property
     def newest(self) -> datetime | None:
@@ -83,9 +84,9 @@ async def ecosystems(
     out: list[Release] = []
     floor = since - overlap
 
-    def done(complete: bool, capped: bool = False) -> Feed:
+    def done(complete: bool, gap: bool = False) -> Feed:
         newest = max((r.published_at for r in out), default=since)
-        return Feed(registry, out, complete, max(newest, since).isoformat().replace("+00:00", "Z"), capped)
+        return Feed(registry, out, complete, max(newest, since).isoformat().replace("+00:00", "Z"), gap)
 
     for page in range(1, max_pages + 1):
         url = (f"{ECOSYSTEMS_API}/{quote(registry)}/packages?sort=latest_release_published_at&order=desc"
@@ -103,7 +104,7 @@ async def ecosystems(
                                p.get("dependent_repos_count")))  # fmt: skip
         if len(r.body) < 1000:
             return done(True)
-    return done(False, capped=True)
+    return done(False, gap=True)
 
 
 async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> Feed:
@@ -128,17 +129,23 @@ async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> F
             out.append(Release("proxy.golang.org", path, go_repo(path), when))
         if len(lines) < 2000:
             return Feed("proxy.golang.org", out, True, cursor.isoformat().replace("+00:00", "Z"))
-    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"), capped=True)
+    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"), gap=True)
 
 
 async def packagist(http: HttpClient, since: datetime) -> Feed:
     """Packagist packages updated after `since` (tagged releases; `~dev` branches skipped). The feed names
-    packages, not repositories: the tracker matches them to watched repos by name."""
+    packages, not repositories: the tracker matches them to watched repos by name. It keeps about 24 hours: from
+    further back it answers one `resync` action and no updates, which is a gap, not a quiet day (F-235)."""
     r = await http.get(f"{PACKAGIST_CHANGES}?since={int(since.timestamp() * 10_000)}")
     if r.status != 200 or not isinstance(r.body, dict) or "actions" not in r.body:
-        return Feed("packagist.org", [], False)  # e.g. {"error": ..., "timestamp": ...} when `since` is too old
+        return Feed("packagist.org", [], False)  # e.g. {"error": ..., "timestamp": ...}
+    actions = r.body.get("actions") or []
+    if any(isinstance(a, dict) and a.get("type") == "resync" for a in actions):
+        stamp = r.body.get("timestamp")  # Packagist's own clock, in 1/10,000 s like `since`
+        when = datetime.fromtimestamp(stamp / 10_000, UTC) if isinstance(stamp, int) else None
+        return Feed("packagist.org", [], False, when.isoformat().replace("+00:00", "Z") if when else None, gap=True)
     out = []
-    for a in r.body.get("actions") or []:
+    for a in actions:
         name = str(a.get("package", ""))
         if a.get("type") != "update" or name.endswith("~dev") or "/" not in name:
             continue

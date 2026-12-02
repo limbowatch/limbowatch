@@ -583,11 +583,11 @@ class Tracker:
             report.releases[feed.source] = {
                 "releases": len(feed.releases), "watched": len(hit) - len(new), "added": added,
                 "complete": feed.complete, "newest": _iso(feed.newest),  # a stale "newest" means the feed lags
-                "capped": feed.capped, "seconds": seconds.get(feed.source),
+                "gap": feed.gap, "seconds": seconds.get(feed.source),
             }  # fmt: skip
             # A complete feed moves on to its own position (now for Packagist). One that failed keeps its place; one
-            # that stopped at its page cap moves on too: newest first, it would never get back to the old place (F-234)
-            if feed.complete or feed.capped:
+            # with a gap it can't go back for moves on too, or it would repeat the gap every run (F-234, F-235)
+            if feed.complete or feed.gap:
                 self.store.set_cursor(f"releases:{feed.source}", feed.cursor or _iso(now) or "")
         log.info("releases collected", extra={"feeds": report.releases})
 

@@ -3716,6 +3716,26 @@ Answered:
   - Each release feed's seconds are now in `releases.<feed>.seconds`, to measure npm against Maven.
 - **Sources:** `tracker-data` state; ecosyste.ms packages API.
 
+### F-235
+- **Date:** 2026-12-02 · **Status:** confirmed (direct observation, official docs for the ecosyste.ms pools)
+- **Question:** What did the first tracker run with F-234's fix do, and what else loses or slows down release feeds?
+- **Method:**
+  - `state/runs.jsonl` and `state/cursors.jsonl` on `tracker-data` for run 46798791422 (2026-12-02 02:56 UTC, d67978f) and every earlier run's `releases.packagist.org`; that run's log.
+  - `GET https://packagist.org/metadata/changes.json?since=<now − N h>` for N = 2, 23, 25, 30, 48 (2026-12-02 ~09:28 UTC).
+  - https://ecosyste.ms/api, section "Rate limits and pooling".
+  - `gh run list --workflow tracker.yml --event schedule --limit 30`: creation time against the cron `17 6 * * *`.
+- **Result:**
+  - **Run 2026-12-02:** 1,029 s (was 794–1,609). collect_releases 562 s. Per feed: npmjs.org 556 s, nuget.org 517 s, pypi.org 389 s, repo1.maven.org 184 s, maven-central 120 s, proxy.golang.org 98 s, crates.io 91 s, rubygems.org 34 s. **npm stopped after 7 pages and NuGet after 8, each on a page that failed** (`failures: 2`, no exception logged, so non-200 answers after the client's retries). Both kept their cursors (npm's still 2026-11-11). 35 requests to packages.ecosyste.ms in all.
+  - **ecosyste.ms has two pools.** "The polite pool is our priority pool of known users", for requests that carry an email address (`mailto=` parameter, `mailto:` in the User-Agent, or a `From` header). "The common pool … will have less consistent response times, especially during peak periods." The tracker sends no email, so it's in the common pool; a default client User-Agent is refused outright (F-234).
+  - **Packagist keeps about 24 hours.** `since` 2 h ago: 1,109 actions; 23 h: 9,839 (9,805 updates); 25, 30 and 48 h: one action `{"type": "resync", "package": "*"}`, the same `timestamp`. `releases.packagist` counted only `update` actions, so a resync read as **a complete feed with 0 releases: 5 runs (2026-11-09, 11-16, 11-23, 11-30, 12-02), each over a 24-hour gap.**
+  - **GitHub starts the scheduled tracker 7.0–20.7 hours late** (30 runs from 2026-11-02; 13 of 29 gaps between runs over 24 h, the longest 31.5 h; none on 2026-12-01).
+- **Caveats:** the failed pages' status codes weren't logged. One run with per-feed times; ecosyste.ms speed varies through the day, and the runs fall at different hours because of the schedule delay.
+- **Implication:**
+  - A Packagist resync is now a gap: not complete, `gap: true` in the report, and the cursor moves to Packagist's `timestamp`, since the missed day can't be read from this feed. F-234's `Feed.capped` (report key `capped`) is renamed `Feed.gap` (`gap`) to cover both cases.
+  - Joining ecosyste.ms's polite pool needs a contact email in the tracker's requests to that host. Which address to publish there is the maintainer's decision.
+  - A run that comes more than 24 hours after the last misses Packagist releases, and the schedule delay makes that common. Starting the run from a timer that fires on time, or more than once a day, would keep gaps under 24 hours.
+- **Sources:** `tracker-data` state; GitHub Actions run 46798791422; Packagist metadata changes API; https://ecosyste.ms/api
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
