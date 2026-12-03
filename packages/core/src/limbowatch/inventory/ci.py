@@ -15,6 +15,7 @@ it is at scan time.
 
 from __future__ import annotations
 
+import fnmatch
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -91,6 +92,17 @@ def _seq(node: yaml.Node | None) -> list[yaml.Node]:
     return list(node.value) if isinstance(node, yaml.SequenceNode) else []
 
 
+def _once(nodes: list[yaml.Node], seen: set[int]) -> list[yaml.Node]:
+    """Nodes not walked yet. An alias is one shared node, so a file can name the same job or steps thousands of times
+    in a few bytes; each is read once, and the time stays in proportion to the file."""
+    out = []
+    for n in nodes:
+        if id(n) not in seen:
+            seen.add(id(n))
+            out.append(n)
+    return out
+
+
 def _first_line(node: yaml.ScalarNode) -> tuple[int, bool]:
     """(1-based line of the value's first line of text, whether later lines keep their place). A block scalar (`|`)
     starts on the line after its indicator; a folded one (`>`) joins lines, so only its first line is exact."""
@@ -134,7 +146,7 @@ def _action_ref(uses: str, src: str, line: int) -> Dependency | None:
 def composite_action(text: str, src: str, install_commands: bool) -> list[inst.Item]:
     out: list[inst.Item] = []
     seen: set[int] = set()
-    steps = [s for d in _docs(text) for s in _seq(_get(_get(d, "runs"), "steps"))]
+    steps = _once([s for d in _docs(text) for s in _seq(_get(_get(d, "runs"), "steps"))], seen)
     for step in steps:
         uses = _get(step, "uses")
         if isinstance(uses, yaml.ScalarNode) and (d := _action_ref(uses.value, src, uses.start_mark.line + 1)):
@@ -148,9 +160,10 @@ def workflow(text: str, src: str) -> list[inst.Item]:
     """`run:` steps of a GitHub workflow (its `uses:` are OSV-Scanner's)."""
     out: list[inst.Item] = []
     seen: set[int] = set()
-    for _, job in [j for d in _docs(text) for j in _items(_get(d, "jobs"))]:
-        for step in _seq(_get(job, "steps")):
-            out += _script(_get(step, "run"), src, seen)
+    for job in _once([j for d in _docs(text) for _, j in _items(_get(d, "jobs"))], seen):
+        for steps in _once([n for n in [_get(job, "steps")] if n is not None], seen):
+            for step in _once(_seq(steps), seen):
+                out += _script(_get(step, "run"), src, seen)
     return out
 
 
@@ -162,8 +175,24 @@ def gitlab_ci(text: str, src: str) -> list[inst.Item]:
         if key == "include":
             out += _components(node, src)
             continue
+        if not _once([node], seen):
+            continue
         for sk in _SCRIPT_KEYS:
             out += _script(_get(node, sk), src, seen)
+    return out
+
+
+def local_includes(text: str) -> list[str]:
+    """The files a GitLab CI file includes from its own project (`include: path`, `include: [{local: path}]`), as
+    paths from the project root; a glob pattern as written. Remote, template, project and component includes aren't
+    files here."""
+    out: list[str] = []
+    for d in _docs(text):
+        node = _get(d, "include")
+        for item in _seq(node) if isinstance(node, yaml.SequenceNode) else [node]:
+            path = item if isinstance(item, yaml.ScalarNode) else _get(item, "local")
+            if isinstance(path, yaml.ScalarNode) and not path.value.startswith(("http://", "https://")):
+                out.append(path.value.strip().lstrip("/"))
     return out
 
 
@@ -183,8 +212,12 @@ def _components(node: yaml.Node, src: str) -> list[inst.Item]:
     return out
 
 
+# A tracked build/ directory is source (build/package/Dockerfile in the common Go layout); untracked ones aren't listed
+NOT_READ = NOT_WALKED - {"build"}
+
+
 def _wanted(path: str, install_commands: bool) -> bool:
-    if any(p in NOT_WALKED for p in path.split("/")[:-1]):
+    if any(p in NOT_READ for p in path.split("/")[:-1]):
         return False
     if is_action(path):
         return True
@@ -203,14 +236,27 @@ def read(path: str, text: str, install_commands: bool) -> list[inst.Item]:
 
 def detect(root: Path, include_ignored: bool = False, install_commands: bool = False) -> Found:
     found = Found()
-    for f in files(root, include_ignored):
-        if not _wanted(f, install_commands):
-            continue
+    listed = files(root, include_ignored)
+    queue = [(f, False) for f in listed if _wanted(f, install_commands)]
+    done = {f for f, _ in queue}
+    while queue:
+        f, included = queue.pop(0)
         try:
             p = root / f
             if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_BYTES:
+                if included:
+                    found.unresolved.append(UnresolvedDependency(
+                        reason=Unchecked.LOCKFILE_UNREADABLE, source=f,
+                        detail="a GitLab CI file includes it, but it isn't a regular file in the project"))  # fmt: skip
                 continue
-            got = read(f, p.read_text(errors="replace"), install_commands)
+            text = p.read_text(errors="replace")
+            got = gitlab_ci(text, f) if included else read(f, text, install_commands)
+            if install_commands and (included or is_gitlab_ci(f)):
+                for inc in local_includes(text):  # read as GitLab CI whatever they're named
+                    for g in _matching(inc, listed):
+                        if g not in done:
+                            done.add(g)
+                            queue.append((g, True))
         except (OSError, yaml.YAMLError, RecursionError) as e:
             why = f"couldn't be read: {type(e).__name__}: {e}"[:200].replace("\n", " ")
             found.unresolved.append(UnresolvedDependency(reason=Unchecked.LOCKFILE_UNREADABLE, source=f, detail=why))
@@ -220,6 +266,16 @@ def detect(root: Path, include_ignored: bool = False, install_commands: bool = F
         for x in got:
             (found.dependencies if isinstance(x, Dependency) else found.unresolved).append(x)  # type: ignore[arg-type]
     return found
+
+
+def _matching(include: str, listed: list[str]) -> list[str]:
+    """The project's files an include names: the path itself, or what a glob (`ci/*.yml`, `**`) matches. A path that
+    leaves the project matches nothing; one that names no listed file is still read, to report it missing."""
+    if not include or ".." in include.split("/"):
+        return []
+    if "*" in include:
+        return [f for f in listed if fnmatch.fnmatchcase(f, include) and f.endswith((".yml", ".yaml"))]
+    return [include]
 
 
 def detect_safely(root: Path, include_ignored: bool = False, install_commands: bool = False) -> Found:
@@ -237,10 +293,10 @@ LOCAL_FIRST = ("npx ", "npm exec ", "npm x ", "bunx ", "bun x ")
 
 
 def combine(inv: Inventory, found: Found) -> Inventory:
-    """The inventory plus what the CI files declare. "No supported lockfile" goes when they declare anything. A
-    package `npx` runs without a version is left out when the project's lockfile has it: that's what runs."""
-    unresolved = [u for u in inv.unresolved
-                  if not (u.reason is Unchecked.NO_LOCKFILES and (found.dependencies or found.unresolved))]  # fmt: skip
+    """The inventory plus what the CI files declare. "No supported lockfile" stays: CI files don't declare the
+    project's own dependencies, so a project with only a Gemfile still says its gems weren't checked. A package `npx`
+    runs without a version is left out when the project's lockfile has it: that's what runs."""
+    unresolved = list(inv.unresolved)
     npm = {d.name for d in inv.dependencies if d.ecosystem == "npm"}
     found_unresolved = [u for u in found.unresolved
                         if not (u.reason is Unchecked.NO_VERSION and u.ecosystem == "npm" and u.name in npm

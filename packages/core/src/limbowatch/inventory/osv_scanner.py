@@ -206,8 +206,8 @@ def parse(
     failed = {_rel(path, root): err for path, err in extraction_errors(stderr)}
     for path, err in sorted(failed.items()):
         unresolved.append(UnresolvedDependency(reason=Unchecked.LOCKFILE_UNREADABLE, source=path, detail=err))
+    hint = "files a .gitignore excludes (also an enclosing repo's) are skipped; --scan-ignored includes them"
     if code == 128:
-        hint = "files a .gitignore excludes (also an enclosing repo's) are skipped; --scan-ignored includes them"
         unresolved.append(UnresolvedDependency(reason=Unchecked.NO_LOCKFILES, source=".", detail=hint))
     elif code not in (0, 1) and not (code == 127 and failed):
         tail = " ".join(stderr.strip().splitlines()[-3:])
@@ -224,6 +224,9 @@ def parse(
         d, u = _from_source(rel, text, result.get("packages") or [])
         deps += d
         unresolved += u
+    if code != 128 and sources and all(_workflow(s) for s in sources) and not failed:
+        # only the actions plugin found anything: the project's own dependencies are still unaccounted for
+        unresolved.append(UnresolvedDependency(reason=Unchecked.NO_LOCKFILES, source=".", detail=hint))
     poms = sorted({s for s in sources if _is_pom(s)})
     if poms:
         deps, unresolved = _transitive(poms, maven, resolve_maven, root, read, deps, unresolved)
@@ -291,6 +294,11 @@ def _unlocked_gradle(builds: Sequence[str], read_files: set[str]) -> list[Unreso
             out.append(UnresolvedDependency(reason=Unchecked.NO_GRADLE_LOCKFILE, source=b, ecosystem="maven",
                                             detail=hint))  # fmt: skip
     return out
+
+
+def _workflow(path: str) -> bool:
+    """A GitHub workflow, which the actions plugin reads (EXTRA_PLUGINS)."""
+    return f"/{path}".rpartition("/")[0].endswith("/.github/workflows")
 
 
 def own_report(text: str) -> bool:

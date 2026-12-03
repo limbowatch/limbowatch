@@ -862,7 +862,8 @@ def combine(inv: Inventory, det: Detected) -> Inventory:
     C/C++ build files when nothing was."""
     unresolved = [u for u in inv.unresolved
                   if not (u.reason is Unchecked.UNKNOWN_ECOSYSTEM and u.source in det.conan_locks)]  # fmt: skip
-    found = bool(inv.dependencies or det.upstreams or det.unresolved)
+    # the actions a workflow uses aren't the project's dependencies: "no supported lockfile" stays for them
+    found = any(d.ecosystem != "actions" for d in inv.dependencies) or bool(det.upstreams or det.unresolved)
     keep = []
     for u in unresolved:
         if u.reason is Unchecked.NO_LOCKFILES:

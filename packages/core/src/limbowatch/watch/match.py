@@ -20,7 +20,15 @@ import re
 
 from limbowatch.ecosystems import package_name
 from limbowatch.models import AdvisoryPackage, Dependency, Finding, MatchKind
-from limbowatch.versions import affected, already_fixed, commit_note, dotdot_readings, go_relation, norm_name
+from limbowatch.versions import (
+    affected,
+    already_fixed,
+    commit_note,
+    dotdot_readings,
+    go_relation,
+    match_name,
+    norm_name,
+)
 from limbowatch.watch.candidates import Candidate, Index
 
 
@@ -84,7 +92,7 @@ def match(
 ) -> list[Finding]:
     """Findings for one dependency: by package name first, then by its source repo."""
     out: dict[str, Finding] = {}
-    by_name = list(index.by_name.get((dep.ecosystem, norm_name(dep.ecosystem, dep.name)), []))
+    by_name = list(index.by_name.get((dep.ecosystem, match_name(dep.ecosystem, dep.name)), []))
     if dep.ecosystem == "go":
         by_name += go_candidates or []
     for c in by_name:
@@ -144,7 +152,7 @@ def _usable(p: AdvisoryPackage) -> bool:
 
 
 def _relation(dep: Dependency, advisory_name: str, module: str | None = None) -> str | None:
-    a, d = norm_name(dep.ecosystem, advisory_name), norm_name(dep.ecosystem, dep.name)
+    a, d = match_name(dep.ecosystem, advisory_name), match_name(dep.ecosystem, dep.name)
     if dep.ecosystem == "go":
         if module:  # the module containing the advisory's path is known: compare modules, not paths (F-113)
             rel = go_relation(module, d)

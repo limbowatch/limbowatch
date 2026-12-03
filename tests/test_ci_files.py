@@ -5,6 +5,7 @@ scanning."""
 from __future__ import annotations
 
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -198,11 +199,61 @@ def test_dockerfile_run_instructions() -> None:
     ])  # fmt: skip
     got = installs.dockerfile(text, "Dockerfile")
     assert deps(got) == [
-        ("pip", "poetry", "1.8.3", 6), ("pip", "httpx", "0.27.0", 6), ("pip", "flask", "3.0.3", 10),
+        ("pip", "httpx", "0.27.0", 6), ("pip", "flask", "3.0.3", 10),
         ("npm", "yarn", "1.22.22", 11), ("npm", "pm2", "5.4.0", 14),
     ]  # fmt: skip
-    assert unchecked(got) == [(Unchecked.NO_VERSION, "pip", "uvicorn")]
+    # a global ARG (before FROM) is empty in a stage that doesn't declare it again, as in Docker
+    assert unchecked(got) == [(Unchecked.NO_VERSION, "pip", "poetry"), (Unchecked.NO_VERSION, "pip", "uvicorn")]
     assert got[-1].line == 16
+
+
+def test_dockerfile_args_and_envs_are_scoped_to_their_stage() -> None:
+    text = "\n".join([
+        "ARG GLOBAL=1.0.0",
+        "FROM node AS base",
+        "ARG V=2.0.0",
+        "ENV E=3.0.0",
+        "ARG GLOBAL",
+        "RUN npm i -g a@$V b@$E c@$GLOBAL",
+        "FROM node",
+        "ARG V",
+        "RUN npm i -g d@$V e@$E f@$GLOBAL",
+        "FROM base AS child",
+        "RUN npm i -g g@$E h@$V",
+    ])  # fmt: skip
+    got = installs.dockerfile(text, "Dockerfile")
+    assert [(d[1], d[2]) for d in deps(got)] == [("a", "2.0.0"), ("b", "3.0.0"), ("c", "1.0.0"), ("g", "3.0.0")]
+    assert [u[2] for u in unchecked(got)] == ["d", "e", "f", "h"]  # another stage's ARG, or none: not known
+
+
+def test_dockerfile_edge_cases_from_review() -> None:
+    # a herestring isn't a heredoc; an empty line inside a continued RUN is skipped, as BuildKit does
+    got = installs.dockerfile("FROM x\nRUN cat <<< 'hello'\nRUN pip install a==1.0 \\\n\n    b==2.0", "Dockerfile")
+    assert [(d[1], d[2]) for d in deps(got)] == [("a", "1.0"), ("b", "2.0")]
+    # `#` inside a word isn't a comment; the rest of the instruction is read
+    got = installs.dockerfile(
+        "FROM x\nRUN pip install git+https://github.com/a/b.git#egg=b \\\n    && pip install requests==2.0.0", "D"
+    )
+    assert [(d[1], d[2]) for d in deps(got)] == [("requests", "2.0.0")]
+
+
+def test_shell_comments_prefixes_and_nested_scripts() -> None:
+    def names(script: str) -> list[str]:
+        return [x.name for x in installs.installs(script, "ci.yml")]
+
+    assert names("pip install foo==1.0 && echo a#b && npm i -g bar@1.0.0") == ["foo", "bar"]
+    assert names("python -m pip install pip==24.0 && [ $# -gt 0 ] && pip install bar==2.0") == ["pip", "bar"]
+    got = names("npm install user/repo#v1 && pip install x==2.0  # a comment: pip install y==1")
+    assert got == ["user/repo#v1", "x"]
+    assert names("echo '# not a comment' && pip install q==1.0") == ["q"]
+    assert names("if pip install foo==1.0; then echo; fi\nwhile pip install w==1.0; do :; done") == ["foo", "w"]
+    assert names("timeout 300 pip install t==1.0\ntimeout -s KILL 5m pip install u==1.0") == ["t", "u"]
+    assert names("env -i -u HOME PATH=/x pip install e==1.0\nnice -n 5 pip install n==1.0") == ["e", "n"]
+    assert names("bash -ec 'pip install s==1.0 && npm i -g t@2.0.0'\nsh -e -c \"gem install r -v 1.0\"") == [
+        "s", "t", "r"]  # fmt: skip
+    # a GitHub expression is one variable, found in linear time even when unclosed
+    assert names("pip install x==${{ matrix.v }}") == ["x"]
+    assert installs.commands("${{" * 50_000 + " pip install z==1.0")[-1].words[-1] == "z==1.0"
 
 
 def test_logical_lines_and_commands() -> None:
@@ -366,7 +417,8 @@ def test_combine_keeps_npx_of_a_locked_package_out() -> None:
     )  # fmt: skip
     out = ci.combine(inv, found)
     assert [d.name for d in out.dependencies] == ["tox", "vitest"]  # by file
-    assert [u.detail for u in out.unresolved] == ["pnpm dlx vitest", "npx wrangler"]
+    # "no supported lockfile" stays: CI files don't declare the project's own dependencies (review of 0.1.0a23)
+    assert [u.detail for u in out.unresolved] == ["", "pnpm dlx vitest", "npx wrangler"]
     assert out.sources == ("ci.yml",)
 
 
@@ -541,3 +593,69 @@ def test_action_ranges_in_the_feed_are_closed_by_a_version_never_a_commit() -> N
         [{"type": "ECOSYSTEM", "events": [{"introduced": "1.13.2"}, {"fixed": "1.13.6"}]}], [])  # fmt: skip
     assert osv_ranges("actions", "*", "592ce1becb9b6824badc14a803bcd9268cbea382") is None
     assert osv_ranges("npm", ">= 1.0.0", "20240101") is not None  # digits only: a version
+
+
+# --- review of 0.1.0a23 -----------------------------------------------------------------------------------------------
+
+
+def test_best_release_never_compares_tags_as_text() -> None:
+    c = "d" * 40
+    assert pins.best_release({"v9.0.0": c, "v10.0.0": c, "v1.0.0-01": c}, c) == "v10.0.0"  # semver can't read -01
+    assert pins.best_release({"v1.0.0-01": c}, c) is None  # nothing readable: reported, not guessed
+
+
+def test_action_and_nuget_names_match_regardless_of_case() -> None:
+    ix = index(rec("GHSA-1", "azure/setup-kubectl", ("GitHub Actions", "Azure/setup-kubectl", "< 4.0.0", "4.0.0")),
+               rec("GHSA-2", "dotnet/ef", ("NuGet", "dotnet-ef", "< 8.0.1", "8.0.1")))  # fmt: skip
+    kubectl = Dependency(ecosystem="actions", name="azure/setup-kubectl", version="v3.2.0", source="ci.yml")
+    [f] = match(kubectl, ix, mapping.action_repo(kubectl.name))
+    assert f.affected is True and f.ghsa_id == "GHSA-1"
+    [g] = match(Dependency(ecosystem="nuget", name="dotnet-EF", version="8.0.0", source="Dockerfile"), ix, None)
+    assert g.affected is True and g.ghsa_id == "GHSA-2"
+
+
+def test_no_lockfile_notice_stays_when_only_workflows_were_read(tmp_path: Path) -> None:
+    (tmp_path / ".github/workflows").mkdir(parents=True)
+    (tmp_path / ".github/workflows/ci.yml").write_text("jobs:\n  a:\n    steps:\n      - uses: actions/checkout@v4\n")
+    data = {"results": [{"source": {"path": str(tmp_path / ".github/workflows/ci.yml"), "type": "lockfile"},
+                         "packages": [{"package": {"name": "actions/checkout", "version": "v4",
+                                                   "ecosystem": "GitHub Actions"}}]}]}  # fmt: skip
+    inv = osv_scanner.parse(data, "", 0, tmp_path, lambda p: p.read_text())
+    assert [u.reason for u in inv.unresolved] == [Unchecked.NO_LOCKFILES]  # a Gemfile without a lock isn't read
+    lock = {"source": {"path": str(tmp_path / "requirements.txt"), "type": "lockfile"},
+            "packages": [{"package": {"name": "requests", "version": "2.31.0", "ecosystem": "PyPI"}}]}  # fmt: skip
+    (tmp_path / "requirements.txt").write_text("requests==2.31.0\n")
+    inv = osv_scanner.parse({"results": [*data["results"], lock]}, "", 0, tmp_path, lambda p: p.read_text())
+    assert not inv.unresolved
+
+
+def test_yaml_aliases_are_walked_once() -> None:
+    steps = "\n".join(f"      - run: pip install p{i}==1.0" for i in range(200))
+    jobs = "\n".join(f"  j{i}: *job" for i in range(2000))
+    text = f"x: &job\n  steps:\n{steps}\njobs:\n{jobs}\n"
+    got = ci.workflow(text, ".github/workflows/ci.yml")
+    assert len(got) == 200  # each step once, however many jobs share it
+
+
+def test_gitlab_local_includes_and_build_dir_are_read(tmp_path: Path) -> None:
+    (tmp_path / "ci").mkdir()
+    (tmp_path / "build/package").mkdir(parents=True)
+    (tmp_path / ".gitlab-ci.yml").write_text(
+        "include:\n  - local: /ci/jobs.yml\n  - 'ci/more/*.yml'\n  - local: ci/missing.yml\n"
+        "  - remote: https://example.com/x.yml\n  - template: Auto-DevOps.gitlab-ci.yml\n"
+    )
+    (tmp_path / "ci/jobs.yml").write_text("include: ci/nested.yml\nbuild:\n  script: pip install a==1.0\n")
+    (tmp_path / "ci/nested.yml").write_text("test:\n  script: [npm i -g b@2.0.0]\n")
+    (tmp_path / "ci/more").mkdir()
+    (tmp_path / "ci/more/lint.yml").write_text("lint:\n  script: gem install c -v 3.0\n")
+    (tmp_path / "build/package/Dockerfile").write_text("FROM x\nRUN pip install d==4.0\n")
+    # tracked, so build/ is source (an untracked tree's build/ is never walked)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "add", "-A"], check=True)
+    found = ci.detect(tmp_path, install_commands=True)
+    assert sorted((d.name, d.source) for d in found.dependencies) == [
+        ("a", "ci/jobs.yml"), ("b", "ci/nested.yml"), ("c", "ci/more/lint.yml"), ("d", "build/package/Dockerfile"),
+    ]  # fmt: skip
+    assert [(u.reason, u.source) for u in found.unresolved] == [(Unchecked.LOCKFILE_UNREADABLE, "ci/missing.yml")]
+    assert ci.local_includes("include: ../../etc/passwd\n") == ["../../etc/passwd"]
+    assert ci._matching("../../etc/passwd", []) == []  # never leaves the project

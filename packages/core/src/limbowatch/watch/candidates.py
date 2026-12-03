@@ -16,7 +16,7 @@ from typing import Any
 from limbowatch.ecosystems import by_osv, package_name
 from limbowatch.models import AdvisoryPackage, CveLabel, RepoAdvisory
 from limbowatch.publish.feed import is_unpackaged
-from limbowatch.versions import norm_name
+from limbowatch.versions import match_name
 
 
 @dataclass(frozen=True)
@@ -125,4 +125,4 @@ class Index:
         for p in c.adv.packages:
             n = package_name(p.ecosystem, p.name)
             if n is not None and n.valid:
-                self.by_name[(p.ecosystem, norm_name(p.ecosystem, n.name))].append(c)
+                self.by_name[(p.ecosystem, match_name(p.ecosystem, n.name))].append(c)

@@ -22,8 +22,14 @@ from limbowatch.models import Dependency, Unchecked, UnresolvedDependency
 Item = Dependency | UnresolvedDependency
 
 _SEPARATORS = {";", "&&", "||", "|", "&", "(", ")", ";;", "|&", "{", "}", "!", "then", "do", "else", "elif"}
-_PREFIXES = {"sudo", "exec", "time", "nice", "command", "nohup", "env", "xargs", "eval"}
-_SUDO_VALUE = {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"}
+_PREFIXES = {"sudo", "exec", "time", "nice", "command", "nohup", "env", "xargs", "eval", "timeout",
+             "if", "while", "until"}  # fmt: skip
+# options that take a value, of the prefixes that have options
+_PREFIX_VALUE = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"},
+                 "env": {"-u", "--unset", "-C", "--chdir", "-S", "--split-string"},
+                 "timeout": {"-s", "--signal", "-k", "--kill-after"},
+                 "nice": {"-n", "--adjustment"}}  # fmt: skip
+_SHELLS = {"sh", "bash", "ash", "dash", "zsh", "ksh"}
 _ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 # A variable, special parameter or command substitution. Unquoted, `x@$(cmd)` reaches us as `x@$`: the lexer splits
 # at `(`. `${a[@]}` may be cut at its `@` (npm's name@version), leaving `${a[`.
@@ -36,7 +42,7 @@ _BOUND = re.compile(r"=|v?\d")
 # `2>&1`, `>&-` and `&>`: the lexer would split them at `&`, a separator, and end the command there
 _FD_DUP = re.compile(r"(?<![\w$])\d*[<>]&(?:\d+-?|-)")
 _AMP_REDIRECT = re.compile(r"(?<![&\w])&(?=>)")
-_GH_EXPR = re.compile(r"\$\{\{.*?\}\}", re.S)
+_WORD_START = frozenset(" \t\n;&|()")
 _SEMVER = re.compile(r"v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?")
 _GO_VERSION = re.compile(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+incompatible)?")
 _PLAIN_VERSION = re.compile(r"v?\d+(?:\.\d+)*(?:[.-]?[A-Za-z]+\d*)?")
@@ -68,20 +74,51 @@ def logical_lines(script: str, first_line: int) -> Iterator[tuple[str, int]]:
         yield " ".join(buf), start
 
 
+def _gh_expressions(script: str) -> str:
+    """`${{ ... }}` (a GitHub expression, filled in before the shell runs) as one variable. In linear time: the file
+    comes from the repository being scanned."""
+    out, i = [], 0
+    while (j := script.find("${{", i)) >= 0 and (k := script.find("}}", j + 3)) >= 0:
+        out += [script[i:j], "${GITHUB_EXPRESSION}"]
+        i = k + 2
+    return "".join([*out, script[i:]])
+
+
+def strip_comment(line: str) -> str:
+    """The line up to its comment. As in the shell, `#` starts one only at the start of a word and outside quotes:
+    `a#b`, `$#` and `user/repo#v1` are words (shlex would cut them, and the rest of the line with them)."""
+    quote = ""
+    i = 0
+    while i < len(line):
+        c = line[i]
+        if quote == "'":
+            quote = "" if c == "'" else quote
+        elif c == "\\":
+            i += 1
+        elif quote:
+            quote = "" if c == '"' else quote
+        elif c in "'\"":
+            quote = c
+        elif c == "#" and (i == 0 or line[i - 1] in _WORD_START):
+            return line[:i]
+        i += 1
+    return line
+
+
 def commands(script: str, first_line: int = 1) -> list[Command]:
     """Simple commands in a shell script: split at `;`, `&&`, `||`, pipes and newlines, comments dropped. A line the
     shell lexer can't read (an unclosed quote spanning lines) is split on spaces instead."""
     out: list[Command] = []
-    script = _GH_EXPR.sub("${GITHUB_EXPRESSION}", script)
+    script = _gh_expressions(script)
     for text, line in logical_lines(script, first_line):
-        text = _AMP_REDIRECT.sub(" ", _FD_DUP.sub(" ", text))
+        text = _AMP_REDIRECT.sub(" ", _FD_DUP.sub(" ", strip_comment(text)))
         try:
             lex = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
             lex.whitespace_split = True
-            lex.commenters = "#"
+            lex.commenters = ""
             words = list(lex)
         except ValueError:
-            words = text.split("#", 1)[0].split()
+            words = text.split()
         cur: list[str] = []
         target = False  # the next word is a redirection's target
         for w in words:
@@ -111,9 +148,11 @@ def _strip_prefixes(words: list[str]) -> list[str]:
             i += 1
         elif w in _PREFIXES:
             i += 1
-            if w == "sudo":
-                while i < len(words) and words[i].startswith("-"):
-                    i += 2 if words[i] in _SUDO_VALUE else 1
+            with_value = _PREFIX_VALUE.get(w, set())
+            while i < len(words) and words[i].startswith("-") and len(words[i]) > 1 and w in _PREFIX_VALUE:
+                i += 2 if words[i] in with_value else 1
+            if w == "timeout" and i < len(words):
+                i += 1  # the duration
         else:
             break
     return words[i:]
@@ -528,11 +567,26 @@ def _pipx(ctx: _Ctx, sub: str, words: list[str]) -> None:
         pip_spec(ctx, args[0])
 
 
+def _shell_c(words: list[str]) -> str | None:
+    """The script of `sh -c 'script'` (also `bash -ec`, `bash -e -c`), read like any other."""
+    if not words or words[0].rsplit("/", 1)[-1] not in _SHELLS:
+        return None
+    for i, w in enumerate(words[1:], 1):
+        if not w.startswith("-") or w.startswith("--"):
+            return None
+        if "c" in w[1:]:
+            return words[i + 1] if i + 1 < len(words) else None
+    return None
+
+
 def installs(script: str, src: str, first_line: int = 1) -> list[Item]:
     """Every package the commands in `script` install by name, as a dependency (exact version) or unchecked entry."""
     out: list[Item] = []
     for cmd in commands(script, first_line):
         words = _strip_prefixes(cmd.words)
+        if inner := _shell_c(words):
+            out += installs(inner, src, cmd.line)
+            continue
         found = _dispatch(words)
         if found is None:
             continue
@@ -544,34 +598,49 @@ def installs(script: str, src: str, first_line: int = 1) -> list[Item]:
 # --- Dockerfiles ----------------------------------------------------------------------------------------------------
 
 _INSTRUCTION = re.compile(r"^\s*([A-Za-z]+)(?:\s+(.*))?$", re.S)
-_HEREDOC = re.compile(r"<<-?\s*([\"']?)([A-Za-z_][A-Za-z0-9_]*)\1")
+_HEREDOC = re.compile(r"(?<!<)<<(?!<)-?\s*([\"']?)([A-Za-z_][A-Za-z0-9_]*)\1")  # `<<<` is a herestring
 _DOCKER_VAR = re.compile(r"\$(?:\{([A-Za-z_][A-Za-z0-9_]*)(?::?[-+][^}]*)?\}|([A-Za-z_][A-Za-z0-9_]*))")
 
 
-def _docker_vars(text: str, known: dict[str, str]) -> None:
-    """ARG name=default, ENV name=value (or ENV name value): literal values only."""
+def _docker_vars(text: str, env: bool) -> list[tuple[str, str | None, bool]]:
+    """`ARG name[=default] ...` or `ENV name=value ...` (or `ENV name value`): (name, literal value, whether a value
+    is given). The value is None when it's set from a variable, which isn't known."""
     try:
         words = shlex.split(text)
     except ValueError:
-        return
-    if len(words) == 2 and "=" not in words[0]:  # ENV name value
-        known[words[0]] = words[1]
-        return
+        return []
+    if env and len(words) == 2 and "=" not in words[0]:  # ENV name value
+        return [(words[0], None if _VARIABLE.search(words[1]) else words[1], True)]
+    out: list[tuple[str, str | None, bool]] = []
     for w in words:
         k, sep, v = w.partition("=")
-        if sep and not _VARIABLE.search(v):
-            known[k] = v
+        out.append((k, v if sep and not _VARIABLE.search(v) else None, bool(sep)))
+    return out
 
 
-def _subst(s: str, known: dict[str, str]) -> str:
-    return _DOCKER_VAR.sub(lambda m: known.get(m.group(1) or m.group(2), m.group(0)), s)
+def _from(body: str) -> tuple[str, str | None]:
+    """`FROM [--platform=...] image [AS name]`: (image, stage name), lowercased as Docker compares them."""
+    words = [w for w in body.split() if not w.startswith("--")]
+    image = words[0].lower() if words else ""
+    name = words[2].lower() if len(words) >= 3 and words[1].lower() == "as" else None
+    return image, name
+
+
+def _subst(s: str, known: dict[str, str | None]) -> str:
+    return _DOCKER_VAR.sub(lambda m: known.get(m.group(1) or m.group(2)) or m.group(0), s)
 
 
 def dockerfile(text: str, src: str) -> list[Item]:
     """Packages installed by `RUN` instructions (shell form, exec form, and heredocs). `ARG` defaults and `ENV` values
-    set earlier in the file are substituted; a build argument passed at build time may differ."""
+    are substituted with Docker's scoping: a stage sees its own `ARG`s and `ENV`s, a global `ARG` (before the first
+    `FROM`) only where the stage declares it again, and the `ENV`s of the stage it starts from. A build argument
+    passed at build time may differ."""
     out: list[Item] = []
-    known: dict[str, str] = {}
+    global_args: dict[str, str | None] = {}
+    stage_env: dict[str, dict[str, str | None]] = {}  # each named stage's ENV, for a stage built FROM it
+    env: dict[str, str | None] = {}
+    known: dict[str, str | None] = {}  # what $NAME is in the current stage; None: set, but not to a known value
+    in_stage = False
     lines = text.split("\n")
     i = 0
     while i < len(lines):
@@ -580,7 +649,8 @@ def dockerfile(text: str, src: str) -> list[Item]:
         while buf[-1].rstrip().endswith("\\") and i + 1 < len(lines):
             i += 1
             nxt = lines[i]
-            if nxt.lstrip().startswith("#"):  # a comment line inside a continued instruction is skipped
+            # comment lines and (as BuildKit reads them) empty lines inside a continued instruction are skipped
+            if not nxt.strip() or nxt.lstrip().startswith("#"):
                 continue
             buf[-1] = buf[-1].rstrip()[:-1]
             buf.append(nxt)
@@ -591,8 +661,24 @@ def dockerfile(text: str, src: str) -> list[Item]:
         if m is None:
             continue
         kw, body = m.group(1).upper(), (m.group(2) or "")
-        if kw in ("ARG", "ENV"):
-            _docker_vars(body, known)
+        if kw == "FROM":
+            image, name = _from(body)
+            env = dict(stage_env.get(image, {}))
+            known = dict(env)
+            in_stage = True
+            if name:
+                stage_env[name] = env
+            continue
+        if kw == "ARG":
+            for k, v, given in _docker_vars(body, env=False):
+                if not in_stage:
+                    global_args[k] = v
+                else:  # `ARG NAME` in a stage takes the global default, if any
+                    known[k] = v if given else global_args.get(k)
+            continue
+        if kw == "ENV":
+            for k, v, _ in _docker_vars(body, env=True):
+                env[k] = known[k] = v
             continue
         if kw != "RUN":
             continue

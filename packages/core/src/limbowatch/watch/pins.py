@@ -38,10 +38,9 @@ def best_release(tags: dict[str, str], commit: str) -> str | None:
     """The highest full-version tag (`v4.1.2`, not `v4` or `latest`) pointing at `commit`; a full commit, or a prefix
     of at least 7 characters."""
     hits = [t for t, c in tags.items() if c == commit or (len(commit) < 40 and c.startswith(commit))]
-    releases = sorted((t for t in hits if is_release(t)), key=lambda t: (len(t), t))  # of equal versions, the shortest
-    if not releases:
-        return None
-    return highest("actions", releases) or releases[-1]
+    # of equal versions, the shortest; a tag the version ordering can't read is left out, never compared as text
+    releases = sorted((t for t in hits if is_release(t) and highest("actions", [t])), key=lambda t: (len(t), t))
+    return highest("actions", releases) if releases else None
 
 
 def action(d: Dependency, tags: dict[str, str] | None, online: bool) -> Dependency | UnresolvedDependency:

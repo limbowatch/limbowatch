@@ -708,11 +708,19 @@ def highest(ghsa_ecosystem: str, versions: list[str]) -> str | None:
 
 
 def norm_name(ghsa_ecosystem: str, name: str) -> str:
+    """A package name as finding keys and `--state` hold it. GitHub owner/repo is case-insensitive (`Azure/login`)."""
     if ghsa_ecosystem == "pip":
         return re.sub(r"[-_.]+", "-", name).lower()
-    if ghsa_ecosystem in ("npm", "rust", "composer"):
+    if ghsa_ecosystem in ("npm", "rust", "composer", "actions"):
         return name.lower()
     return name
+
+
+def match_name(ghsa_ecosystem: str, name: str) -> str:
+    """A package name as advisories are matched to it: `norm_name`, and NuGet IDs regardless of case, as NuGet reads
+    them (`dotnet tool install dotnet-EF`). Kept apart from `norm_name` so existing finding keys don't change."""
+    n = norm_name(ghsa_ecosystem, name)
+    return n.lower() if ghsa_ecosystem == "nuget" else n
 
 
 _DOTDOT_V = r"v?\d[\w+-]*(?:\.[\w+-]+)*"
