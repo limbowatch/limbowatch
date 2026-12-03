@@ -340,6 +340,19 @@ def test_own_feed_pipelines_build_with_the_release_the_action_pins() -> None:
             assert re.search(r"@[0-9a-f]{40} # v", line), line
 
 
+def test_own_feed_pipelines_watch_the_seed_lists_limbo_watch_does() -> None:
+    """A popular feed watches what limbo.watch's tracker does; a seed newer than the pinned release is skipped."""
+    tracker = (ROOT / ".github/workflows/tracker.yml").read_text()
+    seeds = set(re.findall(r"--seed tracker/seeds/([\w-]+\.txt)", tracker))
+    assert "advisory-db-reports.txt" in seeds
+    for path in (OWN_FEED_GITHUB, OWN_FEED_GITLAB):
+        text = path.read_text()
+        named = set(re.findall(r"\.limbowatch/tracker/seeds/([\w-]+\.txt)", text))
+        named |= {f"{n}.txt" for group in re.findall(r"seeds/\{([\w,-]+)\}\.txt", text) for n in group.split(",")}
+        assert seeds <= named, (path.name, seeds - named)
+        assert "f=.limbowatch/tracker/seeds/advisory-db-reports.txt\n" in text and 'if [ -f "$f" ]; then' in text
+
+
 def test_own_feed_pipelines_build_only_the_feed_and_keep_their_state() -> None:
     gh = yaml.safe_load(OWN_FEED_GITHUB.read_text())
     steps = gh["jobs"]["build"]["steps"]

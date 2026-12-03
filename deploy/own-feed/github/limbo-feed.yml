@@ -126,6 +126,9 @@ jobs:
             for f in .limbowatch/tracker/seeds/{popular-upstreams,top100-upstreams,top-packages,cpp-upstreams}.txt; do
               seeds+=(--seed "/work/$f")
             done
+            # repos asked about on github/advisory-database's issue tracker, in releases after 0.1.0a22
+            f=.limbowatch/tracker/seeds/advisory-db-reports.txt
+            if [ -f "$f" ]; then seeds+=(--seed "/work/$f"); fi
           fi
           for f in tracker-seeds/*.txt; do
             [ -f "$f" ] && seeds+=(--seed "/work/$f")

@@ -88,6 +88,9 @@ pages:
                  .limbowatch/tracker/seeds/top-packages.txt .limbowatch/tracker/seeds/cpp-upstreams.txt; do
           set -- "$@" --seed "$f"
         done
+        # repos asked about on github/advisory-database's issue tracker, in releases after 0.1.0a22
+        f=.limbowatch/tracker/seeds/advisory-db-reports.txt
+        if [ -f "$f" ]; then set -- "$@" --seed "$f"; fi
       fi
       for f in tracker-seeds/*.txt; do
         if [ -f "$f" ]; then set -- "$@" --seed "$f"; fi
