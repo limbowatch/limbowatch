@@ -28038,7 +28038,15 @@
 {"at":"2026-12-03T05:50:30Z","event":"first seen","ghsa_id":"GHSA-c35r-vv88-685j","id":35235}
 {"at":"2026-12-03T05:50:30Z","event":"first seen","ghsa_id":"GHSA-58gc-x37j-xv3x","id":35236}
 {"at":"2026-12-03T05:50:30Z","event":"first seen","ghsa_id":"GHSA-825g-fp4p-9rf5","id":35237}
+{"at":"2026-12-03T06:38:03Z","event":"CVE-2026-126333 RESERVED -> PUBLISHED","ghsa_id":"GHSA-82c8-2w33-xggc","id":35238}
+{"at":"2026-12-03T06:38:03Z","event":"CVE-2026-135701 RESERVED -> PUBLISHED","ghsa_id":"GHSA-85xv-49qm-66hh","id":35239}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-pq8x-xpgp-rvmh","id":3523}
+{"at":"2026-12-03T06:38:03Z","event":"CVE-2026-137159 RESERVED -> PUBLISHED","ghsa_id":"GHSA-hg4m-9gg5-r5hj","id":35240}
+{"at":"2026-12-03T06:38:03Z","event":"first seen","ghsa_id":"GHSA-7f6h-27xg-f2fh","id":35241}
+{"at":"2026-12-03T06:38:03Z","event":"first seen","ghsa_id":"GHSA-x3vc-q6mj-47vp","id":35242}
+{"at":"2026-12-03T06:38:03Z","event":"first seen","ghsa_id":"GHSA-gcqg-ff79-4cv4","id":35243}
+{"at":"2026-12-03T06:38:03Z","event":"first seen","ghsa_id":"GHSA-j98v-3g4j-gvmp","id":35244}
+{"at":"2026-12-03T06:38:03Z","event":"first seen","ghsa_id":"GHSA-74vj-gq94-gp9r","id":35245}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-x58h-3mx5-q44r","id":3524}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-hxhc-246f-rvqc","id":3525}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-m6qc-j894-7h9r","id":3526}
