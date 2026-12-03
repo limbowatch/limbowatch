@@ -3793,7 +3793,7 @@ Answered:
 - **Sources:** OSV-Scanner 2.7.1 output; the live feed and `tracker-data` state; output in the session scratchpad.
 
 ### F-239
-- **Date:** 2026-12-03 · **Status:** confirmed (direct observation; the cron trigger itself not yet observed in production)
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation); the cron trigger's first production run is [F-240](#f-240)
 - **Question:** How late does GitHub start the tracker's scheduled run now, and how can the daily run start on time?
 - **Method:**
   - `gh run list --workflow tracker.yml --event schedule --limit 100`: each run's creation time against its slot, the cron `17 6 * * *` (06:17 UTC; a run before 06:17 belongs to the previous day's slot). 35 runs, slots 2026-10-28 to 12-01.
@@ -3806,6 +3806,19 @@ Answered:
 - **Caveats:** GitHub documents that scheduled runs can be delayed under load, and gives no bound. The cron trigger's first production run is pending: it needs the `TRACKER_DISPATCH_TOKEN` secret (deploy/README.md).
 - **Implication:** The daily run is now started by the limbo.watch Worker's cron at 06:17 UTC through `workflow_dispatch` with `daily: true`; GitHub's schedule stays as the fallback. A `gate` job lets the first daily run since the slot run and skips a later one, unless the first failed or was cancelled; runs started by hand always run and never report. A skipped run still ends `success`, so the site rebuilds once more from unchanged state; each feed record keeps its bytes and `modified` (F-174).
 - **Sources:** GitHub Actions run history of limbowatch/limbowatch; [GitHub Docs: schedule event](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule); [Cloudflare Workers cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
+### F-240
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Does the Worker's cron start the daily tracker run on time (F-239), and what does setting its secret in the Cloudflare dashboard do to later deploys?
+- **Method:**
+  - `TRACKER_DISPATCH_TOKEN` saved in the dashboard (Workers → limbowatch-site → Settings → Variables and Secrets) about 06:05 UTC; `gh run list --workflow tracker.yml` after 06:17.
+  - `worker.yml` started by hand twice: run 47047715724, then run 47049046976 with `WRANGLER_LOG=debug` (wrangler 4.162.0, headers redacted). wrangler's `deploy` code read in `node_modules/wrangler/wrangler-dist/cli.js` (`last_deployed_from`, `fetchWorkerConfig`).
+- **Result:**
+  - **The cron works.** Run 47048881983, `tracker (daily)`, event `workflow_dispatch`, was created at 06:17:16 UTC, 16 seconds after the slot; its gate let it run.
+  - **Saving a secret in the dashboard broke CI deploys.** The Worker's `last_deployed_from` becomes `dash`, and `wrangler deploy` then reads the dashboard configuration before uploading: the service's bindings, routes, workers.dev subdomain and metadata, and the cron schedules, in parallel. One of the five got `403 Forbidden` with the CI token (Account: Workers Scripts Edit; zone: Workers Routes Edit, Zone Read), and wrangler stopped before uploading. It stops at the first failure, so the log doesn't say which. The same token had written the schedules and the routes on the morning's deploy, so a read-only listing (most likely the service's routes) is the one refused. wrangler has no flag to skip the check.
+- **Caveats:** which endpoint was refused isn't certain. Whether the dashboard deploy reset the route's fail-open setting (F-183) wasn't checked: no token at hand could read it.
+- **Implication:** The Worker's secrets are set with `wrangler secret put`, never in the dashboard (deploy/README.md). To recover, one deploy by hand with the maintainer token resets `last_deployed_from`, and `cf_rules.py --routes-only` restores fail-open.
+- **Sources:** GitHub Actions runs 47048881983, 47047715724, 47049046976; wrangler 4.162.0 source.
 
 ## Archive
 

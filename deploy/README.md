@@ -52,6 +52,13 @@ and checks the live answer. It can also be started by hand (Actions â†’ worker â
 
 Until it's set, the cron fails and the daily run waits for GitHub's schedule, as before.
 
+**Don't change the Worker in the Cloudflare dashboard, secrets included.** The Worker is then marked as last
+deployed from the dashboard, and every `wrangler deploy` first reads its dashboard configuration. The CI token is
+refused one of those reads (403), so `worker.yml` fails with "Unable to fetch bindings, routes, or services metadata"
+(F-240). To recover, deploy once by hand with the maintainer token (`cd deploy/worker && npx wrangler deploy`, which
+keeps the secrets), then run `cf_rules.py --routes-only` as above. `worker.yml` has a `debug` input that logs
+wrangler's API requests, with the token redacted.
+
 **Cache-Control** needs no Worker deploy: `scripts/sync_r2.py` stores it on each object, and both the bucket and the
 Worker send what's stored.
 
