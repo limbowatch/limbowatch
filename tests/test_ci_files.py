@@ -130,7 +130,7 @@ def test_variables_comments_and_other_commands() -> None:
 
 
 def test_redirections_and_value_flags_are_not_packages() -> None:
-    # Seen in real files (F-243): `2>` and the log file were read as packages, and so was uv's `--torch-backend cpu`
+    # Seen in real files (F-244): `2>` and the log file were read as packages, and so was uv's `--torch-backend cpu`
     got = installs.installs(
         "pnpm install --frozen-lockfile > /tmp/install.log 2>&1 || cat /tmp/install.log\n"
         "npm install -g tool@1.0.0 2>/dev/null >>log &>all <in\n"
@@ -144,8 +144,23 @@ def test_redirections_and_value_flags_are_not_packages() -> None:
     assert [c.words for c in installs.commands("a > f 2>&1; b 3<&0 x")] == [["a"], ["b", "x"]]
 
 
+def test_a_quoted_version_bound_is_not_a_redirection() -> None:
+    # The lexer drops quotes, so `-v '>=7'` reaches the reader as `>=7`. Read as a redirection, it took the next
+    # package along as its target, and that package went unreported. `&>` used to end the command at `&`.
+    got = installs.installs(
+        "gem install rails -v '>=7'\n"
+        "cargo install foo --version '<2' && cargo install bar --version =1.2.3\n"
+        "pip install a &> log b==1.0 &>>log2 c==2.0; pnpm install 2>&-; pip install d==3.0 >&2\n",
+        "Dockerfile",
+    )
+    assert deps(got) == [("rust", "bar", "1.2.3", 2), ("pip", "b", "1.0", 3), ("pip", "c", "2.0", 3),
+                         ("pip", "d", "3.0", 3)]  # fmt: skip
+    assert unchecked(got) == [(Unchecked.RANGE_ONLY, "rubygems", "rails"), (Unchecked.RANGE_ONLY, "rust", "foo"),
+                              (Unchecked.NO_VERSION, "pip", "a")]  # fmt: skip
+
+
 def test_command_substitution_is_a_variable() -> None:
-    # Seen in real Dockerfiles (F-243): the version is whatever the command prints, not a range
+    # Seen in real Dockerfiles (F-244): the version is whatever the command prints, not a range
     got = installs.installs(
         'npm i -g pnpm@$(node -p \'require("./package.json").packageManager.split("@")[1]\')\n'
         'pip install "tool==$(cat VERSION)"\n'

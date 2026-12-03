@@ -527,7 +527,7 @@ def _fresh(last: str | None, now: datetime) -> bool:
 
 def _partial(d: Dependency, reason: Unchecked, detail: str) -> UnresolvedDependency:
     return UnresolvedDependency(reason=reason, source=d.source, name=d.name, version=d.version, ecosystem=d.ecosystem,
-                                detail=detail, line=d.line)  # fmt: skip
+                                detail=detail, line=d.line, installed_by=d.installed_by)  # fmt: skip
 
 
 def watchlist_repos(data: bytes) -> dict[str, str]:

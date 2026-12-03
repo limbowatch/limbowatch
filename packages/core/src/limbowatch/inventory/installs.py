@@ -28,9 +28,14 @@ _ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 # A variable, special parameter or command substitution. Unquoted, `x@$(cmd)` reaches us as `x@$`: the lexer splits
 # at `(`. `${a[@]}` may be cut at its `@` (npm's name@version), leaving `${a[`.
 _VARIABLE = re.compile(r"\$(?:\{[^}]*\}?|[A-Za-z_][A-Za-z0-9_]*|[\d@*#?!$-]|\(|$)|`")
-# A redirection: `>`, `2>>`, `&>`, `<` alone (its target is the next word) or with the target attached
-_REDIRECT = re.compile(r"(\d*|&)(>>?|<<?|>\|)(\S*)")
-_FD_DUP = re.compile(r"(?<![\w$])\d*[<>]&\d+-?")  # 2>&1: the lexer would split it at `&`, a separator
+# A redirection: `>`, `2>>`, `<` alone (its target is the next word) or with the target attached. The lexer has
+# dropped the quotes by then, so `-v '>=7'` reaches us as `>=7`: an attached target that starts like a version is a
+# version bound, never a file (F-244).
+_REDIRECT = re.compile(r"\d*(>>?|<<?|>\|)(\S*)")
+_BOUND = re.compile(r"=|v?\d")
+# `2>&1`, `>&-` and `&>`: the lexer would split them at `&`, a separator, and end the command there
+_FD_DUP = re.compile(r"(?<![\w$])\d*[<>]&(?:\d+-?|-)")
+_AMP_REDIRECT = re.compile(r"(?<![&\w])&(?=>)")
 _GH_EXPR = re.compile(r"\$\{\{.*?\}\}", re.S)
 _SEMVER = re.compile(r"v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?")
 _GO_VERSION = re.compile(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+incompatible)?")
@@ -69,7 +74,7 @@ def commands(script: str, first_line: int = 1) -> list[Command]:
     out: list[Command] = []
     script = _GH_EXPR.sub("${GITHUB_EXPRESSION}", script)
     for text, line in logical_lines(script, first_line):
-        text = _FD_DUP.sub(" ", text)
+        text = _AMP_REDIRECT.sub(" ", _FD_DUP.sub(" ", text))
         try:
             lex = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
             lex.whitespace_split = True
@@ -83,8 +88,8 @@ def commands(script: str, first_line: int = 1) -> list[Command]:
             if target and w not in _SEPARATORS:
                 target = False
                 continue
-            if r := _REDIRECT.fullmatch(w):
-                target = not r.group(3)
+            if (r := _REDIRECT.fullmatch(w)) and not _BOUND.match(r.group(2)):
+                target = not r.group(2)
                 continue
             target = False
             if w in _SEPARATORS:
