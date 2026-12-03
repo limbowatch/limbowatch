@@ -139,7 +139,7 @@ Open:
 - Q30. Does the GitHub integration work unchanged on GitHub Enterprise Server (API under `/api/v3`) and on GHE.com (data residency)? Neither is tested, and the maintainer has neither (2026-11-12): it waits for a user report. The GitHub docs read for [F-145](#f-145) and [F-148](#f-148) don't name GHE.com's API host; in Actions the job's `GITHUB_API_URL` is used, so both should work from their own Actions.
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
-- Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).
+- ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none, so `--ci-files` stays opt-in ([F-244](#f-244)).**
 
 Answered:
 
@@ -3864,6 +3864,30 @@ Answered:
 - **Caveats:** keyword classification includes a few non-limbo issues (#10789 missing CWE records, #10230 and #9400 CVEs with no GHSA). An ID in an issue body may be a related advisory, not the one asked about. Issue-to-review timing doesn't show the issue caused the review.
 - **Implication:** The tracker already sees two thirds of what reporters chase by hand; the rest are in repos it can't discover, because it finds repos through seeds and reviewed advisories ([F-057](#f-057)) and these repos have none reviewed. The issue tracker is a cheap discovery source for watchlist repos (a seed built from repos named in "missing" issues). A reply on such issues pointing to the limbo feed is an option, but outward-facing; not done.
 - **Sources:** github/advisory-database issues (e.g. #12192, #11990, #10746, #10342); GitHub Advisory Database REST API; repository security advisories API; `tracker-data` state; raw output in the session scratchpad.
+
+### F-244
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation; two samples, 296 repos)
+- **Question:** Q33: how often do real projects' Dockerfiles and CI scripts install packages at an exact version, and should `--ci-files` be on by default?
+- **Method:**
+  - Two samples at their default branch's HEAD on 2026-12-03: **apps**, all 100 repos in `tracker/seeds/top100-projects.txt` (most-starred repos with a lockfile, the kind of project that runs the watcher); **libraries**, 200 repos drawn with seed 33 from `tracker/seeds/top-packages.txt` (4 no longer exist, 196 read).
+  - Each repo: `git clone --depth 1 --filter=blob:none --no-checkout`, sparse checkout of only the files `ci._wanted(path, install_commands=True)` selects, then `ci.detect(root, install_commands=True)`, the code `--ci-files` runs. Action `uses:` lines (read by default already) and GitLab components (none found) left out. A `npx`-like command with no version is counted apart: `combine` leaves it to the lockfile when the lockfile has the package, which this sample didn't check.
+  - Every package name not shaped like one was looked at; the parser bugs this found were fixed and the sample rerun (below).
+- **Result:**
+  - **Apps:**
+    - 97 of 100 have CI files or Dockerfiles. 74 install packages by name: 1,467 entries, 741 distinct packages per repo.
+    - **270 exact (18%)**: no version 457 (31%), npx-like with no version 242 (16%), a variable 209 (14%), a local path 155 (11%), a range 119 (8%), Git or URL 12, unreadable 3 (templates with placeholders). Without the npx-like and local-path entries, 270 of 1,067 (25%). Distinct packages: 188 of 741 (25%).
+    - Per repo: 48 of 74 have at least one exact pin; **26 would get only unchecked lines** (22 if every npx-like one is in the lockfile). The median repo has 12 entries and 8 unchecked (max 171). 13 repos pin at least half.
+    - By manager: pip 145 exact of 844 (17%), npm 106 of 561 (19%; 33% without npx-like), cargo 16 of 52, go 3 of 7. By file: Dockerfiles 110 of 488 (23%), workflows 154 of 946 (16%).
+    - **Package managers installing themselves are a large share.** 61 of the 270 exact pins are npm, pnpm, uv, corepack and the like. 135 of the 457 with no version are `pip install -U pip`, setuptools, wheel, build and the like.
+  - **Libraries:** 116 of 196 have CI files; 37 install by name; 175 entries, **7 exact (4%)**, 116 with no version (56 of them pip, setuptools, wheel, build and the like). 6 of 37 repos have an exact pin; median 3 unchecked per repo.
+  - **Parser bugs found and fixed** (`limbowatch.inventory.installs`):
+    - 17 command substitutions (`pnpm@$(node -p …)`) were read as ranges or as having no version; they're now variables.
+    - Shell redirections were read as packages: 6 `2>` (`> log 2>&1`) and their targets.
+    - uv's `--torch-backend cpu` gave 6 packages named `cpu`.
+    - 5 `$@` and `${a[@]}` weren't seen as variables.
+- **Caveats:** shell is read, not run, so a few entries may still be misread. Install lines in templates and docs-only Dockerfiles count like any other. Exact pins weren't checked against the feed; this measures what can be checked, not what would be found.
+- **Implication:** `--ci-files` stays opt-in. On by default, a typical app scan would add about 8 "not checked" lines per run against 1 checked, a third of apps would get only unchecked lines, and libraries would get almost nothing checked. Making it a default would need the unchecked entries from CI files collapsed (a count per file, or package-manager self-installs left out) rather than listed one by one. That's a product decision, not done here.
+- **Sources:** the 296 repositories at HEAD on 2026-12-03; `tracker/seeds/top100-projects.txt`, `tracker/seeds/top-packages.txt`; output in the session scratchpad.
 
 ## Archive
 
