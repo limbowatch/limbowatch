@@ -2933,6 +2933,7 @@ WATCH_SOURCES = [
     ("seed:popular-upstreams", "Dependency of an October-report project", "Source repositories of the dependencies of the 15 projects we measured in October"),
     ("seed:advisory-db-reports", "Asked about on GitHub’s advisory-database tracker", "Repositories whose advisories are cited on the public issue tracker of GitHub’s database, often because one hasn’t been reviewed"),
     ("seed:top-packages", "Source of a most-used package", "The top packages of npm, PyPI, Go, Maven, crates.io, NuGet, RubyGems and Packagist by dependent repositories, ranked by ecosyste.ms"),
+    ("release", "Released a widely used package", "A new release on npm, PyPI, NuGet, crates.io, Maven Central or RubyGems of a package at least 100 repositories depend on (counts from ecosyste.ms)"),
     ("seed:cpp-upstreams", "Upstream of a C/C++ package", "The GitHub repositories that vcpkg ports, Bazel Central Registry modules and ConanCenter recipes build from"),
 ]  # fmt: skip
 
@@ -2964,7 +2965,7 @@ def methodology(m: dict[str, Any]) -> str:
         "</tr></thead><tbody>"
         + "".join(
             f'<tr><th scope="row">{E(label)}<small class="muted" style="display:block;font-weight:400">{E(why)}</small></th>'
-            f'<td class="n">{by_source.get(key, 0):,}</td></tr>'
+            f'<td class="n">{(cov.get("added_by_release") or 0) if key == "release" else by_source.get(key, 0):,}</td></tr>'
             for key, label, why in WATCH_SOURCES
         )
         + '</tbody></table><p class="muted small">A repository can be on the list for several reasons, so these add up to more '

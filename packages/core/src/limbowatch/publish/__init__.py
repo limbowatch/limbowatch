@@ -188,6 +188,8 @@ def metrics(store: Store, now: datetime | None = None, top_packages: dict[str, A
             "repos_with_advisories": sum(1 for r in repos if r.advisory_count),
             # why repos are on the watchlist; a repo can have several reasons (FINDINGS F-098)
             "by_source": dict(Counter(src for r in repos for src in set(r.sources or [])).most_common()),
+            # added after a release of their package, on any registry: each counted once, though two feeds can tag one
+            "added_by_release": sum(1 for r in repos if any(src.startswith("release:") for src in r.sources or [])),
             # the top packages per ecosystem (tracker/seeds/top-packages.json): watched and checked
             "top_packages": ecosystem_coverage(repos, top_packages),
             "reviewed_advisories_known": len(reviewed),

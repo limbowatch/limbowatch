@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import re
 import zipfile
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -575,3 +576,21 @@ async def test_cve_delta_moves_its_cursor_in_batches(monkeypatch: pytest.MonkeyP
                     await Tracker(store, http, TrackerConfig()).sync_cve_delta(report)
     assert store.cursor("cve_delta") == "2026-11-10T12:00:00.000Z"
     assert seen.count("CVE-2026-10009.json") == 1 and "CVE-2026-10001.json" in seen
+
+
+def test_methodology_counts_each_reason_a_repo_is_watched() -> None:
+    store = Store()
+    seen = "2026-12-01T00:00:00Z"
+    with store.session() as s:
+        s.add(Repo(full_name="a/two-feeds", sources=["release:npmjs.org", "release:pypi.org"], first_seen=seen))
+        s.add(Repo(full_name="b/one-feed", sources=["release:crates.io", "seed:cpp-upstreams"], first_seen=seen))
+        s.add(Repo(full_name="c/report", sources=["seed:advisory-db-reports"], first_seen=seen))
+    m = metrics(store, datetime(2026, 12, 3, tzinfo=UTC))
+    assert m["coverage"]["added_by_release"] == 2  # a repo two release feeds tagged counts once
+    row = r'<th scope="row">([^<]+)<small[^>]*>[^<]*</small></th><td class="n">([\d,]+)</td>'
+    rows = re.findall(row, site.methodology(m))
+    counts = {label: int(n.replace(",", "")) for label, n in rows}
+    assert counts["Released a widely used package"] == 2
+    assert counts["Upstream of a C/C++ package"] == 1
+    assert counts["Asked about on GitHub’s advisory-database tracker"] == 1
+    assert len(counts) == len(site.WATCH_SOURCES)
