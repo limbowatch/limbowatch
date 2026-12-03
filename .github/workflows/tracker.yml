@@ -3,23 +3,61 @@
 # - The report is posted as a comment on the "Limbo Tracker daily report" issue (watchers get an
 #   email) and shown in the run summary.
 # - The public site is rebuilt from this state by .github/workflows/site.yml when this run succeeds.
+# - The daily run is started at 06:17 UTC by the limbo.watch Worker's cron (deploy/worker), because GitHub starts the
+#   schedule below hours late (F-239). The schedule stays as a fallback: whichever of the two starts second skips.
 name: tracker
+run-name: ${{ (github.event_name == 'schedule' || inputs.daily) && 'tracker (daily)' || 'tracker' }}
 on:
   schedule:
-    - cron: "17 6 * * *" # daily, 06:17 UTC
+    - cron: "17 6 * * *" # daily, 06:17 UTC; the Worker's cron (deploy/worker/wrangler.jsonc) names the same time
   workflow_dispatch:
     inputs:
       budget:
         description: "Max GitHub requests this run (blank: 3500 with a PAT, 900 with GITHUB_TOKEN)"
         default: ""
+      daily:
+        description: "The daily run: posts the report, and skips if today's daily run has started. The Worker's cron sets it"
+        type: boolean
+        default: false
 permissions:
   contents: write
   issues: write
 concurrency:
   group: tracker
   cancel-in-progress: false
+env:
+  DAILY: ${{ github.event_name == 'schedule' || inputs.daily }}
 jobs:
+  # Today's daily run is the first one started since today's slot (06:17 UTC; before it, yesterday's): by the Worker's
+  # cron, or by GitHub's schedule when the cron didn't fire. A later one skips, unless the first failed or was cancelled.
+  # A run started by hand always runs, and doesn't count.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - id: gate
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$DAILY" != "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          slot=$(date -u +%Y-%m-%dT06:17:00Z)
+          if [ "$(date -u +%H%M)" \< 0617 ]; then slot=$(date -u -d yesterday +%Y-%m-%dT06:17:00Z); fi
+          first=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/tracker.yml/runs" -f created=">=$slot" \
+            -F per_page=100 --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .display_title == \"tracker (daily)\"
+              and (.status != \"completed\" or .conclusion == \"success\"))] | last | .html_url // empty")
+          if [ -n "$first" ]; then
+            echo "::notice::Skipped: today's daily run (since $slot) has already started, $first"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
   track:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -61,11 +99,11 @@ jobs:
             --seed tracker/seeds/cpp-upstreams.txt --max-new 2500 \
             --maven-packages tracker/seeds/maven-packages.txt \
             --budget "${BUDGET_INPUT:-$budget}" --minutes 50 --max-nvd 40 $extra
-      # Only the scheduled run reports: manual runs (e.g. to speed up a watchlist expansion) would otherwise email
+      # Only the daily run reports: manual runs (e.g. to speed up a watchlist expansion) would otherwise email
       # every subscriber a partial report; the next daily report covers everything since the last one.
       - name: Report
         id: report
-        if: github.event_name == 'schedule'
+        if: env.DAILY == 'true'
         run: |
           path=$(uv run limbowatch report --state tracker-data/state --out tracker-data/reports \
             --comment "$RUNNER_TEMP/comment.md" \
@@ -79,7 +117,7 @@ jobs:
           git -c user.name="limbowatch-bot" -c user.email="bot@limbo.watch" commit -q -m "tracker $(date -u +%F)" || exit 0
           git push -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" tracker-data
       - name: Post report to the issue
-        if: github.event_name == 'schedule'
+        if: env.DAILY == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

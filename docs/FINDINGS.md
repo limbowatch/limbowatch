@@ -3792,6 +3792,21 @@ Answered:
 - **Implication:** A range or fix that names a commit is left as text in the feed, and the watcher reports the dependency as *possible* with the reason ("names a commit, not a release"; "the fix is named as a commit"), never affected or clear by accident. No GIT range is built for package entries: OSV-Scanner ignores it there, and the watcher compares releases. Entries without a package could be read by commit ancestry in the upstream check's clone (Q34).
 - **Sources:** OSV-Scanner 2.7.1 output; the live feed and `tracker-data` state; output in the session scratchpad.
 
+### F-239
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation; the cron trigger itself not yet observed in production)
+- **Question:** How late does GitHub start the tracker's scheduled run now, and how can the daily run start on time?
+- **Method:**
+  - `gh run list --workflow tracker.yml --event schedule --limit 100`: each run's creation time against its slot, the cron `17 6 * * *` (06:17 UTC; a run before 06:17 belongs to the previous day's slot). 35 runs, slots 2026-10-28 to 12-01.
+  - 2026-12-03 05:24 UTC: the workflow's state (`GET /repos/limbowatch/limbowatch/actions/workflows/tracker.yml`) and the runs since the 12-02 slot.
+  - The daily gate's query (`GET …/actions/workflows/tracker.yml/runs?created=>=<slot>`, filtered by `display_title`, status and conclusion) against the live API, read-only; the gate script under bash with a stand-in `gh` and `date` (`tests/test_tracker_schedule.py`). The Worker's dispatch against a fake GitHub (`deploy/worker/test/dispatch.test.js`), and `wrangler deploy --dry-run` (4.162.0).
+- **Result:**
+  - **The delay keeps growing.** Every slot ran (none was dropped), but later each week: slots of the week of 10-28, 6.4–7.3 h late; 11-02, 7.0–9.9 h; 11-09, 7.4–10.3 h; 11-16, 8.4–9.9 h; 11-23, 9.4–12.1 h; 11-30 13.2 h and 12-01 20.7 h (started 12-02 02:56).
+  - **The 12-02 slot hadn't started 23 hours later** (12-03 05:24 UTC), with the workflow `active`. A manual run was started then (47042960865).
+  - The gate's query works as written: since the 12-02 slot it found only the manual run in progress, and nothing once that run was excluded.
+- **Caveats:** GitHub documents that scheduled runs can be delayed under load, and gives no bound. The cron trigger's first production run is pending: it needs the `TRACKER_DISPATCH_TOKEN` secret (deploy/README.md).
+- **Implication:** The daily run is now started by the limbo.watch Worker's cron at 06:17 UTC through `workflow_dispatch` with `daily: true`; GitHub's schedule stays as the fallback. A `gate` job lets the first daily run since the slot run and skips a later one, unless the first failed or was cancelled; runs started by hand always run and never report. A skipped run still ends `success`, so the site rebuilds once more from unchanged state; each feed record keeps its bytes and `modified` (F-174).
+- **Sources:** GitHub Actions run history of limbowatch/limbowatch; [GitHub Docs: schedule event](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule); [Cloudflare Workers cron triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/).
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

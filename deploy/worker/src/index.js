@@ -1,9 +1,15 @@
 // limbo.watch: serves the static output of `limbowatch publish` from the R2 bucket bound as SITE, doing what nginx
 // did until 2026-11-14 (docs/HOSTING_PLAN.md, F-179). In the $0 setup it runs on /osv/* only. Only the default export
 // may live here: the runtime treats every named export of this module as an entry point.
+import { dispatchTracker } from "./dispatch.js";
 import { UNSATISFIABLE, baseHeaders, cacheControl, contentType, corsAllowed, gooHash, keyFor, notFound, parseRange, redirect } from "./serve.js";
 
 export default {
+  // The cron in wrangler.jsonc: start the daily tracker run (dispatch.js). A failure shows in the Worker's logs.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(dispatchTracker(env));
+  },
+
   async fetch(request, env) {
     const url = new URL(request.url);
 

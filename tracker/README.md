@@ -81,15 +81,15 @@ The previous report's position, counts and the IDs it counted are stored in the 
 In CI the report is:
 - shown in the run summary;
 - committed to the `tracker-data` branch under `reports/`;
-- posted as a comment on the **"Limbo Tracker daily report"** issue (`--comment`: whole, or cut at a line with a link to the full report if it's longer than a comment allows). Subscribe to that issue to get it by email. Only the scheduled run reports; a manual run tracks and saves state, and the next daily report covers its changes.
+- posted as a comment on the **"Limbo Tracker daily report"** issue (`--comment`: whole, or cut at a line with a link to the full report if it's longer than a comment allows). Subscribe to that issue to get it by email. Only the daily run reports; a manual run tracks and saves state, and the next daily report covers its changes.
 
 ## In CI
 
 `.github/workflows/tracker.yml`:
-- runs `track`, and `report` on the scheduled run;
+- runs `track`, and `report` on the daily run;
 - commits the JSONL state and the report to the `tracker-data` branch.
 
-It runs daily at 06:17 UTC (and on manual dispatch). The first run also downloads the latest CVE List release once, to bootstrap CVEs that other CNAs assigned earlier. When it succeeds, the `site` workflow publishes and deploys limbo.watch ([deploy/README.md](../deploy/README.md)). It passes the live `feed/all.zip` to `publish --previous-feed`, so a record keeps its `modified` until its content changes (FINDINGS F-174, F-178).
+It runs daily at 06:17 UTC, started by the limbo.watch Worker's cron, since GitHub starts the workflow's own schedule hours late (F-239). That schedule stays as the fallback, and the workflow's `gate` job lets only the first of the two run each day. A run started by hand (`gh workflow run tracker.yml`) always runs and doesn't report. The first run also downloads the latest CVE List release once, to bootstrap CVEs that other CNAs assigned earlier. When it succeeds, the `site` workflow publishes and deploys limbo.watch ([deploy/README.md](../deploy/README.md)). It passes the live `feed/all.zip` to `publish --previous-feed`, so a record keeps its `modified` until its content changes (FINDINGS F-174, F-178).
 
 **Token choice:**
 - **`GITHUB_TOKEN`** allows 1,000 requests/hour, and its ETags probably don't carry over between runs (FINDINGS F-058, Q11). So most repos cost a full request every day.

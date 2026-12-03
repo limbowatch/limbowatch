@@ -13,5 +13,9 @@
   // deploy; it sets them through the API (F-183).
   "workers_dev": false,
   "routes": [{ "pattern": "limbo.watch/osv/*", "zone_name": "limbo.watch" }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Starts the daily tracker run at the time its GitHub schedule names, which GitHub fires hours late (src/dispatch.js,
+  // F-239). The token is the secret TRACKER_DISPATCH_TOKEN (`wrangler secret put`, deploy/README.md).
+  "triggers": { "crons": ["17 6 * * *"] },
+  "vars": { "TRACKER_REPO": "limbowatch/limbowatch", "TRACKER_WORKFLOW": "tracker.yml", "TRACKER_REF": "main" }
 }
