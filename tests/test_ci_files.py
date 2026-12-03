@@ -128,6 +128,36 @@ def test_variables_comments_and_other_commands() -> None:
     assert any(u.line == 4 for u in got if isinstance(u, UnresolvedDependency))
 
 
+def test_redirections_and_value_flags_are_not_packages() -> None:
+    # Seen in real files (F-243): `2>` and the log file were read as packages, and so was uv's `--torch-backend cpu`
+    got = installs.installs(
+        "pnpm install --frozen-lockfile > /tmp/install.log 2>&1 || cat /tmp/install.log\n"
+        "npm install -g tool@1.0.0 2>/dev/null >>log &>all <in\n"
+        "uv pip install -r requirements/cpu.txt --torch-backend cpu\n"
+        "pip install 'a>=1' \"b==2.0\"\n",
+        "Dockerfile",
+    )
+    assert deps(got) == [("npm", "tool", "1.0.0", 2), ("pip", "b", "2.0", 4)]
+    assert unchecked(got) == [(Unchecked.RANGE_ONLY, "pip", "a")]
+    assert [c.words for c in installs.commands("a > f 2>&1; b 3<&0 x")] == [["a"], ["b", "x"]]
+
+
+def test_command_substitution_is_a_variable() -> None:
+    # Seen in real Dockerfiles (F-243): the version is whatever the command prints, not a range
+    got = installs.installs(
+        'npm i -g pnpm@$(node -p \'require("./package.json").packageManager.split("@")[1]\')\n'
+        'pip install "tool==$(cat VERSION)"\n'
+        'uv pip install "$@"; npm install "${packages[@]}"\n',
+        "Dockerfile",
+    )
+    assert [(u.reason, u.name, u.detail.rsplit(": ", 1)[-1]) for u in got if isinstance(u, UnresolvedDependency)] == [
+        (Unchecked.NO_VERSION, "pnpm", "set by a variable"),
+        (Unchecked.NO_VERSION, "tool", "set by a variable"),
+        (Unchecked.NO_VERSION, "$@", "set by a variable"),
+        (Unchecked.NO_VERSION, "${packages[@]}", "set by a variable"),
+    ]
+
+
 def test_dockerfile_run_instructions() -> None:
     text = "\n".join([
         "# syntax=docker/dockerfile:1",

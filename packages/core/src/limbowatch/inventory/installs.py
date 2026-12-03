@@ -25,7 +25,12 @@ _SEPARATORS = {";", "&&", "||", "|", "&", "(", ")", ";;", "|&", "{", "}", "!", "
 _PREFIXES = {"sudo", "exec", "time", "nice", "command", "nohup", "env", "xargs", "eval"}
 _SUDO_VALUE = {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"}
 _ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
-_VARIABLE = re.compile(r"\$(?:\{[^}]*\}|[A-Za-z_][A-Za-z0-9_]*|\d)|`")
+# A variable, special parameter or command substitution. Unquoted, `x@$(cmd)` reaches us as `x@$`: the lexer splits
+# at `(`. `${a[@]}` may be cut at its `@` (npm's name@version), leaving `${a[`.
+_VARIABLE = re.compile(r"\$(?:\{[^}]*\}?|[A-Za-z_][A-Za-z0-9_]*|[\d@*#?!$-]|\(|$)|`")
+# A redirection: `>`, `2>>`, `&>`, `<` alone (its target is the next word) or with the target attached
+_REDIRECT = re.compile(r"(\d*|&)(>>?|<<?|>\|)(\S*)")
+_FD_DUP = re.compile(r"(?<![\w$])\d*[<>]&\d+-?")  # 2>&1: the lexer would split it at `&`, a separator
 _GH_EXPR = re.compile(r"\$\{\{.*?\}\}", re.S)
 _SEMVER = re.compile(r"v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?")
 _GO_VERSION = re.compile(r"v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+incompatible)?")
@@ -64,6 +69,7 @@ def commands(script: str, first_line: int = 1) -> list[Command]:
     out: list[Command] = []
     script = _GH_EXPR.sub("${GITHUB_EXPRESSION}", script)
     for text, line in logical_lines(script, first_line):
+        text = _FD_DUP.sub(" ", text)
         try:
             lex = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
             lex.whitespace_split = True
@@ -72,7 +78,15 @@ def commands(script: str, first_line: int = 1) -> list[Command]:
         except ValueError:
             words = text.split("#", 1)[0].split()
         cur: list[str] = []
+        target = False  # the next word is a redirection's target
         for w in words:
+            if target and w not in _SEPARATORS:
+                target = False
+                continue
+            if r := _REDIRECT.fullmatch(w):
+                target = not r.group(3)
+                continue
+            target = False
             if w in _SEPARATORS:
                 if cur:
                     out.append(Command(cur, line))
@@ -153,7 +167,8 @@ _PIP_VALUE = {"-r", "--requirement", "-c", "--constraint", "-e", "--editable", "
               "--prerelease", "--python-platform", "--extra", "--with", "--from", "--overrides", "--build-constraints",
               "--suffix", "--python-preference", "--link-mode", "--refresh-package",
               "--reinstall-package", "--no-build-isolation-package", "--exclude-newer", "--pip-args",
-              "--spec"}  # fmt: skip
+              "--spec", "--torch-backend", "--config-file", "--directory", "--project", "--color",
+              "--fork-strategy", "--exclude-newer-package", "-b", "--excludes"}  # fmt: skip
 
 
 def pip_spec(ctx: _Ctx, spec: str, at_version: bool = False) -> None:
