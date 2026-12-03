@@ -3848,6 +3848,23 @@ Answered:
 - **Implication:** For an upstream source pinned at a commit, the advisory's commits now decide: the fix commit in its history clears it; at or before a commit bound, on the same history, it's affected; before the commit the range starts at, it isn't. Another branch, a commit the clone lacks, or a range that contradicts its fix gives *possible* with the reason. Registry packages (`match`) are unchanged: there's no history to place a version in.
 - **Sources:** `tracker-data` state; git clones of the 15 sampled GitHub repositories; output in the session scratchpad.
 
+### F-243
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation; title-keyword classification is approximate)
+- **Question:** How often do people report limbo by hand on github/advisory-database's issue tracker, are the advisories they name still missing, and does the tracker already see them?
+- **Method:**
+  - `gh issue list -R github/advisory-database --state all --search "created:>=2026-08-01"`: 131 issues, 2026-08-05 to 12-01. Classified by title: "missing / not ingested / not appearing / review request / stuck" (38) and CVE-assignment requests (10). GHSA IDs pulled from title and body.
+  - Comments on the 38: `gh api /repos/github/advisory-database/issues/<n>/comments`, by `author_association`.
+  - Each of the 195 cited IDs: `gh api /advisories/<id>` on 2026-12-03 (404 = not in the global database). Matched against `tracker-data` state of 2026-12-03 (48,632 advisories, 68,309 repos). For unmatched IDs, the repo from the issue's advisory links or text, checked with `gh api /repos/<repo>/security-advisories?state=published`.
+- **Result:**
+  - **38 hand-filed limbo reports in four months** (Aug 9, Sep 3, Oct 15, Nov 8, Dec 1–2 3); 31 still open. **No repository collaborator has commented on any of the 31**; across all 38 the only collaborator comment is on #9267 (2026-09-25, then closed). #9152 (August) has six "same here" comments from other users, the latest 2026-12-01.
+  - **144 of the 195 cited GHSAs are still not in the global database**; 40 reviewed, 10 unreviewed, 1 malware.
+  - **The tracker holds 97 of the 144 as in limbo**, median 28 days since publication (7 to 196). The largest single report, #11990 (Symfony and Twig, 69 IDs), is 63 of 69 tracked.
+  - **47 are in repos the tracker doesn't watch**, about 15 repos, e.g. LaWebcapsule/d9 (#10746, 21 advisories, 26 published on the repo), django-helpdesk/django-helpdesk, notifuse/notifuse, tumf/mcp-shell-server, symfony/stimulus-bridge, flyimg/flyimg; the rest are named only by package (temporal-fmt, @opena2a/aim-sdk, webdav-server and others).
+  - Of the 42 cited advisories now reviewed, 22 were reviewed after their issue was filed, median 6.4 days later (5 within 2 days); 20 were reviewed before the issue (reporters misread the API or the issue covered a CVE alias).
+- **Caveats:** keyword classification includes a few non-limbo issues (#10789 missing CWE records, #10230 and #9400 CVEs with no GHSA). An ID in an issue body may be a related advisory, not the one asked about. Issue-to-review timing doesn't show the issue caused the review.
+- **Implication:** The tracker already sees two thirds of what reporters chase by hand; the rest are in repos it can't discover, because it finds repos through seeds and reviewed advisories ([F-057](#f-057)) and these repos have none reviewed. The issue tracker is a cheap discovery source for watchlist repos (a seed built from repos named in "missing" issues). A reply on such issues pointing to the limbo feed is an option, but outward-facing; not done.
+- **Sources:** github/advisory-database issues (e.g. #12192, #11990, #10746, #10342); GitHub Advisory Database REST API; repository security advisories API; `tracker-data` state; raw output in the session scratchpad.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
