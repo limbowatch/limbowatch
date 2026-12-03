@@ -15,7 +15,7 @@ it is at scan time.
 
 from __future__ import annotations
 
-import re
+import fnmatch
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -280,9 +280,11 @@ def _matching(include: str, listed: list[str]) -> list[str]:
     if not include or ".." in include.split("/"):
         return []
     if "*" in include:
-        pattern = re.compile("".join(".*" if part == "**" else "[^/]*" if part == "*" else re.escape(part)
-                                     for part in re.split(r"(\*\*|\*)", include)))  # fmt: skip
-        return [f for f in listed if pattern.fullmatch(f) and f.endswith((".yml", ".yaml"))]
+        # fnmatch compiles its stars so they never backtrack (the pattern comes from the repository); a `*` stays in
+        # its directory when the path has as many `/` as the pattern, since each `/` in the pattern takes one
+        depth = None if "**" in include else include.count("/")
+        return [f for f in listed if f.endswith((".yml", ".yaml")) and (depth is None or f.count("/") == depth)
+                and fnmatch.fnmatchcase(f, include)]  # fmt: skip
     return [include]
 
 

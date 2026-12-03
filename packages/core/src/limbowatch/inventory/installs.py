@@ -31,6 +31,7 @@ _PREFIX_VALUE = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"},
                  "nice": {"-n", "--adjustment"}, "time": set()}  # fmt: skip
 _SHELLS = {"sh", "bash", "ash", "dash", "zsh", "ksh"}
 _ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+_ASSIGNED = re.compile(r"(?:^|\s)([A-Za-z_][A-Za-z0-9_]*)=")
 # A variable, special parameter or command substitution. Unquoted, `x@$(cmd)` reaches us as `x@$`: the lexer splits
 # at `(`. `${a[@]}` may be cut at its `@` (npm's name@version), leaving `${a[`.
 _VARIABLE = re.compile(r"\$(?:\{[^}]*\}?|[A-Za-z_][A-Za-z0-9_]*|[\d@*#?!$-]|\(|$)|`")
@@ -617,7 +618,11 @@ _DOCKER_VAR = re.compile(r"\$(?:\{([A-Za-z_][A-Za-z0-9_]*)(?::?[-+][^}]*)?\}|([A
 
 def _docker_vars(text: str, env: bool) -> list[tuple[str, str | None, bool]]:
     """`ARG name[=default] ...` or `ENV name=value ...` (or `ENV name value`): (name, literal value, whether a value
-    is given). The value is None when it's set from a variable, which isn't known."""
+    is given). The value is None when it's set from a variable, which isn't known. Past MAX_LINE it isn't lexed
+    (shlex's time grows with the square of a word's length): the names it sets become unknown."""
+    if len(text) > MAX_LINE:
+        names = _ASSIGNED.findall(text) or text.split(None, 1)[:1]
+        return [(n, None, True) for n in names]
     try:
         words = shlex.split(text)
     except ValueError:

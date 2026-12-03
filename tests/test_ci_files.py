@@ -720,3 +720,26 @@ def test_an_action_whose_release_isnt_known_keeps_its_old_findings() -> None:
                                "package": "actions/checkout"}}}  # fmt: skip
     new, changes = watch_state.diff(old, res.findings, "2026-12-03T00:00:00Z", set(), res.unread)
     assert "k1" in new["findings"] and not changes  # kept as it was, never "no longer affected"
+
+
+# --- review of 0.1.0a23, round 3 -------------------------------------------------------------------------------------
+
+
+def test_include_globs_never_backtrack() -> None:
+    import time
+
+    listed = ["a" * 60 + ".yml", "ci/x.yml"]
+    t = time.monotonic()
+    assert ci._matching("a*a*a*a*a*a*a*a*b.yml", listed) == []
+    assert ci._matching("*a*a*a*a*a*a*a*a.yml", listed) == ["a" * 60 + ".yml"]
+    assert time.monotonic() - t < 1
+
+
+def test_a_long_dockerfile_value_is_unknown_not_lexed() -> None:
+    import time
+
+    big = "a" * 1_000_000
+    t = time.monotonic()
+    got = installs.dockerfile(f'FROM x\nENV V=1.0.0\nENV V="{big}" W=1\nRUN npm i -g foo@$V bar@$W', "Dockerfile")
+    assert time.monotonic() - t < 2
+    assert not deps(got) and [u[2] for u in unchecked(got)] == ["foo", "bar"]  # never the older 1.0.0
