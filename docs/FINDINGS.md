@@ -141,6 +141,7 @@ Open:
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
 - ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
+- Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)).
 
 Answered:
 
@@ -3947,6 +3948,25 @@ Answered:
 - **Caveats:** one reviewer; findings were reasoned or reproduced locally, not in CI.
 - **Implication:** the review loop caught two problems my own fixes introduced, one of them a file read outside the clone in `watch` mode. It stays part of every release with watcher changes. 0.1.0a23 ships with Q35 as a known issue.
 - **Sources:** commits d5de27a, 70675ca, a7afc11, 175b00c; reviewer scratch scripts in the session scratchpad.
+
+### F-248
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Does 0.1.0a23 ship as tested, and does the released build behave in real CI?
+- **Method:**
+  - Before tagging, on 805991e (commit Y): the suite on Python 3.12, 3.13 and 3.14; `scripts/e2e_upstream.py`; `scripts/check_integrations.py`; the three issue e2e scripts (GitHub, GitLab, Gitea); the action from the release commit in limbowatch/limbowatch-e2e (run 47087627656); `scripts/audit.py` at about 10:45 UTC.
+  - The release: `v0.1.0a23` (signed) on 805991e; image `ghcr.io/limbowatch/limbowatch:0.1.0a23@sha256:48622872f3e8c5edfd383e4c05172557bf672c27ec329d1c62296a3af69c99c7`, built from c7bc940; component `0.1.0-alpha.23` (signed) on the split 8deb46b; action repo `v0.1.0a23` (signed) on ce923c5.
+  - After: limbo-poc's proof run 47088690881; own-feed-test and own-feed-test-private (`focused`) with the released `limbo-feed.yml`, the four sealed scans and `limbo-feed-cli.yml`; `limbowatch scan . --fail-on high` on limbowatch/demo-app `add-scapy` with 0.1.0a22 and 0.1.0a23 from PyPI.
+- **Result:**
+  - **Every check passed:** 594 tests on each Python; the GitHub, GitLab and Gitea issue lifecycles; the action at the release commit opened its finding (1). Audit: all checks, 0.1.0a1 and 0.1.0a22 read all 30,630 feed records, proof 33 high or critical of 94 in 6 pinned packages, popular 365 of 968.
+  - **Release workflows:** release.yml, image.yml (retagged the pinned digest), the action's self-test and the component's tag pipeline all succeeded. The component's `limbowatch-ultimate-gate` job fails as it did for 0.1.0a22 (`allow_failure`).
+  - **Proof:** Limbowatch reports the 6 examples still in limbo and no other tool does. mustache (reviewed 2026-11-18, [F-229](#f-229)) is now reported by OSV-Scanner and bundler-audit, and not by Limbowatch.
+  - **Own feed:** both feed runs succeeded; the CLI pipeline installed 0.1.0a23 from PyPI. The sealed scans exit 1 on their findings, as with 0.1.0a22: 160 advisories in limbo in 46 packages with limbo.watch's feed, 159 with no feed given, 53 in 9 with the scratch feeds. Their `dependency-files` artifact holds 13 files: 0.1.0a22's six plus the repository's seven workflows.
+  - **A gap the release shipped with:** on the demo, 0.1.0a23 scans 84 dependencies (0.1.0a22: 81) and lists `limbowatch/limbowatch-action v0.1.0a15` as not checked: "no release tag of github.com/limbowatch/limbowatch-action points at that commit". The tag exists. `watch.pins.is_release` takes only semantic versions (`v1.2.3`, `v1.2.3-rc.1`), so a PEP 440 tag (`v0.1.0a15`, `v2.0.0rc1`) or a two-part tag is never a release, and an action with only such tags is never checked. The reason printed is wrong. Accepting those tags as they are would not work: the Actions ordering is semver, which puts `v0.1.0a9` above `v0.1.0a15`. Since d34c511.
+- **Caveats:**
+  - The scratch feeds run `focused`, so CI didn't run the `popular` seed path that adds advisory-db-reports.txt; a test checks it.
+  - The GitLab scratch project was not run: Chrome isn't signed in to gitlab.com.
+- **Implication:** 0.1.0a23 is released as tested. Every user of the Limbowatch action sees the action itself listed as not checked (Q36), not silently dropped. The fix is either semantic-version tags on the action repo (as the GitLab component already has) or reading such tags in the watcher, with the reason corrected.
+- **Sources:** the runs named above; `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; scan outputs in the session scratchpad.
 
 ## Archive
 
