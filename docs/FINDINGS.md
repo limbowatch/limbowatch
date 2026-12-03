@@ -3820,6 +3820,18 @@ Answered:
 - **Implication:** The Worker's secrets are set with `wrangler secret put`, never in the dashboard (deploy/README.md). To recover, one deploy by hand with the maintainer token resets `last_deployed_from`, and `cf_rules.py --routes-only` restores fail-open.
 - **Sources:** GitHub Actions runs 47048881983, 47047715724, 47049046976; wrangler 4.162.0 source.
 
+### F-241
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Does the recovery in [F-240](#f-240) work: one `wrangler deploy` by hand with a broader token, then CI deploys again?
+- **Method:** A user token from the "Edit Cloudflare Workers" template (account: Workers Scripts, R2 and KV Storage Edit, Account Settings Read and others; zone limbo.watch: Workers Routes Edit, Zone Read; 7 days). `wrangler deploy` and `cf_rules.py --zone limbo.watch --routes-only` by hand, then `worker.yml` run 47051665178.
+- **Result:**
+  - `cf_rules.py` answered `route limbo.watch/osv/*: set fail open`: the route had been failing closed, reset by the dashboard deploy or the deploy by hand (which of them wasn't separated).
+  - `worker.yml` then passed every step: tests, deploy with the CI token, routes fail open, the live check.
+  - The cron's first daily run (47048881983) succeeded and posted the daily report at 06:39:42 UTC, about 7 hours earlier than any scheduled run since late October ([F-239](#f-239)).
+- **Caveats:** which dashboard read the CI token was refused is still not known; the broader token also carries R2 Storage, the likeliest cause (the Worker binds an R2 bucket).
+- **Implication:** The recovery in deploy/README.md works. Secrets stay set with `wrangler secret put`.
+- **Sources:** GitHub Actions runs 47051665178 and 47048881983; the daily report issue.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
