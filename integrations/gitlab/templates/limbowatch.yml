@@ -58,7 +58,7 @@ spec:
       default: ""
       description: More `limbowatch scan` options, e.g. `--ignore GHSA-xxxx-xxxx-xxxx` or `--ignore-file .limbowatch-ignore`.
     image:
-      default: registry.gitlab.com/limbowatch/limbowatch-component:0.1.0a22@sha256:593a8b2a8b407e69b89f19d35a13b54b42e82599cb6b8f6b77689b14d0f5a109
+      default: registry.gitlab.com/limbowatch/limbowatch-component:0.1.0a23@sha256:48622872f3e8c5edfd383e4c05172557bf672c27ec329d1c62296a3af69c99c7
       description: >-
         Limbowatch image with OSV-Scanner, pinned by digest in each component release. A copy of
         ghcr.io/limbowatch/limbowatch with the same digest; mirror it to your own registry if you need to.
