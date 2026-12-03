@@ -1137,6 +1137,7 @@
 {"checked_at":"2026-11-10T05:26:27Z","module":"github.com/pion/rtp","path":"github.com/pion/rtp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pion/stun/v3","path":"github.com/pion/stun/v3"}
 {"checked_at":"2026-11-22T15:06:10Z","module":"github.com/pion/webrtc/v4","path":"github.com/pion/webrtc/v4"}
+{"checked_at":"2026-12-03T05:50:33Z","module":"github.com/pjbgf/sha1cd","path":"github.com/pjbgf/sha1cd"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pkg/sftp","path":"github.com/pkg/sftp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/platform-mesh/kubernetes-graphql-gateway","path":"github.com/platform-mesh/kubernetes-graphql-gateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/play-with-docker/play-with-docker","path":"github.com/play-with-docker/play-with-docker"}
@@ -1180,6 +1181,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rezmoss/axios4go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rmyndharis/OpenWA/sdk/go"}
 {"checked_at":"2026-11-28T15:51:57Z","module":"github.com/roadrunner-server/http/v6","path":"github.com/roadrunner-server/http/v6"}
+{"checked_at":"2026-12-03T05:50:33Z","module":"github.com/robotraconteur/robotraconteur_go","path":"github.com/robotraconteur/robotraconteur_go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/runatlantis/atlantis","path":"github.com/runatlantis/atlantis"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/gosaml2","path":"github.com/russellhaering/gosaml2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/goxmldsig","path":"github.com/russellhaering/goxmldsig"}
