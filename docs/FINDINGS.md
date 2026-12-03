@@ -3889,6 +3889,18 @@ Answered:
 - **Implication:** `--ci-files` stays opt-in. On by default, a typical app scan would add about 8 "not checked" lines per run against 1 checked, a third of apps would get only unchecked lines, and libraries would get almost nothing checked. Making it a default would need the unchecked entries from CI files collapsed (a count per file, or package-manager self-installs left out) rather than listed one by one. That's a product decision, not done here.
 - **Sources:** the 296 repositories at HEAD on 2026-12-03; `tracker/seeds/top100-projects.txt`, `tracker/seeds/top-packages.txt`; output in the session scratchpad.
 
+### F-245
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Following [F-243](#f-243): which repos does a seed built from github/advisory-database's whole issue tracker add to the watchlist?
+- **Method:** `tracker/seeds/make_advisory_db_reports.py`: all 667 issues (search API, one query per year) and their comments; every cited GHSA placed in a repo by an advisory link, the global database's `repository_advisory_url`, or the repos and npm/PyPI packages the issue names, and kept only if `GET /repos/<repo>/security-advisories/<GHSA>` shows it published there. Compared with `tracker-data` `state/repos.jsonl` of 2026-12-03.
+- **Result:**
+  - 1,195 GHSAs cited; 646 aren't repository advisories (from NVD, or malware); **246 repos** publish the rest.
+  - **21 aren't on the watchlist**, among them every repo F-243 found unwatched: lawebcapsule/d9, django-helpdesk/django-helpdesk, notifuse/notifuse, tumf/mcp-shell-server, symfony/stimulus-bridge, flyimg/flyimg, three opena2a-org repos, and openmarshal/npm-webdav-server, lirantal/url-sheriff and kikobeats/is-local-address (found through the npm registry, named only as packages in #9152).
+  - **28 GHSAs placed in no repo**, from 23 issues (#224 to #10402), e.g. the five temporal-fmt advisories of #9267 (closed as completed) and GHSA-fr3v-rvqp-8fx3 (#10402). The three probed are 404 in the global database too; they may have been withdrawn and deleted at the repo, or be in a private or renamed repo.
+- **Caveats:** a repo whose advisory an issue names only in free text (not a link, `owner/repo`, or a package in backticks or parentheses) isn't found. The tracker reaches the 21 new repos on its next run (`--max-new` is 2,500).
+- **Implication:** the seed `tracker/seeds/advisory-db-reports.txt` joins the daily tracker run. Regenerate it now and then; it's cheap (one search per year and about one request per cited GHSA).
+- **Sources:** github/advisory-database issues and comments; GitHub REST API (global and repository advisories); npm and PyPI registry metadata; `tracker-data` state.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

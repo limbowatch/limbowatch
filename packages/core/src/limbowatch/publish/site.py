@@ -2931,6 +2931,7 @@ WATCH_SOURCES = [
     ("reviewed-origin", "Origin of a reviewed advisory", "Every advisory in GitHub’s reviewed database that came from a repository"),
     ("seed:top100-upstreams", "Dependency of a top-100 project", "Source repositories of the dependencies of the 100 most-starred GitHub projects with a lockfile"),
     ("seed:popular-upstreams", "Dependency of an October-report project", "Source repositories of the dependencies of the 15 projects we measured in October"),
+    ("seed:advisory-db-reports", "Asked about on GitHub’s advisory-database tracker", "Repositories whose advisories are cited on the public issue tracker of GitHub’s database, often because one hasn’t been reviewed"),
     ("seed:top-packages", "Source of a most-used package", "The top packages of npm, PyPI, Go, Maven, crates.io, NuGet, RubyGems and Packagist by dependent repositories, ranked by ecosyste.ms"),
 ]  # fmt: skip
 
