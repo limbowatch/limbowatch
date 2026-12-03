@@ -6,6 +6,10 @@ that repo's code, so they're matched by repository; advisories that name a regis
 package built from the same repo) are left to that package's users, as `match` does.
 
 Affected or not:
+0. **By the advisory's own commits** (F-238, F-242): some advisories give the range or the fix as commits. A fix commit
+   in the pinned commit's history clears it; a pin at or before a commit bound, on the same history, is affected;
+   one before the commit the range starts at isn't. Elsewhere (another branch, after the last affected commit with no
+   fix named), possibly.
 1. **By commit, from the repo's history** (a commits-only clone, `gitgraph`): the fix versions are looked up among
    the repo's tags. A pinned commit that contains a fix tag is fixed. One that's older than a fix tag, on the same
    history, is affected (unless the range's lower bound says it's too old). One on a branch that contains neither is
@@ -47,9 +51,12 @@ from limbowatch.versions import (
     affected,
     already_fixed,
     alternatives,
+    commit_bounds,
     commit_note,
     dotdot_readings,
+    fix_commits,
     fixed_versions,
+    no_fix,
     tag_for,
     version_of_tag,
 )
@@ -195,8 +202,68 @@ def _affected_release(pn: Pin, p: AdvisoryPackage, g: Graph) -> str | None:
     return min(hits)[1] if hits else None
 
 
+def _covers_everything_before_a_fix(rng: str | None) -> bool:
+    """No range, or one that names no bound ("*", "all"): affected up to the fix."""
+    if not (rng or "").strip():
+        return True
+    alts = alternatives(UPSTREAM, rng)
+    return alts is not None and any(not a for a in alts)
+
+
+def by_commit(pn: Pin, p: AdvisoryPackage, g: Graph) -> tuple[bool | None, str] | None:
+    """The pinned commit against the commits the advisory names (F-242), or None when it names none, or when they
+    can't decide and its versions may (a version range, with a fix commit the pin doesn't have)."""
+    at = pn.commit
+    bounds = commit_bounds(p.vulnerable_version_range)
+    named = fix_commits(p.patched_versions)
+    if at is None or (bounds is None and not named):
+        return None
+    full = {h: g.commit(h) for h in {h for _, h in bounds or []} | {h for _, h in named}}
+    field = [(strict, c) for strict, h in named if (c := full[h])]  # the fixed-version field's commits
+    ends = [c for op, h in bounds or [] if op == "<" and (c := full[h])]  # where the range ends: fixes too
+    lacking = [c for _, c in field if c != at and g.contains(at, c)]  # the field's fix commits after it, on its history
+    if any(g.contains(c, at) and not (strict and c == at) for strict, c in field):
+        return False, ""  # the fix commit is in its history
+    if ended := [c for c in ends if g.contains(c, at)]:
+        if lacking:  # past where the range ends, but before the fix the advisory names: it contradicts itself
+            return None, (f"{pn.shown} is after {ended[0][:12]}, where the range ends, but before {lacking[0][:12]}, "
+                          "the fix commit")  # fmt: skip
+        return False, ""
+    lacking += [c for c in ends if c != at and g.contains(at, c)]
+    if bounds is None:
+        if lacking and _covers_everything_before_a_fix(p.vulnerable_version_range):
+            return True, f"{pn.shown} is older than {lacking[0][:12]}, the fix commit"
+        return None
+    if missing := [h for _, h in bounds if full[h] is None]:
+        return None, f"the advisory's commit {missing[0][:12]} isn't in the repository's history (branches and tags)"
+    for op, h in bounds:
+        c = full[h] or ""
+        if op in (">=", ">") and not (g.contains(c, at) and not (op == ">" and c == at)):
+            if g.contains(at, c):
+                return False, ""  # older than the commit the affected range starts at
+            return None, f"{pn.shown} is on a branch without {h[:12]}, where the affected range starts"
+    uppers = [(op, full[h] or "", h) for op, h in bounds if op in ("<", "<=")]
+    for op, c, h in uppers:
+        if g.contains(at, c) and (op == "<=" or c != at):
+            where = f"is {h[:12]}" if c == at else f"is older than {h[:12]}"
+            return True, f"{pn.shown} {where}, the {'fix' if op == '<' else 'last affected'} commit"
+    if lacking:
+        return True, f"{pn.shown} is in the affected range and older than {lacking[0][:12]}, the fix commit"
+    if not uppers:
+        start = next(h for op, h in bounds if op in (">=", ">"))
+        if no_fix(p.patched_versions):
+            return True, f"{pn.shown} contains {start[:12]}, where the affected range starts, and no fix is named"
+        return None, f"{pn.shown} contains {start[:12]}, where the affected range starts, but not the fix"
+    if any(g.contains(c, at) for _, c, _ in uppers):
+        return None, (f"{pn.shown} is newer than {uppers[0][2][:12]}, the last affected commit, and the advisory names "
+                      "no fix commit in its history")  # fmt: skip
+    return None, f"{pn.shown} is on a branch without {uppers[0][2][:12]}, the advisory's commit"
+
+
 def verdict(pn: Pin, p: AdvisoryPackage, g: Graph | None) -> tuple[bool | None, str]:
     """Is the pinned source affected per this advisory package? (verdict, evidence)."""
+    if pn.commit and g is not None and (by_commits := by_commit(pn, p, g)) is not None:
+        return by_commits
     if pn.commit and g is not None:
         named = _fix_versions(p)  # every fix the advisory names; only tagged ones can be looked up (F-142)
         fixes = {v: (t, g.tags[t]) for v in named if (t := tag_for(v, g.tags))}

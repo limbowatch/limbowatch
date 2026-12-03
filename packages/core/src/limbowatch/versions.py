@@ -249,6 +249,30 @@ def names_commit(text: str | None) -> bool:
     return any(is_commit(t) for t in re.split(r"[\s,;|<>=~^]+", text or "") if t)
 
 
+_COMMIT_BOUND = re.compile(r"(<=|<|>=|>|=)?\s*\b([0-9A-Fa-f]{7,})\b")
+_FIX_COMMIT = re.compile(r"(>=|=>|>)?\s*\b([0-9A-Fa-f]{7,})\b")
+
+
+def commit_bounds(rng: str | None) -> list[tuple[str, str]] | None:
+    """A range written only in commits (`< 28924c06…`, `>= cbbd829, < 4d3e5d7`): its (operator, commit) bounds, or None
+    for anything else. A bare commit reads as `<=`: like an exact version, it's mostly the last affected one (F-141).
+    Several upper bounds are one per branch, as nixpkgs gives them. Only a repository's history can place them
+    (`limbowatch.watch.upstream_check`, F-242)."""
+    s = re.sub(r"\([^()]*\)", " ", (rng or "").strip())  # branch notes: "< 56988ff0… (unstable), < d585497e… (26.05)"
+    found = [(op, h.lower()) for op, h in _COMMIT_BOUND.findall(s)]
+    if not found or re.sub(r"(?i)[\s,]|\band\b", "", _COMMIT_BOUND.sub(" ", s)):
+        return None  # text beside the commits ("up to", "~1", a version): not a range of commits
+    if not all(is_commit(h) for _, h in found):
+        return None
+    return [("<=" if op in ("", "=") else op, h) for op, h in found]
+
+
+def fix_commits(patched: str | None) -> list[tuple[bool, str]]:
+    """The commits a fixed-version field names, anywhere in its text ("v3.27.0, Commit e37e9127…"), each with whether
+    it's strict (`> 9543d188`: the commits after it are fixed, not it)."""
+    return [(op == ">", h.lower()) for op, h in _FIX_COMMIT.findall(patched or "") if is_commit(h.lower())]
+
+
 def commit_note(version: str, rng: str | None, patched: str | None) -> str | None:
     """Why a verdict on `version` can't be given because the advisory names commits (F-238), or None. A range that
     names one can't be read; an open-ended range whose fix is a commit ("*", fixed in 592ce1b…) can be, but which

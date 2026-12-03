@@ -139,11 +139,11 @@ Open:
 - Q30. Does the GitHub integration work unchanged on GitHub Enterprise Server (API under `/api/v3`) and on GHE.com (data residency)? Neither is tested, and the maintainer has neither (2026-11-12): it waits for a user report. The GitHub docs read for [F-145](#f-145) and [F-148](#f-148) don't name GHE.com's API host; in Actions the job's `GITHUB_API_URL` is used, so both should work from their own Actions.
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
-- Q34. Should the upstream check read a range or fix given as a full commit by ancestry, in the clone it already makes of a pinned upstream? 187 entries without a package name a full commit, and are *possible* findings today ([F-238](#f-238)).
 - Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).
 
 Answered:
 
+- ~~Q34. Should the upstream check read a range or fix given as a commit by ancestry, in the clone it already makes of a pinned upstream?~~ **Answered 2026-12-03: yes. A fix commit in the pin's history clears it, a pin before a commit bound is affected, and other branches stay *possible*. Every one of 40 commits sampled was in its repository's history ([F-242](#f-242)).**
 - ~~Q32. How should the feed publish the ranges maintainers entered as commits (`< 28924c06…`)?~~ **Answered 2026-12-02: as text (`range_converted: false`), and the watcher calls them *possible*. A commit compared as a version matches by its first digit, in our parser and in OSV-Scanner alike, and a GIT range on a package entry is ignored by OSV-Scanner ([F-238](#f-238)).**
 - ~~Q29. On GitHub, does issue creation create a label that doesn't exist, and do labels set with `GITHUB_TOKEN` (`issues: write`) stick, or are they "silently dropped"? The watcher finds its issues by label ([F-145](#f-145)).~~ **Answered 2026-11-12: a missing label is created, and labels set with `GITHUB_TOKEN` stick ([F-147](#f-147)).**
 - ~~Q27. How often is an upstream verdict wrong when read against the advisory itself?~~ **Answered 2026-11-11: 95% agree with OSV's version ranges, 3% possible, 1.6% disagree, each traced disagreement a conflict between the advisory and the CVE record ([F-139](#f-139)).**
@@ -3831,6 +3831,22 @@ Answered:
 - **Caveats:** which dashboard read the CI token was refused is still not known; the broader token also carries R2 Storage, the likeliest cause (the Worker binds an R2 bucket).
 - **Implication:** The recovery in deploy/README.md works. Secrets stay set with `wrangler secret put`.
 - **Sources:** GitHub Actions runs 47051665178 and 47048881983; the daily report issue.
+
+### F-242
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation; 15 of 211 repos sampled)
+- **Question:** Q34: can the upstream check place the commits an advisory names ([F-238](#f-238)) in the history of a pinned upstream, and do those commits exist there?
+- **Method:**
+  - `tracker-data` state (2026-12-02: 48,290 advisories): every package entry in an ecosystem OSV doesn't know (the ones the upstream check matches by repository) read with `versions.commit_bounds` (a range written only in commits, branch notes in brackets set aside) and `versions.fix_commits` (commits anywhere in the fixed-version field).
+  - 15 of their 211 repos, sampled with seed 0: commits-only clones (`git clone --bare --filter=tree:0`, as the watcher makes them), each named commit resolved with `git rev-parse --verify` (refuses an ambiguous short hash). For the first fix commit of each entry, `upstream_check.verdict` at the fix commit and at its parent.
+- **Result:**
+  - **689 entries without a package name commits** in 211 repos: 329 as a range of commits, 572 in the fixed-version field (most both). F-238 counted 283 ranges that became unreadable; fix commits in text ("v3.27.0, Commit e37e9127…") weren't counted there.
+  - **Every one of the 40 commits named in the sample was in its repository's history** (branches and tags), short hashes included.
+  - **At the fix commit: 31 of 31 not affected. At its parent: 17 affected, 14 possible, 0 cleared.** The possible ones are ranges in free text ("All versions before commit a2ab6d4", "8f4562b-aff78e3"), ranges naming tags as versions (`< master-584-0a7ae07`), and ranges in versions with the commit only in brackets (`<= 0.2.5 (commit b4ebed60…)`), which the versions decide as before.
+  - **Advisories contradict themselves:** forem GHSA-4463-499m-94mx gives `< 86eb75c` but the fix `92eacd1`, a later commit. A pin between them was first read as fixed; it's now *possible*, with both commits named.
+  - **nixpkgs gives one fix per branch** (`< 56988ff0… (unstable), < d585497e… (26.05)`); read as such, the parent of each fix is affected. Both of its sampled fix commits sit on the same base commit, checked in the clone.
+- **Caveats:** a sample of 15 repos, pinned at the fix commit and its parent only; pins on release branches, where a fix arrives as a cherry-pick with a different hash, give *possible*, never cleared. A bare commit is read as the last affected one, as F-141 reads an exact version.
+- **Implication:** For an upstream source pinned at a commit, the advisory's commits now decide: the fix commit in its history clears it; at or before a commit bound, on the same history, it's affected; before the commit the range starts at, it isn't. Another branch, a commit the clone lacks, or a range that contradicts its fix gives *possible* with the reason. Registry packages (`match`) are unchanged: there's no history to place a version in.
+- **Sources:** `tracker-data` state; git clones of the 15 sampled GitHub repositories; output in the session scratchpad.
 
 ## Archive
 

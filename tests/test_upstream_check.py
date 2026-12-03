@@ -196,6 +196,75 @@ def test_verdict_from_the_commit_graph(commit: str, rng: str | None, fix: str | 
     assert uc.verdict(pn, _pkg(rng, fix), g)[0] is want
 
 
+L = {n: f"{n:x}b" * 20 for n in range(1, 8)}  # commit hashes with a letter, as advisories give them (F-238)
+
+
+class LetterGraph(FakeGraph):
+    """FakeGraph's history with lettered hashes: main L1 → L2 → L3 (v1.1) → L4 → L5 (v2.0); L6 → L7 branch off L3.
+    A hash resolves from a unique prefix of 7 or more characters, as `git rev-parse` does."""
+
+    def __init__(self) -> None:
+        to = {C[n]: L[n] for n in L}
+        super().__init__()
+        self.parents = {to[k]: to[v] for k, v in self.parents.items()}
+        self.tags = {t: to[c] for t, c in self.tags.items()}
+
+    def commit(self, ref: str) -> str | None:
+        hits = [c for c in L.values() if len(ref) >= 7 and c.startswith(ref)]
+        return self.tags.get(ref) or (hits[0] if len(hits) == 1 else None)
+
+
+@pytest.mark.parametrize(
+    ("at", "rng", "fix", "want"),
+    [
+        (2, f"< {L[3]}", None, True),  # older than the fix commit
+        (3, f"< {L[3]}", None, False),  # the fix commit itself
+        (4, f"< {L[3]}", None, False),  # after it
+        (2, f"< {L[4][:8]}", None, True),  # a short hash, resolved in the history
+        (7, f"< {L[4]}", None, None),  # a branch without the fix commit
+        (3, L[3], None, True),  # a bare commit: the last affected one (F-141)
+        (4, f"<= {L[3]}", None, None),  # after the last affected commit, and no fix named
+        (4, f"<= {L[3]}", L[5], True),  # ...but older than the fix commit
+        (5, f"<= {L[3]}", L[5], False),
+        (3, f"<= {L[3]}", f"> {L[3]}", True),  # "> C": the commits after C are fixed, not C
+        (4, f"<= {L[3]}", f"> {L[3]}", False),
+        (1, f">= {L[2]}, < {L[4]}", None, False),  # older than the commit the range starts at
+        (3, f">= {L[2]}, < {L[4]}", None, True),
+        (7, f">= {L[2]}, < {L[4]}", None, None),  # a branch with the start, not the fix: a cherry-pick may be there
+        (6, f">= {L[6]}", None, True),  # from a commit on, no fix
+        (5, f">= {L[6]}", None, None),  # a branch without where it starts
+        (2, "*", L[4], True),  # everything up to the fix commit
+        (5, "<= 1.1", L[4], False),  # a version range: the fix commit in its history still clears it
+        (2, "<= 1.1", L[4], True),  # ...and without it, the versions decide (1.0 is in the range)
+        (2, "< abcdef12345", None, None),  # a commit the history doesn't have
+        (4, f"< {L[3]}", L[5], None),  # past the range's end, before the fix it names: contradictory (forem)
+        (5, f"< {L[3]}", L[5], False),
+        (2, f"< {L[3]} (main), < {L[6]} (1.1)", None, True),  # one fix per branch (nixpkgs)
+        (6, f"< {L[3]} (main), < {L[6]} (1.1)", None, False),
+        (4, f"< {L[3]} (main), < {L[6]} (1.1)", None, False),
+    ],
+)  # fmt: skip
+def test_verdict_from_the_advisory_commits(at: int, rng: str, fix: str | None, want: bool | None) -> None:
+    g = LetterGraph()
+    pn = uc.pin(_u(ref=L[at], ref_is_commit=True), g)
+    assert pn.commit == L[at]
+    assert uc.verdict(pn, _pkg(rng, fix), g)[0] is want
+
+
+def test_commit_verdicts_say_why() -> None:
+    g = LetterGraph()
+    pn = uc.pin(_u(ref=L[4], ref_is_commit=True), g)
+    assert uc.verdict(pn, _pkg(f"<= {L[3]}"), g)[1] == (
+        f"{L[4][:12]} is newer than 3b3b3b3b3b3b, the last affected commit, "
+        "and the advisory names no fix commit in its history"
+    )
+    assert uc.verdict(pn, _pkg(f"< {L[5]}"), g)[1] == f"{L[4][:12]} is older than 5b5b5b5b5b5b, the fix commit"
+    assert "isn't in the repository's history" in uc.verdict(pn, _pkg("< abcdef12345"), g)[1]
+    pn7 = uc.pin(_u(ref=L[7], ref_is_commit=True), g)
+    assert "on a branch without 4b4b4b4b4b4b" in uc.verdict(pn7, _pkg(f"< {L[4]}"), g)[1]
+    assert uc.by_commit(pn, _pkg("< 2.0", "2.0"), g) is None  # names no commit: the tags and versions decide
+
+
 def test_pin_by_tag_and_version() -> None:
     g = FakeGraph()
     assert uc.pin(_u(ref="v1.1", version=None), g) == uc.Pin(C[3], "1.1", "v1.1")
