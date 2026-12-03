@@ -140,6 +140,7 @@ Open:
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
 - ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
+- Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 
 Answered:
 
@@ -3915,6 +3916,37 @@ Answered:
 - **Caveats:** the live site was built from main before the version bump; the release changes no feed field since this run.
 - **Implication:** 0.1.0a23 can proceed past step 0. A control package can gain advisories in limbo; the proof page counts the pins only, so limbo-poc's table may show rack findings the headline doesn't.
 - **Sources:** audit reports in the session scratchpad; GitHub REST API; OSV API; limbowatch/limbo-poc run 47058969656.
+
+### F-247
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation: each finding reproduced by the reviewer, each fix tested)
+- **Question:** Does an independent review of the changes since 0.1.0a22 find problems in the watcher before 0.1.0a23, which turns CI-file reading on by default?
+- **Method:** A fresh reviewer agent given `git diff v0.1.0a22 HEAD -- packages` and the tests, not my conclusions, read-only, confirming suspects with snippets and OSV-Scanner 2.7.1 offline, a 200k-input fuzz of the install and Dockerfile readers, and timing probes. Four rounds, each on the fixes of the one before: d5de27a, 70675ca with a7afc11, 175b00c.
+- **Result:**
+  - **Round 1, 8 problems** (fixed in d5de27a):
+    - a `#` inside a word cut off the rest of the line and its packages;
+    - action names were matched case-sensitively (`azure/setup-kubectl` against `Azure/setup-kubectl`);
+    - `<<<` was read as a heredoc that swallowed the rest of the Dockerfile;
+    - "no supported lockfile" disappeared when the only other file was a workflow;
+    - an unclosed `${{` and YAML aliases fanned out over jobs took quadratic time;
+    - ARG and ENV values leaked across Dockerfile stages (a wrong exact version, which can clear an advisory);
+    - `best_release` fell back to comparing tags as text;
+    - eight install forms were skipped without a word.
+  - **Round 2, 5 more, one introduced by round 1's fixes** (fixed in 70675ca, a7afc11):
+    - a GitLab local include beneath a tracked symlink was read from outside the clone, and a YAML error quoted the file in the report;
+    - an action whose tags couldn't be listed (or `--no-upstream`) made its old findings "no longer affected" and closed their issues (from the release diff);
+    - shlex is quadratic in a word's length: 2 MB took 34 s;
+    - an ARG overrode an ENV of the same name;
+    - a comment ending in a backslash swallowed the next line.
+  - **Round 3, 2 more, one introduced by round 2's fixes** (fixed in 175b00c):
+    - the hand-made include glob backtracked (8 stars against a 60-letter name: over 60 s);
+    - long Dockerfile ENV and ARG values still went through shlex (1 MB: 9 s).
+  - **Round 4: nothing new.** Timings after the fixes: 1.44 MB of `${{` 0.06 s, 2 MB unclosed quote 0.08 s, 167 KB of YAML aliases 0.16 s, 40 stars against 250 characters 0.000 s. The symlink proof of concept reads nothing outside the clone.
+  - **Left for after the release (Q35):**
+    - an old finding whose file can't be read this run (a lockfile or CI file that stops parsing, a line over 32 KB, a failed CI-file pass) closes as "no longer affected", with its issue; older than 0.1.0a22 for lockfiles, a little more reachable with CI files on by default; the same run lists the file as not checked, and the next good run reports the finding as new;
+    - a transferred action repo whose tag lookup fails shows FIXED in `--state` (its issue stays open).
+- **Caveats:** one reviewer; findings were reasoned or reproduced locally, not in CI.
+- **Implication:** the review loop caught two problems my own fixes introduced, one of them a file read outside the clone in `watch` mode. It stays part of every release with watcher changes. 0.1.0a23 ships with Q35 as a known issue.
+- **Sources:** commits d5de27a, 70675ca, a7afc11, 175b00c; reviewer scratch scripts in the session scratchpad.
 
 ## Archive
 
