@@ -67,6 +67,11 @@ def action(d: Dependency, tags: dict[str, str] | None, online: bool) -> Dependen
         return unknown(f"follows the branch or ref “{ref}”, not a release")
     rel = best_release(tags, commit)
     if rel is None:
+        if ref in tags:  # a major tag (`v5`) or a tag that isn't a semantic version (`v0.1.0a15`, `v1.2`)
+            return unknown(f"“{ref}” isn't a semantic version such as v1.2.3, and no tag at its commit is")
+        if at := sorted(t for t, c in tags.items() if c == commit or (len(commit) < 40 and c.startswith(commit))):
+            shown = ", ".join(f"“{t}”" for t in at[:3]) + (f" and {len(at) - 3} more" if len(at) > 3 else "")
+            return unknown(f"{_what(ref)}; its tags ({shown}) aren't semantic versions such as v1.2.3")
         return unknown(f"{_what(ref)}; no release tag of github.com/{d.name} points at that commit")
     note = f"{ref} is {rel}" if ref in tags else f"commit {ref[:12]} is {rel}"
     return d.model_copy(update={"version": rel, "note": note})

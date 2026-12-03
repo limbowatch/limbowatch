@@ -141,7 +141,7 @@ Open:
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
 - ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
-- Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)).
+- Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)).
 
 Answered:
 
@@ -3967,6 +3967,15 @@ Answered:
   - The GitLab scratch project was not run: Chrome isn't signed in to gitlab.com.
 - **Implication:** 0.1.0a23 is released as tested. Every user of the Limbowatch action sees the action itself listed as not checked (Q36), not silently dropped. The fix is either semantic-version tags on the action repo (as the GitLab component already has) or reading such tags in the watcher, with the reason corrected.
 - **Sources:** the runs named above; `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; scan outputs in the session scratchpad.
+
+### F-249
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Does a semantic-version tag on limbowatch-action, beside `v0.1.0a23`, let the released 0.1.0a23 check the action ([F-248](#f-248))?
+- **Method:** Signed tag `v0.1.0-alpha.23` on ce923c5, the commit `v0.1.0a23` points at (the GitLab component's name for the release). Then `limbowatch scan . -v` with limbowatch-cli 0.1.0a23 from PyPI on a throwaway repository whose workflow uses the action at `@v0.1.0a23`, at `@ce923c5…` and at `@v0.1.0a15`.
+- **Result:** the `v0.1.0a23` and commit pins are checked (2 dependencies scanned, as `v0.1.0-alpha.23`); `v0.1.0a15`, with no such tag, is still listed as not checked.
+- **Caveats:** only releases with the extra tag are read; pins to 0.1.0a1 to 0.1.0a22 aren't.
+- **Implication:** tag each action release with its semantic-version name too, from 0.1.0a23 on. The watcher now says why a tag isn't read ("“v0.1.0a15” isn't a semantic version such as v1.2.3, and no tag at its commit is") instead of saying no tag points at the commit.
+- **Sources:** `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; scan output in the session scratchpad.
 
 ## Archive
 

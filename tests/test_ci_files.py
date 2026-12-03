@@ -477,7 +477,15 @@ def test_best_release_at_a_commit() -> None:
         ("v4", True, TAGS, "4.2.2", None),
         ("v4.2.1", True, TAGS, "v4.2.1", None),
         ("v4.2.1", False, None, "v4.2.1", None),
-        ("v5", True, TAGS, None, "pinned to “v5”; no release tag of github.com/actions/checkout points at that commit"),
+        ("v5", True, TAGS, None, "“v5” isn't a semantic version such as v1.2.3, and no tag at its commit is"),
+        # PEP 440 tags, as Limbowatch's own action had: not semantic versions, never compared as text (F-248)
+        ("v0.1.0a15", True, {"v0.1.0a15": "dd" * 20}, None,
+         "“v0.1.0a15” isn't a semantic version such as v1.2.3, and no tag at its commit is"),
+        ("v0.1.0a15", True, {"v0.1.0a15": "dd" * 20, "v0.1.0-alpha.15": "dd" * 20}, "v0.1.0-alpha.15", None),
+        ("dd" * 20, True, {"v0.1.0a15": "dd" * 20, "v1.2": "dd" * 20}, None,
+         "pinned to commit dddddddddddd; its tags (“v0.1.0a15”, “v1.2”) aren't semantic versions such as v1.2.3"),
+        ("dd" * 20, True, {t: "dd" * 20 for t in ("a", "b", "c", "d", "e")}, None,
+         "pinned to commit dddddddddddd; its tags (“a”, “b”, “c” and 2 more) aren't semantic versions such as v1.2.3"),
         ("main", True, TAGS, None, "follows the branch or ref “main”, not a release"),
         ("cc" * 20, True, TAGS, None, "pinned to commit cccccccccccc; no release tag of github.com/actions/checkout "
                                       "points at that commit"),
