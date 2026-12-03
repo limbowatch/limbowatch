@@ -3875,19 +3875,20 @@ Answered:
 - **Result:**
   - **Apps:**
     - 97 of 100 have CI files or Dockerfiles. 74 install packages by name: 1,467 entries, 741 distinct packages per repo.
-    - **270 exact (18%)**: no version 457 (31%), npx-like with no version 242 (16%), a variable 209 (14%), a local path 155 (11%), a range 119 (8%), Git or URL 12, unreadable 3 (templates with placeholders). Without the npx-like and local-path entries, 270 of 1,067 (25%). Distinct packages: 188 of 741 (25%).
+    - **270 exact (18%)**: no version 457 (31%), npx-like with no version 242 (16%), a variable 209 (14%), a local path 155 (11%), a range 119 (8%), Git or URL 12, unreadable 3 (templates with placeholders). Without the npx-like, local-path and unreadable entries, 270 of 1,067 (25%). Distinct packages: 188 of 741 (25%).
     - Per repo: 48 of 74 have at least one exact pin; **26 would get only unchecked lines** (22 if every npx-like one is in the lockfile). The median repo has 12 entries and 8 unchecked (max 171). 13 repos pin at least half.
     - By manager: pip 145 exact of 844 (17%), npm 106 of 561 (19%; 33% without npx-like), cargo 16 of 52, go 3 of 7. By file: Dockerfiles 110 of 488 (23%), workflows 154 of 946 (16%).
     - **Package managers installing themselves are a large share.** 61 of the 270 exact pins are npm, pnpm, uv, corepack and the like. 135 of the 457 with no version are `pip install -U pip`, setuptools, wheel, build and the like.
   - **Libraries:** 116 of 196 have CI files; 37 install by name; 175 entries, **7 exact (4%)**, 116 with no version (56 of them pip, setuptools, wheel, build and the like). 6 of 37 repos have an exact pin; median 3 unchecked per repo.
   - **Parser bugs found and fixed** (`limbowatch.inventory.installs`):
-    - 17 command substitutions (`pnpm@$(node -p …)`) were read as ranges or as having no version; they're now variables.
+    - About 17 command substitutions (`pnpm@$(node -p …)`) were read as ranges or as having no version; they're now variables. 6 of the 17 are vllm's, whose HEAD also moved between the two runs.
     - Shell redirections were read as packages: 6 `2>` (`> log 2>&1`) and their targets.
     - uv's `--torch-backend cpu` gave 6 packages named `cpu`.
-    - 5 `$@` and `${a[@]}` weren't seen as variables.
+    - 6 `$@` and `${a[@]}` weren't seen as variables.
 - **Caveats:** shell is read, not run, so a few entries may still be misread. Install lines in templates and docs-only Dockerfiles count like any other. Exact pins weren't checked against the feed; this measures what can be checked, not what would be found.
-- **Implication:** `--ci-files` stays opt-in. On by default, a typical app scan would add about 8 "not checked" lines per run against 1 checked, a third of apps would get only unchecked lines, and libraries would get almost nothing checked. Making it a default would need the unchecked entries from CI files collapsed (a count per file, or package-manager self-installs left out) rather than listed one by one. That's a product decision, not done here.
+- **Implication:** `--ci-files` stays opt-in. On by default, a typical app scan would add about 8 "not checked" lines per run against 1 checked, a third of the apps that install by name would get only unchecked lines, and libraries would get almost nothing checked. Making it a default would need the unchecked entries from CI files collapsed (a count per file, or package-manager self-installs left out) rather than listed one by one. That's a product decision, not done here.
 - **Follow-up (2026-12-03):** both done the same day. Unchecked install-command entries are counted per file in the table, Markdown and HTML reports, and `--ci-files` is on by default (`--no-ci-files` turns it off).
+- **Verification (2026-12-03):** the redirection fix above read a quoted version bound as a redirection, because the lexer drops the quotes: `gem install rails -v '>=7' bundler -v 2.5.0` lost bundler from the report. Fixed: an attached target that starts like a version (`=`, a digit) is a bound. `&>` no longer ends the command at `&`. Rerun on the same 296 repos, the counts above are unchanged, so no sampled repo had either pattern. The uv flags now read as taking a value (`--torch-backend`, `--config-file`, `--directory`, `--project`, `--color`, `--fork-strategy`, `--exclude-newer-package`, `-b`, `--excludes`) all do in uv 0.13.12's `--help`; pip 26.3 and pipx 1.19.2 have none of them.
 - **Sources:** the 296 repositories at HEAD on 2026-12-03; `tracker/seeds/top100-projects.txt`, `tracker/seeds/top-packages.txt`; output in the session scratchpad.
 
 ### F-245
