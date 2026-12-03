@@ -2,6 +2,34 @@
 
 Versions follow [semantic versioning](https://semver.org). The PyPI packages `limbowatch` and `limbowatch-cli`, the GitLab CI/CD component and the Actions action share one version number.
 
+## 0.1.0a23 (2026-12-03)
+
+Still an **alpha**. On PyPI it's `0.1.0a23`; the GitHub tag and the action's ref are `v0.1.0a23`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a23`; the GitLab CI/CD component is `0.1.0-alpha.23`. Scans now check what CI files and Dockerfiles pull in, not only lockfiles, and read advisories whose ranges are written as commits. One breaking change: install commands in CI files are read by default.
+
+- **CI files and Dockerfiles are checked** (F-236, F-237, F-244).
+  - **Actions, always:** the actions that workflows use, and those that composite actions use. Most are pinned by commit while advisories name releases, so a commit is checked as the release tag that points at it (`git ls-remote`, no API quota). A branch, or a commit no release tag points at, is reported as not checked.
+  - **Install commands, by default (breaking):** packages installed by name in Dockerfile `RUN`, workflow and composite `run:` steps and GitLab CI scripts (pip, uv, pipx, npm, npx, yarn, pnpm, bun, go, cargo, gem, composer, dotnet tool), and GitLab CI components. Exact versions are checked. The rest are listed as not checked, one line per file with the count and the commands; `-v` and the JSON report list each one. Scans may report new findings and new "not checked" lines, and send `go install` module paths to proxy.golang.org (off with `--no-upstream`). `--no-ci-files` turns it off.
+  - On Open WebUI, the default scan now finds `pip install uv==0.12.10` in a workflow, affected by an advisory in limbo.
+  - What's read: Dockerfile `ARG` and `ENV` values scoped to their build stage as Docker scopes them, local GitLab `include:` files whatever their name, scripts passed to `sh -c`, and commands behind `if`, `timeout`, `env` and `nice`. A line over 32 KB is reported as not read.
+  - These files come from the repository being scanned: only a GitHub owner/repo or a Go module path from them ever reaches a URL, a GitLab include is opened only if the project lists it and it's inside the project, and reading takes time in proportion to the file.
+  - Action names, and NuGet IDs, are matched regardless of case.
+  - An action whose release can't be looked up in a run (its tags not listed, or `--no-upstream`) keeps its earlier findings, and its issues stay open.
+  - The sealed scan's collect job checks out workflows, `action.yml`, Dockerfiles and GitLab CI files too.
+  - PyYAML is now a runtime dependency.
+- **Ranges written as commits** (F-238, F-242). A range or fix naming a commit (`<= 4b24f1e`) was read as a version (4.0.0-b24f1e), so every release below 4.0.0 was called affected, and 17 feed records carried the hash as an OSV event. Now:
+  - The feed keeps such a range as text (`range_converted: false`).
+  - For a registry package, the watcher reports a possible finding that says why.
+  - For an upstream source pinned at a commit, the commits are placed in its history: the fix commit in the pin's history clears it, a pin at or before a commit bound is affected, a pin before the range's first commit isn't. Another branch, a missing commit or an advisory that contradicts itself gives a possible finding, with the reason.
+  - GitHub Actions versions are ordered as semver, which closes 17 of the feed's Actions ranges with their fixed version.
+- **The tracker** (limbo.watch and your own feed):
+  - New seed `tracker/seeds/advisory-db-reports.txt`: the 246 repos whose advisories are cited on github/advisory-database's issue tracker, 21 of them not watched before (F-243, F-245). The own-feed pipelines watch it too.
+  - OSV presence is read from OSV's ID listing instead of one request per advisory, about 8 minutes off a daily run (F-231).
+  - A release feed that hits its page cap moves its cursor on; npm's had been stuck since 2026-11-11 (F-234). A Packagist resync is reported as a gap, not a quiet day (F-235).
+- **limbo.watch:** the daily run is started by the site Worker's cron, because GitHub started the schedule up to 23 hours late (F-239). The review gap post is at `/blog/review-gap/`. The methodology page lists every reason a repository is watched, now including C/C++ upstreams, package releases and the new seed, and the metrics gain `coverage.added_by_release`.
+- Dependencies: import-linter 2.17, SQLAlchemy 2.1.9, Typer 0.29.2, Pydantic 2.14.4, semver 3.1.3.
+- An independent review of this release found 15 problems in four rounds, all fixed (F-247).
+- **Known issue** (Q35): when a lockfile or CI file can't be read in a run, the findings it held close as "no longer affected", with their issues, until the next run that reads it. The same run lists the file as not checked. This is older than this release; CI files on by default make it a little more likely.
+
 ## 0.1.0a22 (2026-11-19)
 
 Still an **alpha**. On PyPI it's `0.1.0a22`; the GitHub tag and the action's ref are `v0.1.0a22`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a22`; the GitLab CI/CD component is `0.1.0-alpha.22`. What a scan sends, and what it can reach, made checkable and smaller: a record of every network call, https enforced, the action's image isolated from the runner, and a sealed scan for companies that sees only the dependency files and has no network. Two breaking changes: an `http://` source or tracker URL needs `--allow-insecure-http`, and in the action's image mode, files that `extra-args` writes go in the `reports` directory.
