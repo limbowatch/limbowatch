@@ -3903,6 +3903,19 @@ Answered:
 - **Implication:** the seed `tracker/seeds/advisory-db-reports.txt` joins the daily tracker run. Regenerate it now and then; it's cheap (one search per year and about one request per cited GHSA).
 - **Sources:** github/advisory-database issues and comments; GitHub REST API (global and repository advisories); npm and PyPI registry metadata; `tracker-data` state.
 
+### F-246
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** Does the pre-release audit pass for 0.1.0a23 (HEAD 48e3104)?
+- **Method:** `uv run --with jsonschema python scripts/audit.py` at 09:44 and, after the two fixes below, 09:49 UTC: site built 09:32 from `tracker-data` a1109ef (run 06:17 UTC), sample seed 20261203. The two failures checked with `gh api /advisories/<id>`, `gh api /repos/rack/rack/security-advisories/<id>`, OSV `GET /v1/vulns/<id>`, limbo-poc's `ruby/Gemfile.lock`, and the proof run's `limbowatch.json`.
+- **Result:**
+  - **All checks pass on the second run:** 520 verdicts sampled live, 0 wrong; reviewed sync 0 missing; 19 metrics recomputed, 0 differ; 30,630 feed records, 0 invalid; 17,811 converted ranges, 0 disagree; 2,519 GIT entries rebuilt from live tags, 0 differ; 0.1.0a1 and 0.1.0a22 read all 30,630 records; proof 33 high or critical of 94 in 6 pinned packages, as run 47058969656 found; popular 365 of 968, all still unreviewed and not in OSV.
+  - **The first run failed two checks, both gaps in the audit:**
+    - *ranges:* GHSA-f6wm-899x-ghr5 (CircuitVerse/CircuitVerse, GitHub Actions) says `<= *`, which the feed reads as every version, rightly. The audit's every-version pattern took `*` but not `<= *`; Actions ranges are converted only since d34c511. It now takes `<`, `<=` or `=` before `*`.
+    - *proof:* the proof run reports rack GHSA-mhj6-xc86-54m8 and GHSA-f7cc-57h7-qrcg (medium, published by rack/rack 2026-11-20, fixes known since the 05:52 UTC build; 404 in GitHub's database and in OSV), in limbo for real. rack 2.2.0 is one of limbo-poc's control packages, which the proof doesn't count. The audit now compares only findings on the pinned packages and lists control-package findings in a note.
+- **Caveats:** the live site was built from main before the version bump; the release changes no feed field since this run.
+- **Implication:** 0.1.0a23 can proceed past step 0. A control package can gain advisories in limbo; the proof page counts the pins only, so limbo-poc's table may show rack findings the headline doesn't.
+- **Sources:** audit reports in the session scratchpad; GitHub REST API; OSV API; limbowatch/limbo-poc run 47058969656.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

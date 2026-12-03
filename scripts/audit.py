@@ -380,7 +380,7 @@ def in_osv_ranges(cls: Any, v: Any, ranges: list[dict[str, Any]]) -> bool:
     return False
 
 
-ALL = re.compile(r"\s*(?:\*|all|any|all versions|>=?\s*v?0(?:\.0)*)\s*", re.I)
+ALL = re.compile(r"\s*(?:<?=?\s*\*|all|any|all versions|>=?\s*v?0(?:\.0)*)\s*", re.I)  # `<= *`: up to any version
 
 
 def check_ranges(rep: Report, recs: dict[str, dict[str, Any]]) -> None:
@@ -598,7 +598,7 @@ def check_proof(rep: Report, recs: dict[str, dict[str, Any]]) -> None:
         problems.append("proof.json differs from limbo-poc's proof/packages.json")
     s, runs = gh("/repos/limbowatch/limbo-poc/actions/workflows/proof.yml/runs?status=success&per_page=1")
     run = (runs or {}).get("workflow_runs", [None])[0] if s == 200 else None
-    explained = 0
+    explained, controls = 0, []
     if run is None:
         problems.append("no successful proof run")
     else:
@@ -607,7 +607,14 @@ def check_proof(rep: Report, recs: dict[str, dict[str, Any]]) -> None:
                            check=True, capture_output=True)  # fmt: skip
             ev = next(Path(tmp).rglob("limbowatch.json")).parent
             lw = json.loads((ev / "limbowatch.json").read_text())
-            seen = {x["ghsa_id"] for x in lw["findings"] if x["affected"] is True and x.get("fixed")}
+            pinned = {p["name"] for p in PINS}
+            found = [x for x in lw["findings"] if x["affected"] is True and x.get("fixed")]
+            seen = {x["ghsa_id"] for x in found if x["dependency"]["name"] in pinned}
+            # the proof repo also holds controls (old versions with reviewed advisories every scanner reports); one
+            # can gain an advisory in limbo too, which the run reports and the proof doesn't count (rack, F-246)
+            controls = sorted(
+                {f"{x['dependency']['name']} {x['ghsa_id']}" for x in found if x["dependency"]["name"] not in pinned}
+            )
             since = lw.get("feed_generated_at") or ""
             for g in seen - ours.ids:  # it left limbo since that run's feed
                 if g in recs:
@@ -629,6 +636,8 @@ def check_proof(rep: Report, recs: dict[str, dict[str, Any]]) -> None:
               + ("; the home page shows the popular projects instead" if popular else ""))  # fmt: skip
     for p in problems:
         rep.note(p)
+    if controls:
+        rep.note(f"also found on control packages, not counted: {', '.join(controls)}")
 
 
 def check_popular(rep: Report, recs: dict[str, dict[str, Any]], run_at: datetime | None) -> None:
