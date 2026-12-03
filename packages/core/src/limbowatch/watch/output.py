@@ -255,6 +255,24 @@ def _unchecked_line(full: int, part: int) -> str:
     return f"{full:,} {dep} can't be checked; {part:,} {was} checked by name only."
 
 
+def by_install_command(
+    unchecked: list[UnresolvedDependency],
+) -> tuple[list[UnresolvedDependency], list[tuple[str, int, list[str]]]]:
+    """The entries to list one by one, and the packages install commands name in Dockerfiles and CI scripts as a
+    count per file: (file, packages, commands). Most of those name no exact version (FINDINGS F-244), and a line each
+    would bury the rest. JSON, and the table with -v, list every one."""
+    listed: list[UnresolvedDependency] = []
+    per_file: dict[str, list[UnresolvedDependency]] = defaultdict(list)
+    for u in unchecked:
+        (per_file[u.source] if u.installed_by else listed).append(u)
+    return listed, [(src, len(us), sorted({u.installed_by or "" for u in us})) for src, us in sorted(per_file.items())]
+
+
+def _installs_note(n: int, commands: list[str]) -> str:
+    shown = ", ".join(commands[:4]) + (", …" if len(commands) > 4 else "")
+    return f"{_plural(n, 'package')} installed by name, not at an exact version ({shown})"
+
+
 # --- table (terminal) --------------------------------------------------------------------------------
 
 _SGR = {"critical": "1;31", "high": "31", "medium": "33", "low": "36", "unknown": "35"}
@@ -376,13 +394,16 @@ def table(r: Report, verbose: bool = False, paint: Paint | None = None, embedded
     part = [u for u in r.unresolved if u.reason in PARTIAL]
     if full or part:
         out += ["", _unchecked_line(len(full), len(part))]
-        for x in full if not verbose else [*full, *part]:
+        listed, per_file = ([*full, *part], []) if verbose else by_install_command(full)
+        for x in listed:
             what = f"{x.name} {x.version}".strip() or "(whole file)"
             out.append(
                 f"  {x.source}:{x.line}  {what}  {p('2', x.reason.value + (': ' + x.detail if x.detail else ''))}"
             )
-        if part and not verbose:
-            out.append(p("2", "  (-v lists the ones checked by name only)"))
+        out += [f"  {src}  {p('2', _installs_note(n, cmds))}" for src, n, cmds in per_file]
+        more = ["each package installed by name"] * bool(per_file) + ["the ones checked by name only"] * bool(part)
+        if more and not verbose:
+            out.append(p("2", f"  (-v lists {' and '.join(more)})"))
     failed, why = verdict(r)
     out += [] if embedded else ["", p("2", r.attribution)]
     out += ["", (p("1;31", "FAILED") if failed else p("1;32", "PASSED")) + "  " + why]
@@ -489,8 +510,10 @@ def markdown(r: Report) -> str:
     part = len(r.unresolved) - len(full)
     if full or part:
         out += ["", f"<details><summary>{_unchecked_line(len(full), part)}</summary>", ""]
+        listed, per_file = by_install_command(full)
         out += [f"- {code(f'{u.source}:{u.line}', table=False)} {code(f'{u.name} {u.version}'.strip() or '(whole file)', table=False)}: "
-                f"{_md(u.reason.value)}" for u in full]  # fmt: skip
+                f"{_md(u.reason.value)}" for u in listed]  # fmt: skip
+        out += [f"- {code(src, table=False)}: {_md(_installs_note(n, cmds))}" for src, n, cmds in per_file]
         out += ["", "</details>"]
     out += ["", f"_{r.attribution}_", ""]
     return "\n".join(out)
@@ -556,11 +579,13 @@ def as_html(r: Report) -> str:
         body.append(f"<h2>Accepted (ignored)</h2><p class=id>{e(', '.join(accepted))}</p>")
     full = [u for u in r.unresolved if u.reason not in PARTIAL]
     if full or len(r.unresolved) > len(full):
+        listed, per_file = by_install_command(full)
         lis = "".join(
             f"<li><code>{e(u.source)}:{u.line}</code> {e(f'{u.name} {u.version}'.strip() or '(whole file)')}: "
             f"<span class=mute>{e(u.reason.value)}</span></li>"
-            for u in full
-        )
+            for u in listed
+        ) + "".join(f"<li><code>{e(src)}</code>: <span class=mute>{e(_installs_note(n, c))}</span></li>"
+                    for src, n, c in per_file)  # fmt: skip
         body.append(
             f"<h2>Not checked</h2><p>{e(_unchecked_line(len(full), len(r.unresolved) - len(full)))}</p><ul>{lis}</ul>"
         )

@@ -167,6 +167,7 @@ class UnresolvedDependency(Frozen):
     ecosystem: str = ""
     detail: str = ""
     line: int = 1
+    installed_by: str | None = None  # the command that names it in a Dockerfile or CI script (`pip install`, ...)
 
 
 class UpstreamKind(StrEnum):

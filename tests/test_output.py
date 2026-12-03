@@ -187,6 +187,43 @@ def test_machine_formats_give_paths_from_the_repo_root() -> None:
     assert cq == uri["uri"] == f"services/api/{src}"
 
 
+def test_install_commands_are_counted_per_file() -> None:
+    """With --ci-files, most packages install commands name have no exact version (F-244): reports give a count per
+    file, not a line each. JSON and the table with -v keep every one."""
+
+    def cmd(name: str, src: str, by: str, reason: Unchecked = Unchecked.NO_VERSION) -> UnresolvedDependency:
+        return UnresolvedDependency(reason=reason, source=src, name=name, installed_by=by, detail=f"{by} {name}")
+
+    r = report()
+    r.unresolved += [
+        cmd("pip", "Dockerfile", "pip install"),
+        cmd("setuptools", "Dockerfile", "pip install"),
+        cmd("serve", "Dockerfile", "npm install", Unchecked.RANGE_ONLY),
+        cmd("twine", ".github/workflows/ci.yml", "uvx"),
+        UnresolvedDependency(reason=Unchecked.LOCKFILE_UNREADABLE, source=".gitlab-ci.yml", detail="bad YAML"),
+    ]
+    text = output.table(r)
+    assert "6 dependencies can't be checked; 1 was checked by name only." in text  # the count is unchanged
+    assert "  Dockerfile  3 packages installed by name, not at an exact version (npm install, pip install)" in text
+    assert "  .github/workflows/ci.yml  1 package installed by name, not at an exact version (uvx)" in text
+    assert "setuptools" not in text and "requirements.txt:1  flask" in text and ".gitlab-ci.yml:1" in text
+    assert "(-v lists each package installed by name and the ones checked by name only)" in text
+    verbose = output.table(r, verbose=True)
+    assert "Dockerfile:1  setuptools" in verbose and "installed by name, not" not in verbose
+    md = output.markdown(r)
+    assert "- `Dockerfile`: 3 packages installed by name" in md and "setuptools" not in md
+    page = output.as_html(r)
+    assert "<code>Dockerfile</code>: <span class=mute>3 packages installed by name" in page and "setuptools" not in page
+    doc = json.loads(output.as_json(r))
+    assert doc["summary"]["unchecked"] == 6 and len(doc["unresolved"]) == 7
+    assert {u["installed_by"] for u in doc["unresolved"]} == {None, "pip install", "npm install", "uvx"}
+
+    many = [cmd(f"p{i}", "Dockerfile", by) for i, by in enumerate(["a", "b", "c", "d", "e"])]
+    _, per_file = output.by_install_command(many)
+    assert per_file == [("Dockerfile", 5, ["a", "b", "c", "d", "e"])]
+    assert output._installs_note(5, per_file[0][2]).endswith("(a, b, c, d, …)")
+
+
 def test_unchecked_line_agrees_in_number() -> None:
     assert output._unchecked_line(2, 0) == "2 dependencies can't be checked; 0 were checked by name only."
     assert output._unchecked_line(1, 1) == "1 dependency can't be checked; 1 was checked by name only."

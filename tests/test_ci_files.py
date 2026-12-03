@@ -139,6 +139,7 @@ def test_redirections_and_value_flags_are_not_packages() -> None:
     )
     assert deps(got) == [("npm", "tool", "1.0.0", 2), ("pip", "b", "2.0", 4)]
     assert unchecked(got) == [(Unchecked.RANGE_ONLY, "pip", "a")]
+    assert [u.installed_by for u in got if isinstance(u, UnresolvedDependency)] == ["pip install"]  # counted per file
     assert [c.words for c in installs.commands("a > f 2>&1; b 3<&0 x")] == [["a"], ["b", "x"]]
 
 

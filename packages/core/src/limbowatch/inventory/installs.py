@@ -128,7 +128,7 @@ class _Ctx:
     def unchecked(self, reason: Unchecked, ecosystem: str, name: str, spec: str, why: str = "") -> None:
         detail = f"{self.command} {spec}" + (f": {why}" if why else "")
         self.out.append(UnresolvedDependency(reason=reason, source=self.src, name=name or spec, ecosystem=ecosystem,
-                                             detail=detail, line=self.line))  # fmt: skip
+                                             detail=detail, line=self.line, installed_by=self.command))  # fmt: skip
 
     def variable(self, ecosystem: str, name: str, spec: str) -> None:
         self.unchecked(Unchecked.NO_VERSION, ecosystem, name, spec, "set by a variable")
