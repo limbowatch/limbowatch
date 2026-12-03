@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["deploy/worker/**"]
   workflow_dispatch:
+    inputs:
+      debug:
+        description: "Log wrangler's API requests and answers (WRANGLER_LOG=debug; tokens are redacted)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +47,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          WRANGLER_LOG: ${{ inputs.debug && 'debug' || 'log' }}
+          WRANGLER_LOG_SANITIZE: "true" # headers, including the token, stay redacted in debug output
         run: npx wrangler deploy
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Routes fail open
