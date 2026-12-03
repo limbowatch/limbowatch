@@ -274,7 +274,7 @@
   }
   function normName(eco, name) { // limbowatch.versions.norm_name
     if (eco === 'pip') return name.replace(/[-_.]+/g, '-').toLowerCase();
-    if (eco === 'npm' || eco === 'rust' || eco === 'composer' || eco === 'actions') return name.toLowerCase();
+    if (['npm', 'rust', 'composer', 'actions', 'nuget'].includes(eco)) return name.toLowerCase(); // match_name
     return name;
   }
   function findings(index, eco, name, version) { // watch.match.match, by package name

@@ -15,7 +15,7 @@ it is at scan time.
 
 from __future__ import annotations
 
-import fnmatch
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -237,13 +237,18 @@ def read(path: str, text: str, install_commands: bool) -> list[inst.Item]:
 def detect(root: Path, include_ignored: bool = False, install_commands: bool = False) -> Found:
     found = Found()
     listed = files(root, include_ignored)
+    known = set(listed)
+    top = root.resolve()
     queue = [(f, False) for f in listed if _wanted(f, install_commands)]
     done = {f for f, _ in queue}
     while queue:
         f, included = queue.pop(0)
         try:
             p = root / f
-            if p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_BYTES:
+            # an include the project doesn't list (beneath a symlink, say) is never opened: it could be any file
+            # on the machine, and a YAML error would quote it in the report
+            inside = f in known and p.resolve().is_relative_to(top)
+            if not inside or p.is_symlink() or not p.is_file() or p.stat().st_size > MAX_BYTES:
                 if included:
                     found.unresolved.append(UnresolvedDependency(
                         reason=Unchecked.LOCKFILE_UNREADABLE, source=f,
@@ -269,12 +274,15 @@ def detect(root: Path, include_ignored: bool = False, install_commands: bool = F
 
 
 def _matching(include: str, listed: list[str]) -> list[str]:
-    """The project's files an include names: the path itself, or what a glob (`ci/*.yml`, `**`) matches. A path that
-    leaves the project matches nothing; one that names no listed file is still read, to report it missing."""
+    """The project's files an include names: the path itself, or what a glob matches (as GitLab reads one: `*` within
+    a directory, `**` across them). A path that leaves the project matches nothing; one the project doesn't list is
+    returned, to be reported missing (never opened)."""
     if not include or ".." in include.split("/"):
         return []
     if "*" in include:
-        return [f for f in listed if fnmatch.fnmatchcase(f, include) and f.endswith((".yml", ".yaml"))]
+        pattern = re.compile("".join(".*" if part == "**" else "[^/]*" if part == "*" else re.escape(part)
+                                     for part in re.split(r"(\*\*|\*)", include)))  # fmt: skip
+        return [f for f in listed if pattern.fullmatch(f) and f.endswith((".yml", ".yaml"))]
     return [include]
 
 

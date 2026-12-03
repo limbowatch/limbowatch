@@ -19,7 +19,7 @@ from typing import Any
 from limbowatch.ecosystems import package_name
 from limbowatch.models import Status
 from limbowatch.publish import ATTRIBUTION, Item
-from limbowatch.versions import alternatives, dotdot_readings, fixed_versions, norm_name, per_line_bounds
+from limbowatch.versions import alternatives, dotdot_readings, fixed_versions, match_name, per_line_bounds
 
 # GHSA ecosystem key → deps.dev system, for the ecosystems deps.dev resolves dependency trees for
 SYSTEMS = {"npm": "npm", "pip": "pypi", "rust": "cargo", "maven": "maven"}
@@ -65,7 +65,7 @@ def index(items: list[Item], generated_at: str) -> dict[str, Any]:
                 "p": adv.published_at.isoformat().replace("+00:00", "Z") if adv.published_at else None,
                 "c": sorted({c for c in [f.cited_cve, *f.uncited_cves] if c}),
             }
-            by_eco[p.ecosystem].setdefault(norm_name(p.ecosystem, n.name), []).append(e)
+            by_eco[p.ecosystem].setdefault(match_name(p.ecosystem, n.name), []).append(e)
             seen = True
         count += seen
     return {

@@ -28,7 +28,7 @@ _PREFIXES = {"sudo", "exec", "time", "nice", "command", "nohup", "env", "xargs",
 _PREFIX_VALUE = {"sudo": {"-u", "-g", "-h", "-p", "-C", "-D", "-r", "-t", "-U"},
                  "env": {"-u", "--unset", "-C", "--chdir", "-S", "--split-string"},
                  "timeout": {"-s", "--signal", "-k", "--kill-after"},
-                 "nice": {"-n", "--adjustment"}}  # fmt: skip
+                 "nice": {"-n", "--adjustment"}, "time": set()}  # fmt: skip
 _SHELLS = {"sh", "bash", "ash", "dash", "zsh", "ksh"}
 _ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
 # A variable, special parameter or command substitution. Unquoted, `x@$(cmd)` reaches us as `x@$`: the lexer splits
@@ -64,7 +64,8 @@ def logical_lines(script: str, first_line: int) -> Iterator[tuple[str, int]]:
     for i, raw in enumerate(script.split("\n")):
         if not buf:
             start = first_line + i
-        if raw.rstrip().endswith("\\") and not raw.rstrip().endswith("\\\\"):
+        code = strip_comment(raw).rstrip()  # a backslash in a comment doesn't continue the line
+        if code.endswith("\\") and not code.endswith("\\\\") and code == raw.rstrip():
             buf.append(raw.rstrip()[:-1])
             continue
         buf.append(raw)
@@ -105,12 +106,20 @@ def strip_comment(line: str) -> str:
     return line
 
 
-def commands(script: str, first_line: int = 1) -> list[Command]:
+MAX_LINE = 32 * 1024  # longer logical lines aren't read: shlex's time grows with the square of a word's length
+
+
+def commands(script: str, first_line: int = 1, too_long: list[int] | None = None) -> list[Command]:
     """Simple commands in a shell script: split at `;`, `&&`, `||`, pipes and newlines, comments dropped. A line the
-    shell lexer can't read (an unclosed quote spanning lines) is split on spaces instead."""
+    shell lexer can't read (an unclosed quote spanning lines) is split on spaces instead. A logical line over
+    MAX_LINE is skipped, its line number added to `too_long`."""
     out: list[Command] = []
     script = _gh_expressions(script)
     for text, line in logical_lines(script, first_line):
+        if len(text) > MAX_LINE:
+            if too_long is not None:
+                too_long.append(line)
+            continue
         text = _AMP_REDIRECT.sub(" ", _FD_DUP.sub(" ", strip_comment(text)))
         try:
             lex = shlex.shlex(text, posix=True, punctuation_chars=";&|()")
@@ -571,18 +580,19 @@ def _shell_c(words: list[str]) -> str | None:
     """The script of `sh -c 'script'` (also `bash -ec`, `bash -e -c`), read like any other."""
     if not words or words[0].rsplit("/", 1)[-1] not in _SHELLS:
         return None
-    for i, w in enumerate(words[1:], 1):
-        if not w.startswith("-") or w.startswith("--"):
-            return None
-        if "c" in w[1:]:
+    i = 1
+    while i < len(words) and words[i][:1] in ("-", "+") and not words[i].startswith("--"):
+        if words[i][0] == "-" and "c" in words[i][1:]:
             return words[i + 1] if i + 1 < len(words) else None
+        i += 2 if words[i] in ("-o", "+o", "-O", "+O") else 1  # `-o pipefail` takes a value
     return None
 
 
 def installs(script: str, src: str, first_line: int = 1) -> list[Item]:
     """Every package the commands in `script` install by name, as a dependency (exact version) or unchecked entry."""
     out: list[Item] = []
-    for cmd in commands(script, first_line):
+    too_long: list[int] = []
+    for cmd in commands(script, first_line, too_long):
         words = _strip_prefixes(cmd.words)
         if inner := _shell_c(words):
             out += installs(inner, src, cmd.line)
@@ -592,6 +602,9 @@ def installs(script: str, src: str, first_line: int = 1) -> list[Item]:
             continue
         name, read = found
         read(_Ctx(src, cmd.line, name, out))
+    for n in too_long:
+        why = f"line {n} is over {MAX_LINE // 1024} KB, not read"
+        out.append(UnresolvedDependency(reason=Unchecked.LOCKFILE_UNREADABLE, source=src, line=n, detail=why))
     return out
 
 
@@ -630,6 +643,9 @@ def _subst(s: str, known: dict[str, str | None]) -> str:
     return _DOCKER_VAR.sub(lambda m: known.get(m.group(1) or m.group(2)) or m.group(0), s)
 
 
+MAX_STAGES = 256
+
+
 def dockerfile(text: str, src: str) -> list[Item]:
     """Packages installed by `RUN` instructions (shell form, exec form, and heredocs). `ARG` defaults and `ENV` values
     are substituted with Docker's scoping: a stage sees its own `ARG`s and `ENV`s, a global `ARG` (before the first
@@ -641,6 +657,7 @@ def dockerfile(text: str, src: str) -> list[Item]:
     env: dict[str, str | None] = {}
     known: dict[str, str | None] = {}  # what $NAME is in the current stage; None: set, but not to a known value
     in_stage = False
+    stages = 0
     lines = text.split("\n")
     i = 0
     while i < len(lines):
@@ -663,7 +680,8 @@ def dockerfile(text: str, src: str) -> list[Item]:
         kw, body = m.group(1).upper(), (m.group(2) or "")
         if kw == "FROM":
             image, name = _from(body)
-            env = dict(stage_env.get(image, {}))
+            stages += 1  # past MAX_STAGES, a stage's ENV isn't inherited: unknown, never guessed
+            env = dict(stage_env.get(image, {})) if stages <= MAX_STAGES else {}
             known = dict(env)
             in_stage = True
             if name:
@@ -673,8 +691,8 @@ def dockerfile(text: str, src: str) -> list[Item]:
             for k, v, given in _docker_vars(body, env=False):
                 if not in_stage:
                     global_args[k] = v
-                else:  # `ARG NAME` in a stage takes the global default, if any
-                    known[k] = v if given else global_args.get(k)
+                elif k not in env:  # an ENV of the same name wins, also one from the parent stage (Docker's rule)
+                    known[k] = v if given else global_args.get(k)  # `ARG NAME` takes the global default, if any
             continue
         if kw == "ENV":
             for k, v, _ in _docker_vars(body, env=True):

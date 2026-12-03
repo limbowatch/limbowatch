@@ -253,7 +253,9 @@ def test_shell_comments_prefixes_and_nested_scripts() -> None:
         "s", "t", "r"]  # fmt: skip
     # a GitHub expression is one variable, found in linear time even when unclosed
     assert names("pip install x==${{ matrix.v }}") == ["x"]
-    assert installs.commands("${{" * 50_000 + " pip install z==1.0")[-1].words[-1] == "z==1.0"
+    got = installs.installs("${{" * 50_000 + " x\npip install z==1.0", "ci.yml")  # a line over 32 KB isn't lexed
+    assert [(type(x).__name__, x.name, x.line) for x in got] == [("Dependency", "z", 2),
+                                                                ("UnresolvedDependency", "", 1)]  # fmt: skip
 
 
 def test_logical_lines_and_commands() -> None:
@@ -659,3 +661,62 @@ def test_gitlab_local_includes_and_build_dir_are_read(tmp_path: Path) -> None:
     assert [(u.reason, u.source) for u in found.unresolved] == [(Unchecked.LOCKFILE_UNREADABLE, "ci/missing.yml")]
     assert ci.local_includes("include: ../../etc/passwd\n") == ["../../etc/passwd"]
     assert ci._matching("../../etc/passwd", []) == []  # never leaves the project
+
+
+# --- review of 0.1.0a23, round 2 -------------------------------------------------------------------------------------
+
+
+def test_an_include_beneath_a_symlink_is_never_opened(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "x.yml").write_text("job:\n  script: pip install leaked==6.6.6\n")
+    (outside / "bad.yml").write_text("password: hunter2: nope\n")
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "evil").symlink_to(outside)
+    (repo / ".gitlab-ci.yml").write_text("include:\n  - local: evil/x.yml\n  - local: /evil/bad.yml\n")
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    found = ci.detect(repo, install_commands=True)
+    assert not found.dependencies
+    assert [(u.source, u.detail) for u in found.unresolved] == [
+        ("evil/x.yml", "a GitLab CI file includes it, but it isn't a regular file in the project"),
+        ("evil/bad.yml", "a GitLab CI file includes it, but it isn't a regular file in the project"),
+    ]  # nothing of the files outside reaches the report
+
+
+def test_gitlab_globs_stay_in_their_directory() -> None:
+    listed = ["ci/a.yml", "ci/sub/b.yml", "ci/sub/c.yaml", "ci/d.txt"]
+    assert ci._matching("ci/*.yml", listed) == ["ci/a.yml"]
+    assert ci._matching("ci/**.y*ml", listed) == ["ci/a.yml", "ci/sub/b.yml", "ci/sub/c.yaml"]
+
+
+def test_dockerfile_env_wins_over_an_arg_of_the_same_name() -> None:
+    for text in ("FROM x\nENV V=2.0.0\nARG V=1.0.0\nRUN npm i -g foo@$V",
+                 "FROM x AS base\nENV V=2.0.0\nFROM base\nARG V=1.0.0\nRUN npm i -g foo@$V"):  # fmt: skip
+        assert [(d[1], d[2]) for d in deps(installs.dockerfile(text, "Dockerfile"))] == [("foo", "2.0.0")]
+
+
+def test_a_comment_never_continues_onto_the_next_line() -> None:
+    def names(script: str) -> list[str]:
+        return [x.name for x in installs.installs(script, "ci.yml")]
+
+    assert names("# tools \\\npip install foo==1.0") == ["foo"]
+    assert names("pip install a==1 # note \\\npip install b==2") == ["a", "b"]
+    assert names("pip install a==1 \\\n  b==2") == ["a", "b"]  # a real continuation still joins
+    assert names("time -p pip install t==1.0\nbash -o pipefail -c 'pip install p==1.0'") == ["t", "p"]
+
+
+def test_an_action_whose_release_isnt_known_keeps_its_old_findings() -> None:
+    from limbowatch.watch import state as watch_state
+    from limbowatch.watch.candidates import Index
+    from limbowatch.watch.scan import Shared, assess
+
+    unknown = pins.action(action(SHA), None, online=True)  # its tags couldn't be listed
+    assert isinstance(unknown, UnresolvedDependency)
+    res = assess(Inventory(unresolved=(unknown,)), Shared(Index(), upstream_check=False))
+    assert "actions/checkout" in res.unread
+    old = {"findings": {"k1": {"ghsa_id": "GHSA-1", "repo": "actions/checkout", "ecosystem": "actions",
+                               "package": "actions/checkout"}}}  # fmt: skip
+    new, changes = watch_state.diff(old, res.findings, "2026-12-03T00:00:00Z", set(), res.unread)
+    assert "k1" in new["findings"] and not changes  # kept as it was, never "no longer affected"

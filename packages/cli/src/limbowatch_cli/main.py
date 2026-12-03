@@ -683,7 +683,8 @@ def scan(
                 state_file.write_text(json.dumps(new_state, indent=1, sort_keys=True) + "\n")
             if issues:
                 try:
-                    log_lines.extend(await _sync_issues(http, res, inv, changes or [], issues, tracker_token or "",
+                    log_lines.extend(await _sync_issues(http, res, res.inventory, changes or [], issues,
+                                                        tracker_token or "",
                                                         issues_url, issues_project, issue_policy,
                                                         issues_confidential, issues_dry_run, label))  # fmt: skip
                 except (trackers.TrackerError, RuntimeError) as e:  # the scan's reports are still written
@@ -810,6 +811,8 @@ async def _sync_issues(
     installed: dict[tuple[str, str], list[str]] = {}
     for d in inv.dependencies:
         installed.setdefault((d.ecosystem, norm_name(d.ecosystem, d.name)), []).append(d.version)
+    # still there, but not checked this run (an action whose release isn't known, a version not known): never closed
+    unknown = {(u.ecosystem, norm_name(u.ecosystem, u.name)) for u in res.unresolved if u.ecosystem and u.name}
     gone: dict[str, watch_issues.Gone] = {}
     present = {f"{u.host}/{u.repo}" for u in res.upstreams if u.repo}
     for key, issue in existing.items():
@@ -826,6 +829,8 @@ async def _sync_issues(
                 gone[key] = watch_issues.Gone.FIXED
             continue
         versions = installed.get((eco, norm_name(eco, str(meta.get("package", "")))), [])
+        if not versions and (eco, norm_name(eco, str(meta.get("package", "")))) in unknown:
+            continue
         osv_eco = info(eco).osv
         ids: list[set[str] | None] = []
         if versions and osv_eco and await osv_source.present(http, str(meta.get("ghsa_id"))):

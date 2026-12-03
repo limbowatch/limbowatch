@@ -413,6 +413,11 @@ async def prepare(
 def assess(inv: Inventory, sh: Shared) -> ScanResult:
     """One project's findings against the shared feed, polls and mappings. No I/O."""
     res = ScanResult(inventory=inv, unresolved=list(inv.unresolved), unread=sh.not_polled | sh.not_read)
+    # an action at a ref no release was found for (its tags couldn't be listed, --no-upstream): nothing was checked,
+    # so its earlier findings aren't known to be gone
+    for u in inv.unresolved:
+        if u.reason is Unchecked.ACTION_RELEASE and (action := mapping.action_repo(u.name or "")):
+            res.unread.add(action)
     unchecked: set[tuple[str, str]] = set()
     no_repo, not_polled, not_read = (
         (Unchecked.NO_REPO_NO_FEED, Unchecked.REPO_NOT_POLLED_NO_FEED, Unchecked.REPO_NOT_READ_NO_FEED)
