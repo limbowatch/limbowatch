@@ -145,6 +145,20 @@ jobs:
             **/.github/workflows/*.yaml
             action.yml
             action.yaml
+            # Dockerfiles and GitLab CI files, for the packages their commands install by name
+            Dockerfile
+            Containerfile
+            Dockerfile.*
+            Containerfile.*
+            *.dockerfile
+            *.Dockerfile
+            *.containerfile
+            *.Containerfile
+            !*.dockerignore
+            .gitlab-ci.yml
+            .gitlab-ci.yaml
+            *.gitlab-ci.yml
+            *.gitlab-ci.yaml
             # never inside installed packages
             !**/node_modules/**
       # The checked-out files (git marks them H; the rest are S, skipped), copied without .git: exactly what leaves

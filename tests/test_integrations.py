@@ -474,12 +474,16 @@ def test_sealed_template_checks_out_every_file_the_scan_reads_and_nothing_else(t
             f"{upstream.MESON_WRAP_DIR}/zlib.wrap", *osv_scanner.GRADLE_BUILDS,
             *(f"m/{m}" for m in upstream.MANAGED_VENDOR)]  # fmt: skip
     ours = [p if "/" in p else f"b/{p}" for p in ours]
-    # OSV-Scanner's github/actions plugin (osv_scanner.EXTRA_PLUGINS) and composite actions (F-236); --ci-files reads
-    # more, but the sealed scan doesn't pass it
+    # OSV-Scanner's github/actions plugin (osv_scanner.EXTRA_PLUGINS) and composite actions (F-236), and the
+    # Dockerfiles and GitLab CI files install commands are read from (on by default)
     assert osv_scanner.EXTRA_PLUGINS == "github/actions"
-    ours += [".github/workflows/ci.yml", ".github/workflows/r.yaml", "sub/.github/workflows/ci.yml",
-             *ci.ACTION_FILES, *(f".github/actions/x/{a}" for a in ci.ACTION_FILES)]  # fmt: skip
-    assert all(ci.is_workflow(p) or ci.is_action(p) for p in ours[-7:])
+    ci_files = [".github/workflows/ci.yml", ".github/workflows/r.yaml", "sub/.github/workflows/ci.yml",
+                *ci.ACTION_FILES, *(f".github/actions/x/{a}" for a in ci.ACTION_FILES),
+                *ci.DOCKERFILES, *(f"docker/{d}" for d in ci.DOCKERFILES), "docker/Dockerfile.cpu",
+                "Containerfile.dev", *(f"deploy/app{i}{s}" for i, s in enumerate(ci.DOCKERFILE_SUFFIXES)),
+                *ci.GITLAB_CI, *(f"ci/jobs{s}" for s in ci.GITLAB_CI_SUFFIXES)]  # fmt: skip
+    assert all(ci._wanted(p, install_commands=True) for p in ci_files)
+    ours += ci_files
     assert all(upstream._wanted(p) for p in ours if p.rsplit("/", 1)[-1] in upstream.UPSTREAM_FILES)
     licenses = [f"{root}/lib/{n}" for root in upstream.VENDOR_ROOTS for n in ("LICENSE", "COPYING.txt", "license.md")]
     assert all(upstream.LICENSE.match(p.rsplit("/", 1)[-1]) for p in licenses)
@@ -487,7 +491,9 @@ def test_sealed_template_checks_out_every_file_the_scan_reads_and_nothing_else(t
     not_wanted = ["src/app.py", "third_party/zlib/zlib.c", "node_modules/left/package.json",
                   "node_modules/left/yarn.lock", "src/license.go", "LICENSE", "docs/COPYING", "src/workspace/app.ts",
                   "README.md", ".github/workflows/sub/x.yml", ".github/dependabot.yml", "Makefile", "requirements.md",
-                  "src/myaction.yml"]  # fmt: skip
+                  "src/myaction.yml", ".dockerignore", "Dockerfile.dockerignore", "docs/dockerfile.md",
+                  "gitlab-ci.yml", "ci/gitlab-ci.yaml"]  # fmt: skip
+    assert not any(ci._wanted(p, install_commands=True) for p in not_wanted[-5:])
     got = _sparse_checkout(tmp_path, checkout["with"]["sparse-checkout"], wanted + not_wanted)
     assert sorted(set(wanted) - got) == [] and sorted(got & set(not_wanted)) == []
 

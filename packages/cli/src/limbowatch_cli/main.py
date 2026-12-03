@@ -427,10 +427,11 @@ ResolveMaven = Annotated[
 CiFiles = Annotated[
     bool,
     typer.Option(
-        "--ci-files",
-        help="Also read the packages Dockerfiles and CI scripts install by name (pip install, npm install -g, "
-        "go install, ...) and the GitLab CI components a pipeline includes. Actions used in GitHub workflows and "
-        "composite actions are read either way.",
+        "--ci-files/--no-ci-files",
+        help="Read the packages Dockerfiles and CI scripts install by name (pip install, npm install -g, "
+        "go install, ...) and the GitLab CI components a pipeline includes. Those without an exact version are "
+        "counted per file in the reports. Actions used in GitHub workflows and composite actions are read either "
+        "way.",
     ),
 ]
 AuditLog = Annotated[
@@ -473,7 +474,7 @@ def load_inventory(
     binary: str,
     include_ignored: bool = False,
     resolve_maven: bool = True,
-    ci_files: bool = False,
+    ci_files: bool = True,
 ) -> Inventory:
     """A project's dependencies, from an SBOM or by running OSV-Scanner over its tree, plus its CI files'."""
     if sbom_file is not None:
@@ -486,7 +487,7 @@ def load_inventory(
     return tree_inventory(path, inv, include_ignored, ci_files)
 
 
-def tree_inventory(path: Path, inv: Inventory, include_ignored: bool = False, ci_files: bool = False) -> Inventory:
+def tree_inventory(path: Path, inv: Inventory, include_ignored: bool = False, ci_files: bool = True) -> Inventory:
     """OSV-Scanner's inventory plus what Limbowatch reads itself: upstream sources and CI files."""
     inv = upstream_inventory.combine(inv, upstream_inventory.detect_safely(path, include_ignored=include_ignored))
     return ci_inventory.combine(inv, ci_inventory.detect_safely(path, include_ignored, install_commands=ci_files))
@@ -521,7 +522,7 @@ def inventory(
     binary: Annotated[str, typer.Option("--osv-scanner", help="OSV-Scanner executable.")] = "osv-scanner",
     fmt: Annotated[str, typer.Option("--format", help="table or json.")] = "table",
     resolve_maven: ResolveMaven = True,
-    ci_files: CiFiles = False,
+    ci_files: CiFiles = True,
     audit_log: AuditLog = None,
     show_network: ShowNetwork = False,
 ) -> None:
@@ -604,7 +605,7 @@ def scan(
     verbose: Annotated[bool, typer.Option("--verbose", "-v", help="Show the evidence for every finding.")] = False,
     scan_ignored: Annotated[bool, typer.Option(help="Also read lockfiles a .gitignore excludes.")] = False,
     resolve_maven: ResolveMaven = True,
-    ci_files: CiFiles = False,
+    ci_files: CiFiles = True,
     osv_commits: OsvCommits = True,
     issues: Annotated[
         str | None, typer.Option(help="Open and update issues: gitlab, gitea (also Forgejo) or github.")
@@ -882,7 +883,7 @@ def repos(
     jobs: Annotated[int, typer.Option(help="Projects cloned and inventoried at a time.")] = 4,
     scan_ignored: Annotated[bool, typer.Option(help="Also read lockfiles a .gitignore excludes.")] = False,
     resolve_maven: ResolveMaven = True,
-    ci_files: CiFiles = False,
+    ci_files: CiFiles = True,
     allow_insecure_http: AllowInsecureHttp = False,
     audit_log: AuditLog = None,
     show_network: ShowNetwork = False,
@@ -1138,7 +1139,7 @@ def watch(
     binary: Annotated[str, typer.Option("--osv-scanner", help="OSV-Scanner executable.")] = "osv-scanner",
     jobs: Annotated[int, typer.Option(help="Projects cloned and inventoried at a time.")] = 4,
     resolve_maven: ResolveMaven = True,
-    ci_files: CiFiles = False,
+    ci_files: CiFiles = True,
     osv_commits: OsvCommits = True,
     verbose: Annotated[
         bool, typer.Option("--verbose", "-v", help="Show every project's unchecked dependencies.")

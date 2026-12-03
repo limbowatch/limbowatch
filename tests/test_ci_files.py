@@ -1,5 +1,6 @@
-"""Dependencies in CI files and Dockerfiles (F-236): the actions workflows and composite actions use, and with
---ci-files the packages scripts install by name; the actions' refs and `go install` paths pinned down at scan time."""
+"""Dependencies in CI files and Dockerfiles (F-236): the actions workflows and composite actions use, and (unless
+--no-ci-files) the packages scripts install by name; the actions' refs and `go install` paths pinned down when
+scanning."""
 
 from __future__ import annotations
 
@@ -502,15 +503,16 @@ def test_action_versions_match_ranges() -> None:
     assert match(dep.model_copy(update={"version": "46.0.1"}), ix, "tj-actions/changed-files") == []
 
 
-def test_cli_reads_ci_files_only_when_asked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_cli_reads_ci_files_unless_told_not_to(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from limbowatch_cli import main as cli
     from typer.testing import CliRunner
 
     _tree(tmp_path)
     monkeypatch.setattr(cli, "_check_osv_scanner", lambda binary: None)
     monkeypatch.setattr(osv_scanner, "run", lambda path, binary, **k: Inventory(tool="osv-scanner test"))
-    plain = CliRunner().invoke(cli.app, ["inventory", str(tmp_path)])
-    full = CliRunner().invoke(cli.app, ["inventory", str(tmp_path), "--ci-files"])
+    plain = CliRunner().invoke(cli.app, ["inventory", str(tmp_path), "--no-ci-files"])
+    full = CliRunner().invoke(cli.app, ["inventory", str(tmp_path)])
+    assert CliRunner().invoke(cli.app, ["inventory", str(tmp_path), "--ci-files"]).output == full.output
     assert plain.exit_code == 0 and full.exit_code == 0, plain.output + full.output
     assert "actions/setup-python" in plain.output and "flask" not in plain.output
     assert "pip       flask 3.0.3  Dockerfile:2" in full.output

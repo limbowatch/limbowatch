@@ -139,7 +139,7 @@ Open:
 - Q30. Does the GitHub integration work unchanged on GitHub Enterprise Server (API under `/api/v3`) and on GHE.com (data residency)? Neither is tested, and the maintainer has neither (2026-11-12): it waits for a user report. The GitHub docs read for [F-145](#f-145) and [F-148](#f-148) don't name GHE.com's API host; in Actions the job's `GITHUB_API_URL` is used, so both should work from their own Actions.
 - Q31. Do labels set at issue creation stick with a fine-grained token or a GitHub App installation token, and what do those tokens' repo `permissions` show? Only a classic token and the job's `GITHUB_TOKEN` were probed; the check after creating still catches a dropped label ([F-150](#f-150)).
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
-- ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none, so `--ci-files` stays opt-in ([F-244](#f-244)).**
+- ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
 
 Answered:
 
@@ -3887,6 +3887,7 @@ Answered:
     - 5 `$@` and `${a[@]}` weren't seen as variables.
 - **Caveats:** shell is read, not run, so a few entries may still be misread. Install lines in templates and docs-only Dockerfiles count like any other. Exact pins weren't checked against the feed; this measures what can be checked, not what would be found.
 - **Implication:** `--ci-files` stays opt-in. On by default, a typical app scan would add about 8 "not checked" lines per run against 1 checked, a third of apps would get only unchecked lines, and libraries would get almost nothing checked. Making it a default would need the unchecked entries from CI files collapsed (a count per file, or package-manager self-installs left out) rather than listed one by one. That's a product decision, not done here.
+- **Follow-up (2026-12-03):** both done the same day. Unchecked install-command entries are counted per file in the table, Markdown and HTML reports, and `--ci-files` is on by default (`--no-ci-files` turns it off).
 - **Sources:** the 296 repositories at HEAD on 2026-12-03; `tracker/seeds/top100-projects.txt`, `tracker/seeds/top-packages.txt`; output in the session scratchpad.
 
 ### F-245

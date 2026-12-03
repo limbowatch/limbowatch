@@ -3,7 +3,7 @@
 Always read: the actions a composite action uses (`runs.steps[].uses` in `action.yml`). OSV-Scanner reads the
 actions workflows use (`.github/workflows/`, its `github/actions` plugin) but not these.
 
-With `install_commands` (`--ci-files`), also:
+With `install_commands` (the CLI's default; `--no-ci-files` turns it off), also:
 - packages installed by name in Dockerfile `RUN` instructions, GitHub workflow and composite action `run:` steps, and
   GitLab CI `script:`, `before_script:` and `after_script:` (`limbowatch.inventory.installs`);
 - GitLab CI components (`include: - component: host/group/project/name@version`). Their code is on a GitLab

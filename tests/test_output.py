@@ -188,7 +188,7 @@ def test_machine_formats_give_paths_from_the_repo_root() -> None:
 
 
 def test_install_commands_are_counted_per_file() -> None:
-    """With --ci-files, most packages install commands name have no exact version (F-244): reports give a count per
+    """Most packages install commands name have no exact version (F-244): reports give a count per
     file, not a line each. JSON and the table with -v keep every one."""
 
     def cmd(name: str, src: str, by: str, reason: Unchecked = Unchecked.NO_VERSION) -> UnresolvedDependency:
