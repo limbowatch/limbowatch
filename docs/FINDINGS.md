@@ -4032,6 +4032,19 @@ Answered:
 - **Implication:** a scan reports an advisory that was reviewed after the last tracker run until the next one; the watcher doesn't recheck feed records live. A missed daily run stretches that, so F-252's fix matters for verdicts too, not only for site freshness. limbo-poc's README now says a control can gain advisories in limbo, with rack as the example and this lag stated.
 - **Sources:** the runs and APIs named above; limbowatch/limbo-poc commits 0f3d602 and 6129258.
 
+### F-254
+- **Date:** 2026-12-04 · **Status:** tentative (stored and deployed; the first cron run is 2026-12-05 06:17 UTC)
+- **Question:** Is the cron's token now a Worker secret that `wrangler deploy` keeps ([F-252](#f-252))?
+- **Method:** The maintainer regenerated the fine-grained token `limbowatch-tracker-dispatch` on GitHub (which makes the old value stop working, including the plain-text copy in version 212a24b6) and ran `npx wrangler secret put TRACKER_DISPATCH_TOKEN` in `deploy/worker`. Then, with wrangler 4.162.0: `wrangler secret list` and `wrangler deployments list`; `scripts/cf_rules.py --zone limbo.watch --routes-only` with the maintainer token; `curl` of https://limbo.watch/ and `/feed/index.json`.
+- **Result:**
+  - `wrangler secret list`: `TRACKER_DISPATCH_TOKEN`, type `secret_text` (F-252's dashboard value was `plain_text`).
+  - Deployment 2026-12-04 10:00:36 UTC, source "Secret Change", version 11e15929 at 100%.
+  - `cf_rules.py --routes-only` exited 0; the site and the feed answer 200.
+  - Meanwhile a manual tracker run (47301321673, 08:52 to 09:18 UTC, no report) refreshed the feed missed on 12-04 ([F-253](#f-253)).
+- **Caveats:** the token can't be tested without reading it, and the cron can't be started by hand, so it's unproven until the 12-05 run.
+- **Implication:** the 12-05 daily run should show as `tracker (daily)`, event `workflow_dispatch`, at about 06:17 UTC; if not, read the Worker's logs. Settle this entry then.
+- **Sources:** wrangler output (names and types only); GitHub Actions run 47301321673.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
