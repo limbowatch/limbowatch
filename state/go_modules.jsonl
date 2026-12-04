@@ -953,6 +953,7 @@
 {"checked_at":"2026-11-10T02:46:18Z","module":"github.com/kserve/kserve","path":"github.com/kserve/kserve"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kube-logging/logging-operator","path":"github.com/kube-logging/logging-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubeai-project/kubeai","path":"github.com/kubeai-project/kubeai"}
+{"checked_at":"2026-12-04T15:21:10Z","module":"github.com/kubean-io/kubean","path":"github.com/kubean-io/kubean"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubeedge/kubeedge","path":"github.com/kubeedge/kubeedge"}
 {"checked_at":"2026-11-10T01:23:11Z","module":"github.com/kubeflow/spark-operator","path":"github.com/kubeflow/spark-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubernetes-sigs/aws-load-balancer-controller","path":"github.com/kubernetes-sigs/aws-load-balancer-controller"}
