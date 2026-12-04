@@ -1983,29 +1983,29 @@ COMPONENT = "0.1.0-alpha.23"  # the same release in the GitLab CI/CD Catalog, wh
 SCREENS = {
     "terminal": (
         2035,
-        1686,
-        "Terminal output of limbowatch scan 0.1.0a15: a table of findings per lockfile with severity, package, "
-        "installed and fixed version and advisory; a To fix list of four upgrades; and the verdict FAILED, "
+        1938,
+        "Terminal output of limbowatch scan 0.1.0a23: a table of findings per lockfile with severity, package, "
+        "installed and fixed version and advisory; a To fix list of five upgrades; and the verdict FAILED, "
         "7 findings at or above high.",
     ),
     "github-pr-inline": (
         1568,
-        1031,
+        936,
         "A GitHub pull request diff adding scapy==2.7.0 to requirements.txt. The added line has code scanning "
         "alerts: GHSA-f6x2-gmgm-25p8 and GHSA-c547-xwrv-q9jm, each a published advisory not yet in GitHub's "
         "database or OSV, high, fixed in 2.8.0.",
     ),
     "github-job-summary": (
         1568,
-        901,
-        "The GitHub Actions job summary: Failed, 7 findings at or above high; 64 advisories in "
-        "limbo; a To fix list of four upgrades; and the heading of the table of findings that fail the build.",
+        960,
+        "The GitHub Actions job summary: Failed, 7 findings at or above high; 66 advisories in "
+        "limbo; a To fix list of five upgrades; and the heading of the table of findings that fail the build.",
     ),
     "gitlab-mr-widgets": (
-        1490,
-        842,
+        1486,
+        768,
         "A GitLab merge request: the pipeline's Limbowatch report artifact, 'Code Quality scans found 54 "
-        "new findings', and 'Test summary: 7 failed, 64 total tests'.",
+        "new findings', and 'Test summary: 7 failed, 66 total tests'.",
     ),
     "html-report": (
         1600,

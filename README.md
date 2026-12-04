@@ -64,7 +64,7 @@ What it finds, measured against the live feed:
 In a GitHub pull request (code scanning alerts inline) and a GitLab merge request (Code Quality, test summary, report link):
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/github-pr-inline.png"><img src="docs/screenshots/github-pr-inline-light.png" width="720" alt="A GitHub pull request diff with a code scanning alert on the added scapy line"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gitlab-mr-widgets.png"><img src="docs/screenshots/gitlab-mr-widgets-light.png" width="560" alt="A GitLab merge request: Code Quality scans found 54 new findings; Test summary: 7 failed, 64 total tests; a Limbowatch report link"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gitlab-mr-widgets.png"><img src="docs/screenshots/gitlab-mr-widgets-light.png" width="560" alt="A GitLab merge request: Code Quality scans found 54 new findings; Test summary: 7 failed, 66 total tests; a Limbowatch report link"></picture>
 
 Guide: [docs/WATCHER.md](docs/WATCHER.md) · [limbo.watch/scan](https://limbo.watch/scan/). The GitHub Action is [limbowatch/limbowatch-action](https://github.com/limbowatch/limbowatch-action), listed in [GitHub Marketplace](https://github.com/marketplace/actions/limbowatch); the GitLab component is in the [GitLab CI/CD Catalog](https://gitlab.com/explore/catalog/limbowatch/limbowatch-component). The current release is an alpha, 0.1.0a23: `pipx install limbowatch-cli==0.1.0a23`. Options and formats may still change before 0.1.0.
 

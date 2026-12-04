@@ -48,10 +48,11 @@ output. Refresh all ten from one run, so the numbers agree with each other and w
    - **GitHub:** load the light theme's stylesheet if the account uses dark (`link[data-color-theme=light]` has only
      `data-href` until it's used), then set `document.documentElement.dataset.colorMode` to `light` or `dark`
      (`dataset.darkTheme = 'dark_colorblind'` matches the existing dark shots).
-   - **GitLab:** swap `link[href*="/assets/application"]` between `application-<hash>.css` and
-     `application_dark-<hash>.css`, and `link[href*="/highlight/themes/"]` between `white-` and `dark-`. Toggle the
-     `gl-dark` class on `<html>`. A signed-out page of the same deployment (`fetch('/gitlab-org/gitlab',
-     {credentials: 'omit'})`) lists the current hashes.
+   - **GitLab:** swap `link[href*="/styles/application"]` between `application.<hash>.css` and
+     `application_dark.<hash>.css` (under `/assets/webpack/styles/` since 2026-12), and
+     `link[href*="/highlight/themes/"]` between `white.<hash>.css` and `dark.<hash>.css`. Toggle the `gl-dark` class on
+     `<html>`. A signed-out page of the same deployment (`fetch('/gitlab-org/gitlab', {credentials: 'omit'})`) lists the
+     current hashes. Expand the pipeline widget's artifact list ("View exposed artifact") first.
    - **Frame like the existing shots:** narrow the element in the page (the diff entry to 980 CSS px, the narrowest
      at which GitHub's alert cards fit their "View details" button; `job-summary` to 800; the merge request widgets'
      container, `.issuable-discussion`, to 743), keep the page at its natural scroll position (scrolling makes the
@@ -63,9 +64,9 @@ output. Refresh all ten from one run, so the numbers agree with each other and w
    the captions in `scan()` against the run's `report.json` (findings, failing findings, advisories per package).
    `uv run pytest tests/test_site.py` catches a size mismatch or a missing variant.
 
-The last refresh: 2026-11-15, on 0.1.0a15, with the action from GitHub Marketplace and the component from the GitLab
-CI/CD Catalog (GitHub run 43693090565, GitLab pipeline 3070036485): 64 advisories in limbo in 4 packages, 7 failing the
-build, 54 for scapy. All ten were captured again. dnspython 2.9.1 no longer has an advisory in limbo (GitHub reviewed it on 2026-11-13, FINDINGS F-199), so the pull
-request shows only the code scanning alerts on the added scapy line, and the To fix list has four upgrades. The
-browser shots were captured in two tiles each (the pull request diff about 1.6×, the job summary and the merge
-request widgets about 2×).
+The last refresh: 2026-12-04, on 0.1.0a23, with the action from GitHub Marketplace and the component from the GitLab
+CI/CD Catalog (GitHub run 47272021692, GitLab pipeline 3151941624): 66 advisories in limbo in 5 packages, 7 failing the
+build, 54 for scapy. rack 2.2.24 gained two medium advisories in limbo (FINDINGS F-246), so the To fix list has five
+upgrades. The demo pins the action at `v0.1.0a23`, which 0.1.0a23 checks through the tag `v0.1.0-alpha.23` (F-249).
+The pull request diff was captured in two tiles at about 1.6×, the job summary in two at about 2×, and the merge request
+widgets in one at 2×. `home.png` is from 2026-11-15: the hero hasn't changed.
