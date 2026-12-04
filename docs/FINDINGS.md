@@ -4020,6 +4020,18 @@ Answered:
 - **Implication:** F-240's "saved a secret in the dashboard" was a plain-text variable. The token needs `wrangler secret put` (deploy/README.md, which now checks `wrangler secret list`) and should be replaced, since the old value sits in plain text in the version history. Until then the daily run waits for GitHub's schedule, and the gate lets that run through.
 - **Sources:** GitHub Actions runs 47048881983, 47060341538, 47051665178; Cloudflare Worker limbowatch-site versions and deployments.
 
+### F-253
+- **Date:** 2026-12-04 · **Status:** confirmed (direct observation)
+- **Question:** Before writing a note on rack in limbo-poc's README: are rack's two advisories in limbo ([F-246](#f-246)) still in limbo, and does the proof still report mustache ([F-229](#f-229)) correctly?
+- **Method:** limbo-poc proof runs 47291047238 (12-04 07:40 UTC, push) and 47058969656 (12-03 07:34); `gh api advisories/<id>` and `gh api repos/rack/rack/security-advisories/<id>`; OSV `GET /v1/vulns/<id>`; `https://limbo.watch/feed/all.zip` and `feed/index.json` at 08:08 UTC; `gh run list --workflow tracker.yml`.
+- **Result:**
+  - **GHSA-mhj6-xc86-54m8 and GHSA-f7cc-57h7-qrcg left limbo on 12-03:** reviewed 23:44 and 23:54 UTC (CVE-2026-142593, CVE-2026-142591), in OSV the same minute; published by rack/rack 2026-11-20, so 13 days in limbo.
+  - **The proof run at 07:40 UTC still reported both on rack 2.2.0, 8 hours after review.** The live feed (`generated_at` 12-04 07:30, a site rebuild for a push) still holds both records: it was built from the tracker's 12-03 06:17 run, and no tracker run started on 12-04 ([F-252](#f-252)).
+  - mustache: reported by OSV-Scanner and bundler-audit, not by Limbowatch, as in F-229. The other six pinned advisories are still 404 in GitHub's database and in OSV.
+- **Caveats:** one pair of advisories; the lag here is the missed cron, not the watcher. Expected lag with the cron working is up to a day plus the run's length.
+- **Implication:** a scan reports an advisory that was reviewed after the last tracker run until the next one; the watcher doesn't recheck feed records live. A missed daily run stretches that, so F-252's fix matters for verdicts too, not only for site freshness. limbo-poc's README now says a control can gain advisories in limbo, with rack as the example and this lag stated.
+- **Sources:** the runs and APIs named above; limbowatch/limbo-poc commits 0f3d602 and 6129258.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
