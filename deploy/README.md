@@ -46,7 +46,9 @@ and checks the live answer. It can also be started by hand (Actions → worker �
 2. Store it, with the maintainer token in the environment as above:
    `(cd deploy/worker && npx wrangler secret put TRACKER_DISPATCH_TOKEN)` (it reads the token from the prompt), then
    `uv run python scripts/cf_rules.py --zone limbo.watch --routes-only`.
-3. Check it: the next day's run shows as `tracker (daily)`, event `workflow_dispatch`, started at about 06:17 UTC
+3. Check it: `(cd deploy/worker && npx wrangler secret list)` names `TRACKER_DISPATCH_TOKEN` (names only, never
+   values). A variable of type Text saved in the dashboard isn't a secret: the next `wrangler deploy` drops it (F-252).
+   The next day's run shows as `tracker (daily)`, event `workflow_dispatch`, started at about 06:17 UTC
    (`gh run list --workflow tracker.yml --limit 3`). The Worker's logs (Cloudflare dashboard → Workers → limbowatch-site → Logs) show
    `started tracker.yml` or why not.
 

@@ -4008,6 +4008,18 @@ Answered:
 - **Implication:** the screenshots are refreshed on 0.1.0a23 (019e454). A scan can wait up to an hour for GitHub's rate-limit reset without saying so in the job log while it waits; concurrent runs in one repository make it likelier. Worth a line in the log when the wait starts (Q37).
 - **Sources:** the runs and pipelines named above; local audit logs in the session scratchpad.
 
+### F-252
+- **Date:** 2026-12-04 · **Status:** confirmed (direct observation)
+- **Question:** Did the Worker's cron start the 12-04 daily tracker run at 06:17 UTC ([F-240](#f-240)), and did the gate skip GitHub's late scheduled run on 12-03?
+- **Method:** `gh run list --workflow tracker.yml` at 06:47 UTC; the jobs of run 47060341538. With wrangler 4.162.0 (the maintainer's login, read-only): `wrangler secret list`, `wrangler deployments list`, and `wrangler versions view <id> --json` for the binding names and types of versions 212a24b6, 9741bcf9 and 045f7108 (values not printed).
+- **Result:**
+  - **The gate works.** GitHub's scheduled run for the 12-03 slot (47060341538) arrived at 07:43 UTC, after the cron's run; its `gate` job passed and `track` was skipped.
+  - **The cron started nothing on 12-04.** No tracker run was created between 12-03 07:43 and 12-04 06:47 UTC.
+  - **The token is gone from the Worker.** `wrangler secret list` returns `[]`. The dashboard edit of 12-03 06:07 (version 212a24b6, "Add variable: TRACKER_DISPATCH_TOKEN") stored it as a `plain_text` variable, not a secret. The deploy by hand at 06:38 (9741bcf9) and the CI deploy at 06:40 (045f7108) carry only the variables in `wrangler.jsonc`: `wrangler deploy` replaces variables and keeps only secrets. The cron's 12-03 run worked because it ran on version 212a24b6.
+- **Caveats:** the Worker's logs for the 12-04 cron weren't read; the code throws "the secret TRACKER_DISPATCH_TOKEN isn't set" when the binding is missing (`deploy/worker/src/dispatch.js`). The token's value stays in version 212a24b6's settings, readable by anyone with access to the Cloudflare account.
+- **Implication:** F-240's "saved a secret in the dashboard" was a plain-text variable. The token needs `wrangler secret put` (deploy/README.md, which now checks `wrangler secret list`) and should be replaced, since the old value sits in plain text in the version history. Until then the daily run waits for GitHub's schedule, and the gate lets that run through.
+- **Sources:** GitHub Actions runs 47048881983, 47060341538, 47051665178; Cloudflare Worker limbowatch-site versions and deployments.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
