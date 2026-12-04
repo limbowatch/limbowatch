@@ -2205,11 +2205,12 @@ Exit codes: 0 passed, 1 a finding meets <span class="mono">--fail-on</span>, 2 t
 <div><div class="n">1,080</div><p>confirmed findings in <strong>13 popular open-source projects</strong> that GitHub’s
 Dependabot didn’t alert on, though every affected package was in its dependency graph. It raised 2,020 alerts on the same
 files, <strong>none of them for these</strong>.</p></div>
-<div><div class="n">7 vs 0</div><p>high and critical advisories with a released fix, in real packages pinned in our
+<div><div class="n">6 vs 0</div><p>high and critical advisories with a released fix, in real packages pinned in our
 <a href="{
         POC_URL
-    }">proof repository</a>: Limbowatch reports all 7. OSV-Scanner, npm audit, pip-audit and Dependabot report
-<strong>none of them</strong>, and every old control package. Rerun daily.</p></div>
+    }">proof repository</a>: Limbowatch reports 6 of the 7. OSV-Scanner, npm audit, pip-audit and Dependabot report
+<strong>none of those 6</strong>, and every old control package. The seventh, mustache, was reviewed after 90 days in
+limbo: now the other tools report it. Rerun daily.</p></div>
 <div><div class="n">52</div><p>new findings when a change adds one affected package, in GitLab’s merge request and inline on
 GitHub.</p></div></div>
 <p class="links"><a href="{COMPARE}">The 13-project comparison</a><a href="{
