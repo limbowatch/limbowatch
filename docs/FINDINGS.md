@@ -142,6 +142,7 @@ Open:
 - ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
+- Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
 
 Answered:
 
@@ -3990,6 +3991,22 @@ Answered:
 - **Caveats:** 0.1.0a1 to 0.1.0a4 shipped from `limbowatch/limbowatch/integrations/action`, whose tags are on the main repository. They have no alias: a `v*` tag there starts release.yml, which publishes to PyPI. Pins to those four stay unread. 0.1.0a7 and 0.1.0a8 (yanked) have aliases, like the rest: no advisory names the action, so the scan finds nothing either way.
 - **Implication:** pins to every action-repo release are checked by 0.1.0a23. New releases get their alias in the release steps. The screenshots can be refreshed on 0.1.0a23.
 - **Sources:** `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; `gh run list -R limbowatch/limbowatch-action`; scan outputs in the session scratchpad; GitHub docs, [push event](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#push).
+
+### F-251
+- **Date:** 2026-12-04 · **Status:** confirmed (direct observation), except the cause of the slow run: tentative
+- **Question:** What do the 0.1.0a23 demos and the GitLab own-feed scratch project show, and why did one demo run take 15 minutes?
+- **Method:**
+  - limbowatch/demo-app bumped to `limbowatch-action@v0.1.0a23` and component `0.1.0-alpha.23` on `main`, merged into `add-scapy`; the runs and pipelines that started (GitHub runs 47272015456, 47272015499, 47272021230, 47272021692; GitLab pipeline 3151941624). The screenshots per docs/SCREENSHOTS.md from run 47272021692 and pipeline 3151941624.
+  - Step timings from `GET /repos/limbowatch/demo-app/actions/runs/{id}/jobs`; the slow run's log. Locally: the pinned image run 8 times on the demo checkout with the action's `docker run` options, no token, `LIMBOWATCH_AUDIT_LOG`, each capped at 180 s.
+  - gitlab.com/limbowatch/own-feed-test pipeline 3151944465 (Run pipeline button, 0.1.0a23's CLI own-feed file plus the `scan-own-feed` component job).
+- **Result:**
+  - **Demo:** 85 dependencies, 66 advisories in limbo in 5 packages (scapy 54, undici 6, pgx 3, rack 2, chi 1), 7 high failing the build, five upgrades. The merge request: Code Quality 54 new findings; test summary 7 failed, 66 total.
+  - **One of four runs took 15 minutes:** the scan step took 16 to 22 s in three runs and 14 min 48 s in run 47272021230, all on the same commit and started within 9 s, with the same result. The 8 local runs all finished (4 to 55 s, exit 1 on findings); the time went to about 190 calls to repository security-advisory endpoints on api.github.com, many answered 429 and retried. The client waits for the hourly reset when a token has fewer than 20 calls left (`http.py`), and the four runs shared the repository's `GITHUB_TOKEN`, so the slow run most likely waited for that reset. Its rate-limit headers weren't logged.
+  - **GitLab's stylesheets moved:** `/assets/webpack/styles/application.<hash>.css` and `application_dark.<hash>.css` replace `/assets/application-<hash>.css`; docs/SCREENSHOTS.md updated.
+  - **GitLab own feed:** `pages` built the feed with limbowatch 0.1.0a23 (30 minutes, `focused`); `scan-own-feed` read it with component 0.1.0-alpha.23: 4 dependencies, 39 advisories in limbo in 3 packages; Pages serves `feed/all.zip` (200).
+- **Caveats:** the slow run's cause is inferred from the client's code and timings, not from its headers.
+- **Implication:** the screenshots are refreshed on 0.1.0a23 (019e454). A scan can wait up to an hour for GitHub's rate-limit reset without saying so in the job log while it waits; concurrent runs in one repository make it likelier. Worth a line in the log when the wait starts (Q37).
+- **Sources:** the runs and pipelines named above; local audit logs in the session scratchpad.
 
 ## Archive
 
