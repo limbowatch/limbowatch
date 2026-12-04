@@ -141,7 +141,7 @@ Open:
 - Q22. Does GitHub's "more than 5,000 repository advisories a week" count the same thing as the tracker (published, any ecosystem)? It sets the coverage estimate ([F-035](#f-035), [F-098](#f-098)).
 - ~~Q33. How often do real projects' Dockerfiles and CI scripts install packages with an exact version? It decides whether `--ci-files` can be on by default; one repository was checked ([F-237](#f-237)).~~ **Answered 2026-12-03: rarely. 18% of install entries in 100 top apps are exact pins, and 4% in 196 library repos. A third of apps with install commands pin none ([F-244](#f-244)). The unchecked ones are now counted per file, and `--ci-files` is on by default (`--no-ci-files` turns it off).**
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
-- Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)).
+- Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 
 Answered:
 
@@ -3976,6 +3976,20 @@ Answered:
 - **Caveats:** only releases with the extra tag are read; pins to 0.1.0a1 to 0.1.0a22 aren't.
 - **Implication:** tag each action release with its semantic-version name too, from 0.1.0a23 on. The watcher now says why a tag isn't read ("“v0.1.0a15” isn't a semantic version such as v1.2.3, and no tag at its commit is") instead of saying no tag points at the commit.
 - **Sources:** `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; scan output in the session scratchpad.
+
+### F-250
+- **Date:** 2026-12-03 · **Status:** confirmed (direct observation)
+- **Question:** With semantic-version tags beside every older release of limbowatch-action, does 0.1.0a23 check pins to those releases too ([F-249](#f-249) left them unread)?
+- **Method:**
+  - Signed tags `v0.1.0-alpha.5` to `v0.1.0-alpha.22`, each on the commit its `v0.1.0aN` points at (`git rev-parse v0.1.0aN^{commit}`), pushed in one `git push`. The repository's self-test runs on every push; GitHub creates no push event when more than three tags are pushed at once, and `gh run list` showed none.
+  - `git ls-remote --tags` to pair each alias with its release. Then limbowatch-cli 0.1.0a23 from PyPI, `limbowatch scan . -v -o json=…`, on the throwaway repository (pins `@v0.1.0a23`, `@ce923c5…`, `@v0.1.0a15`) and on limbowatch/demo-app `add-scapy` (pins `@v0.1.0a15`).
+- **Result:**
+  - All 19 aliases (alpha.5 to alpha.23) point at the same commits as their releases; no workflow run started.
+  - Throwaway repository: 3 dependencies scanned, all three pins checked; nothing unresolved but the empty repository's "no supported lockfile".
+  - Demo: 85 dependencies scanned (81 with 0.1.0a22, 84 before the aliases); unresolved as with 0.1.0a22: flask's range, requests-oauthlib from Git, golang.org/x/text by name only. The action is no longer listed.
+- **Caveats:** 0.1.0a1 to 0.1.0a4 shipped from `limbowatch/limbowatch/integrations/action`, whose tags are on the main repository. They have no alias: a `v*` tag there starts release.yml, which publishes to PyPI. Pins to those four stay unread. 0.1.0a7 and 0.1.0a8 (yanked) have aliases, like the rest: no advisory names the action, so the scan finds nothing either way.
+- **Implication:** pins to every action-repo release are checked by 0.1.0a23. New releases get their alias in the release steps. The screenshots can be refreshed on 0.1.0a23.
+- **Sources:** `git ls-remote --tags https://github.com/limbowatch/limbowatch-action`; `gh run list -R limbowatch/limbowatch-action`; scan outputs in the session scratchpad; GitHub docs, [push event](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#push).
 
 ## Archive
 
