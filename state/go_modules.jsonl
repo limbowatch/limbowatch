@@ -47,12 +47,14 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/JasonLovesDoggo/abacus","path":"github.com/JasonLovesDoggo/abacus"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Kava-Labs/kava","path":"github.com/Kava-Labs/kava"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/LeJamon/go-xrpl","path":"github.com/LeJamon/go-xrpl"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/Luzifer/nginx-sso","path":"github.com/Luzifer/nginx-sso"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Luzifer/ots","path":"github.com/Luzifer/ots"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/MANTRA-Chain/mantrachain","path":"github.com/MANTRA-Chain/mantrachain/x/tokenfactory"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Masterminds/vcs","path":"github.com/Masterminds/vcs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/MicahParks/jwkset","path":"github.com/MicahParks/jwkset"}
 {"checked_at":"2026-11-14T14:10:34Z","module":"github.com/MicahParks/keyfunc/v3","path":"github.com/MicahParks/keyfunc/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/MontFerret/ferret/v2","path":"github.com/MontFerret/ferret/v2"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/Notifuse/notifuse","path":"github.com/Notifuse/notifuse"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/OliveTin/OliveTin","path":"github.com/OliveTin/OliveTin"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/OpenListTeam/OpenList","path":"github.com/OpenListTeam/OpenList"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/OpenListTeam/OpenList/v4","path":"github.com/OpenListTeam/OpenList/v4"}
@@ -864,6 +866,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/gtsteffaniak/filebrowser/backend","path":"github.com/gtsteffaniak/filebrowser/backend"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/guno1928/alos-http","path":"github.com/guno1928/alos-http"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/h44z/wg-portal","path":"github.com/h44z/wg-portal"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/hacdias/webdav/v5","path":"github.com/hacdias/webdav/v5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/hahwul/dalfox/v2","path":"github.com/hahwul/dalfox/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/hamba/avro","path":"github.com/hamba/avro/security/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/hamba/avro/v2","path":"github.com/hamba/avro/v2"}
@@ -1091,6 +1094,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openbao/openbao/sdk/v2","path":"github.com/openbao/openbao/sdk/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openbao/openbao/v2","path":"github.com/openbao/openbao/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openchoreo/openchoreo","path":"github.com/openchoreo/openchoreo"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/openchoreo/openchoreo","path":"github.com/openchoreo/openchoreo/internal/observer/service/alerts.go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/opencloud-eu/reva"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/opencontainers/runc","path":"github.com/opencontainers/runc"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/opencontainers/selinux","path":"github.com/opencontainers/selinux"}
@@ -1111,6 +1115,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/osrg/gobgp/v3","path":"github.com/osrg/gobgp/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/osrg/gobgp/v4","path":"github.com/osrg/gobgp/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/ossf/allstar"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/ossf/scorecard/v5","path":"github.com/ossf/scorecard/v5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/oxia-db/oxia","path":"github.com/oxia-db/oxia"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/oxyno-zeta/s3-proxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/oxyno-zeta/s3-proxy/cmd/s3-proxy"}
@@ -1237,6 +1242,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tektoncd/pipeline","path":"github.com/tektoncd/pipeline/cmd/controller"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/telepresenceio/telepresence"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/teslamotors/fleet-telemetry","path":"github.com/teslamotors/fleet-telemetry/server/streaming"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/tg123/sshpiper","path":"github.com/tg123/sshpiper"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tharsis/ethermint","path":"github.com/tharsis/ethermint"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tharsis/evmos","path":"github.com/tharsis/evmos"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/theagentrouter/agent-router"}
@@ -1259,6 +1265,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/trufflesecurity/trufflehog/v3","path":"github.com/trufflesecurity/trufflehog/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tursodatabase/turso-cli","path":"github.com/tursodatabase/turso-cli"}
 {"checked_at":"2026-11-24T18:20:50Z","module":"github.com/tus/tusd/v2","path":"github.com/tus/tusd/v2"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/twmb/franz-go","path":"github.com/twmb/franz-go"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/twmb/franz-go/pkg/kmsg","path":"github.com/twmb/franz-go/pkg/kmsg"}
 {"checked_at":"2026-11-29T15:58:40Z","module":"github.com/ulikunitz/xz","path":"github.com/ulikunitz/xz"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ulikunitz/xz","path":"github.com/ulikunitz/xz/lzma"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ultravioletrs/cocos","path":"github.com/ultravioletrs/cocos"}
@@ -1283,6 +1291,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/weaveworks/weave-gitops","path":"github.com/weaveworks/weave-gitops"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/wneessen/go-mail","path":"github.com/wneessen/go-mail"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/wolfi-dev/wolfictl","path":"github.com/wolfi-dev/wolfictl"}
+{"checked_at":"2026-12-04T09:17:08Z","module":"github.com/wollomatic/socket-proxy","path":"github.com/wollomatic/socket-proxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/woodpecker-ci/woodpecker","path":"github.com/woodpecker-ci/woodpecker"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/woven-planet/go-zserio","path":"github.com/woven-planet/go-zserio"}
 {"checked_at":"2026-11-19T16:11:12Z","module":"github.com/x402-foundation/x402/go/v2","path":"github.com/x402-foundation/x402/go/v2"}
