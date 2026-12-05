@@ -96,6 +96,7 @@
 {"cve_id":"CVE-2013-6419","ghsa_id":"GHSA-22w9-j288-8p9w","origin_repo":null,"reviewed_at":"2024-05-14T21:27:10Z"}
 {"cve_id":"CVE-2021-33327","ghsa_id":"GHSA-22wc-7wmm-v4cc","origin_repo":null,"reviewed_at":"2025-06-27T21:07:40Z"}
 {"cve_id":null,"ghsa_id":"GHSA-22wc-c9wj-6q2v","origin_repo":"vyperlang/vyper","reviewed_at":"2021-04-16T23:11:53Z"}
+{"cve_id":"CVE-2026-144395","ghsa_id":"GHSA-22wc-j8c9-7gxg","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:19:18Z"}
 {"cve_id":"CVE-2022-45868","ghsa_id":"GHSA-22wj-vf5f-wrvj","origin_repo":null,"reviewed_at":"2022-11-23T22:31:05Z"}
 {"cve_id":"CVE-2025-55166","ghsa_id":"GHSA-22wq-q86m-83fh","origin_repo":"darylldoyle/svg-sanitizer","reviewed_at":"2025-08-12T20:20:58Z"}
 {"cve_id":"CVE-2021-32297","ghsa_id":"GHSA-22x7-vwh9-5w4g","origin_repo":null,"reviewed_at":"2024-02-01T21:22:04Z"}
@@ -864,6 +865,7 @@
 {"cve_id":"CVE-2026-33439","ghsa_id":"GHSA-2cqq-rpvq-g5qj","origin_repo":"openidentityplatform/openam","reviewed_at":"2026-04-07T15:45:50Z"}
 {"cve_id":"CVE-2019-8111","ghsa_id":"GHSA-2crc-5vq6-386r","origin_repo":null,"reviewed_at":"2023-07-18T20:07:24Z"}
 {"cve_id":"CVE-2026-40073","ghsa_id":"GHSA-2crg-3p73-43xp","origin_repo":"sveltejs/kit","reviewed_at":"2026-04-10T17:24:31Z"}
+{"cve_id":"CVE-2026-145367","ghsa_id":"GHSA-2crx-44xc-8wq7","origin_repo":"istio/istio","reviewed_at":"2026-12-04T23:00:04Z"}
 {"cve_id":null,"ghsa_id":"GHSA-2cv2-jjxv-85fg","origin_repo":null,"reviewed_at":"2026-12-01T23:10:06Z"}
 {"cve_id":"CVE-2026-104843","ghsa_id":"GHSA-2cv4-cqwr-gwf7","origin_repo":"astral-sh/uv","reviewed_at":"2026-10-05T23:42:09Z"}
 {"cve_id":"CVE-2023-3552","ghsa_id":"GHSA-2cv5-qvq3-6276","origin_repo":null,"reviewed_at":"2023-07-10T21:43:12Z"}
@@ -2522,6 +2524,7 @@
 {"cve_id":"CVE-2024-22407","ghsa_id":"GHSA-3867-jc5c-66qf","origin_repo":"shopware/shopware","reviewed_at":"2024-01-17T20:29:33Z"}
 {"cve_id":"CVE-2026-46560","ghsa_id":"GHSA-386j-6m86-78f9","origin_repo":"openidentityplatform/openam","reviewed_at":"2026-06-25T17:22:24Z"}
 {"cve_id":"CVE-2026-54653","ghsa_id":"GHSA-386q-5hp3-95m9","origin_repo":"datamodel-code-generator/datamodel-code-generator","reviewed_at":"2026-07-28T21:48:14Z"}
+{"cve_id":"CVE-2026-144405","ghsa_id":"GHSA-386w-3w6q-9c53","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:16:18Z"}
 {"cve_id":"CVE-2022-23915","ghsa_id":"GHSA-3872-f48p-pxqj","origin_repo":"weblateorg/weblate","reviewed_at":"2022-03-04T21:15:31Z"}
 {"cve_id":"CVE-2026-56348","ghsa_id":"GHSA-3875-8gcx-7v46","origin_repo":"n8n-io/n8n","reviewed_at":"2026-05-19T16:17:43Z"}
 {"cve_id":null,"ghsa_id":"GHSA-387c-qmrw-59qv","origin_repo":null,"reviewed_at":"2026-03-11T18:54:29Z"}
@@ -2614,6 +2617,7 @@
 {"cve_id":"CVE-2018-1000057","ghsa_id":"GHSA-38xm-xhvj-q2qf","origin_repo":null,"reviewed_at":"2023-12-28T18:43:13Z"}
 {"cve_id":"CVE-2026-88046","ghsa_id":"GHSA-38xv-hf3p-h7mq","origin_repo":"rclone/rclone","reviewed_at":"2026-09-10T22:45:36Z"}
 {"cve_id":"CVE-2025-29287","ghsa_id":"GHSA-3922-2r6r-r4fv","origin_repo":null,"reviewed_at":"2025-04-21T16:19:45Z"}
+{"cve_id":"CVE-2026-141514","ghsa_id":"GHSA-3924-r96c-gp9w","origin_repo":"isaacs/minimatch","reviewed_at":"2026-12-04T21:52:16Z"}
 {"cve_id":null,"ghsa_id":"GHSA-3926-2jvf-fg29","origin_repo":null,"reviewed_at":"2026-05-11T16:17:14Z"}
 {"cve_id":null,"ghsa_id":"GHSA-392c-vjfv-h7wr","origin_repo":null,"reviewed_at":"2023-11-28T18:57:14Z"}
 {"cve_id":null,"ghsa_id":"GHSA-392f-ggf5-fp3c","origin_repo":"openclaw/openclaw","reviewed_at":"2026-03-02T21:49:33Z"}
@@ -2639,6 +2643,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-394x-274p-mqc6","origin_repo":null,"reviewed_at":"2026-05-06T22:41:51Z"}
 {"cve_id":null,"ghsa_id":"GHSA-394x-vwmw-crm3","origin_repo":"aws/aws-lc-rs","reviewed_at":"2026-03-20T20:34:59Z"}
 {"cve_id":"CVE-2026-13311","ghsa_id":"GHSA-395f-4hp3-45gv","origin_repo":"ljharb/shell-quote","reviewed_at":"2026-07-20T21:49:34Z"}
+{"cve_id":"CVE-2026-68538","ghsa_id":"GHSA-395p-pj7r-jm42","origin_repo":"fulgur-rs/fulgur","reviewed_at":"2026-12-04T21:13:48Z"}
 {"cve_id":"CVE-2020-17519","ghsa_id":"GHSA-395w-qhqr-9fr6","origin_repo":null,"reviewed_at":"2021-01-06T20:01:15Z"}
 {"cve_id":"CVE-2022-39325","ghsa_id":"GHSA-395x-wv32-44v5","origin_repo":"baserproject/basercms","reviewed_at":"2022-11-28T22:14:48Z"}
 {"cve_id":"CVE-2024-36361","ghsa_id":"GHSA-3965-hpx2-q597","origin_repo":null,"reviewed_at":"2024-05-24T14:45:02Z"}
@@ -6350,6 +6355,7 @@
 {"cve_id":"CVE-2024-45626","ghsa_id":"GHSA-57m2-h3fw-rxhw","origin_repo":null,"reviewed_at":"2025-02-06T19:02:30Z"}
 {"cve_id":"CVE-2023-4977","ghsa_id":"GHSA-57m2-mpc7-gwgx","origin_repo":null,"reviewed_at":"2023-09-15T19:29:52Z"}
 {"cve_id":"CVE-2023-4586","ghsa_id":"GHSA-57m8-f3v5-hm5m","origin_repo":null,"reviewed_at":"2023-10-04T20:27:04Z"}
+{"cve_id":"CVE-2026-144339","ghsa_id":"GHSA-57mc-wxv7-332q","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:38:39Z"}
 {"cve_id":"CVE-2025-54125","ghsa_id":"GHSA-57q2-6cp4-9mq3","origin_repo":"xwiki/xwiki-platform","reviewed_at":"2025-08-05T17:13:24Z"}
 {"cve_id":"CVE-2024-3137","ghsa_id":"GHSA-57q5-h622-3cpx","origin_repo":null,"reviewed_at":"2024-04-02T15:14:26Z"}
 {"cve_id":"CVE-2017-7561","ghsa_id":"GHSA-57q5-x8jf-g7h8","origin_repo":null,"reviewed_at":"2022-07-01T11:43:57Z"}
@@ -7338,6 +7344,7 @@
 {"cve_id":"CVE-2024-28892","ghsa_id":"GHSA-5qww-56gc-f66c","origin_repo":null,"reviewed_at":"2024-12-26T16:02:05Z"}
 {"cve_id":"CVE-2022-23108","ghsa_id":"GHSA-5qx5-vg5w-5mx3","origin_repo":null,"reviewed_at":"2022-04-29T04:37:47Z"}
 {"cve_id":"CVE-2024-4198","ghsa_id":"GHSA-5qx9-9ffj-5r8f","origin_repo":null,"reviewed_at":"2024-04-26T19:09:03Z"}
+{"cve_id":"CVE-2026-144338","ghsa_id":"GHSA-5qxg-3g64-7g62","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:51:58Z"}
 {"cve_id":"CVE-2022-39365","ghsa_id":"GHSA-5qxq-vgmm-q39m","origin_repo":"pimcore/pimcore","reviewed_at":"2022-10-29T00:29:08Z"}
 {"cve_id":"CVE-2026-26963","ghsa_id":"GHSA-5r23-prx4-mqg3","origin_repo":"cilium/cilium","reviewed_at":"2026-02-19T19:39:01Z"}
 {"cve_id":"CVE-2023-38704","ghsa_id":"GHSA-5r27-rw8r-7967","origin_repo":"nodejs/import-in-the-middle","reviewed_at":"2023-08-08T19:26:40Z"}
@@ -7834,6 +7841,7 @@
 {"cve_id":"CVE-2022-29221","ghsa_id":"GHSA-634x-pc3q-cf4c","origin_repo":"smarty-php/smarty","reviewed_at":"2022-05-25T20:15:02Z"}
 {"cve_id":"CVE-2016-10520","ghsa_id":"GHSA-6354-6mhv-mvv5","origin_repo":null,"reviewed_at":"2020-06-16T21:17:50Z"}
 {"cve_id":"CVE-2026-77379","ghsa_id":"GHSA-6358-jg5p-hmjj","origin_repo":"bolt/core","reviewed_at":"2026-11-20T00:15:23Z"}
+{"cve_id":"CVE-2026-145238","ghsa_id":"GHSA-635j-qv98-9275","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:09:53Z"}
 {"cve_id":null,"ghsa_id":"GHSA-635v-pc42-fr74","origin_repo":"aws/sagemaker-training-toolkit","reviewed_at":"2024-09-11T19:20:42Z"}
 {"cve_id":"CVE-2024-33522","ghsa_id":"GHSA-6362-gv4m-53ww","origin_repo":null,"reviewed_at":"2024-06-10T21:38:13Z"}
 {"cve_id":"CVE-2024-29800","ghsa_id":"GHSA-6363-v5m4-fvq3","origin_repo":"timber/timber","reviewed_at":"2024-04-12T15:15:46Z"}
@@ -8507,6 +8515,7 @@
 {"cve_id":"CVE-2025-48490","ghsa_id":"GHSA-69rh-hccr-cxrj","origin_repo":"lomkit/laravel-rest-api","reviewed_at":"2025-05-27T19:47:00Z"}
 {"cve_id":null,"ghsa_id":"GHSA-69rj-q3v9-vffp","origin_repo":null,"reviewed_at":"2026-10-09T20:52:09Z"}
 {"cve_id":"CVE-2014-3744","ghsa_id":"GHSA-69rr-wvh9-6c4q","origin_repo":null,"reviewed_at":"2020-08-31T18:08:44Z"}
+{"cve_id":"CVE-2026-144351","ghsa_id":"GHSA-69rv-9gxw-r2jh","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:42:51Z"}
 {"cve_id":"CVE-2026-32613","ghsa_id":"GHSA-69rw-45wj-g4v6","origin_repo":"spinnaker/spinnaker","reviewed_at":"2026-04-21T14:53:34Z"}
 {"cve_id":"CVE-2020-26241","ghsa_id":"GHSA-69v6-xc2j-r2jf","origin_repo":"ethereum/go-ethereum","reviewed_at":"2021-05-21T21:51:49Z"}
 {"cve_id":"CVE-2026-34444","ghsa_id":"GHSA-69v7-xpr6-6gjm","origin_repo":"scoder/lupa","reviewed_at":"2026-04-07T15:48:13Z"}
@@ -8896,6 +8905,7 @@
 {"cve_id":"CVE-2026-78680","ghsa_id":"GHSA-6hwm-xvph-95vm","origin_repo":"nltk/nltk","reviewed_at":"2026-09-01T20:27:20Z"}
 {"cve_id":"CVE-2024-45293","ghsa_id":"GHSA-6hwr-6v2f-3m88","origin_repo":"phpoffice/phpspreadsheet","reviewed_at":"2024-10-07T15:58:52Z"}
 {"cve_id":"CVE-2026-54770","ghsa_id":"GHSA-6hx8-3wjj-gr8g","origin_repo":"pylons/webob","reviewed_at":"2026-08-27T22:10:07Z"}
+{"cve_id":"CVE-2026-144389","ghsa_id":"GHSA-6hxh-7x44-pwfg","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:38:32Z"}
 {"cve_id":"CVE-2026-7387","ghsa_id":"GHSA-6hxm-w4hv-vgvw","origin_repo":null,"reviewed_at":"2026-08-24T21:51:47Z"}
 {"cve_id":null,"ghsa_id":"GHSA-6hxq-p678-4hr2","origin_repo":"masterkale/simplewebauthn","reviewed_at":"2026-09-04T17:33:20Z"}
 {"cve_id":"CVE-2026-68499","ghsa_id":"GHSA-6hxr-mr5r-9836","origin_repo":"uhop/node-re2","reviewed_at":"2026-07-31T16:53:08Z"}
@@ -9503,6 +9513,7 @@
 {"cve_id":"CVE-2022-41934","ghsa_id":"GHSA-6w8h-26xx-cf8q","origin_repo":"xwiki/xwiki-platform","reviewed_at":"2022-11-21T22:37:27Z"}
 {"cve_id":"CVE-2025-59397","ghsa_id":"GHSA-6w8r-xgqq-qg6g","origin_repo":null,"reviewed_at":"2025-10-09T20:10:13Z"}
 {"cve_id":"CVE-2026-92938","ghsa_id":"GHSA-6w8r-xxw2-g3hx","origin_repo":"patriksimek/vm2","reviewed_at":"2026-10-01T15:29:04Z"}
+{"cve_id":"CVE-2026-144403","ghsa_id":"GHSA-6w8w-m5rc-xhvp","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:20:00Z"}
 {"cve_id":"CVE-2012-5492","ghsa_id":"GHSA-6w93-4c4p-xv2x","origin_repo":null,"reviewed_at":"2023-08-29T21:36:04Z"}
 {"cve_id":"CVE-2021-25967","ghsa_id":"GHSA-6w9p-88qg-p3g3","origin_repo":null,"reviewed_at":"2021-12-02T20:23:05Z"}
 {"cve_id":"CVE-2018-15563","ghsa_id":"GHSA-6wc4-v4v5-3m82","origin_repo":null,"reviewed_at":"2024-04-25T21:54:23Z"}
@@ -10297,6 +10308,7 @@
 {"cve_id":"CVE-2020-14330","ghsa_id":"GHSA-785x-qw4v-6872","origin_repo":null,"reviewed_at":"2021-04-05T16:14:01Z"}
 {"cve_id":"CVE-2021-36398","ghsa_id":"GHSA-786g-xv8v-9h93","origin_repo":null,"reviewed_at":"2023-03-08T00:20:29Z"}
 {"cve_id":"CVE-2021-41204","ghsa_id":"GHSA-786j-5qwq-r36x","origin_repo":"tensorflow/tensorflow","reviewed_at":"2021-11-08T22:45:03Z"}
+{"cve_id":"CVE-2026-144406","ghsa_id":"GHSA-786j-gfwp-vhm5","origin_repo":"intlify/vue-i18n","reviewed_at":"2026-12-04T22:15:28Z"}
 {"cve_id":"CVE-2025-55190","ghsa_id":"GHSA-786q-9hcg-v9ff","origin_repo":"argoproj/argo-cd","reviewed_at":"2025-09-04T19:49:56Z"}
 {"cve_id":"CVE-2026-55584","ghsa_id":"GHSA-786w-p5pm-cvgh","origin_repo":"phpsysinfo/phpsysinfo","reviewed_at":"2026-08-28T18:30:55Z"}
 {"cve_id":"CVE-2024-55633","ghsa_id":"GHSA-787v-v9vq-4rgv","origin_repo":null,"reviewed_at":"2024-12-12T19:23:21Z"}
@@ -10958,6 +10970,7 @@
 {"cve_id":"CVE-2023-34036","ghsa_id":"GHSA-7m5c-fgwf-mwph","origin_repo":null,"reviewed_at":"2023-07-17T14:10:24Z"}
 {"cve_id":"CVE-2026-40259","ghsa_id":"GHSA-7m5h-w69j-qggg","origin_repo":"siyuan-note/siyuan","reviewed_at":"2026-04-10T19:32:07Z"}
 {"cve_id":"CVE-2022-28978","ghsa_id":"GHSA-7m65-hmvg-rxpc","origin_repo":null,"reviewed_at":"2025-07-16T14:52:02Z"}
+{"cve_id":"CVE-2026-145236","ghsa_id":"GHSA-7m6f-j3gp-2r53","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:11:32Z"}
 {"cve_id":"CVE-2026-104181","ghsa_id":"GHSA-7m6h-rg42-m449","origin_repo":"filamentphp/filament","reviewed_at":"2026-10-05T23:44:12Z"}
 {"cve_id":"CVE-2026-73558","ghsa_id":"GHSA-7m6h-x95x-82q5","origin_repo":"vllm-project/vllm","reviewed_at":"2026-09-08T20:24:49Z"}
 {"cve_id":"CVE-2026-31828","ghsa_id":"GHSA-7m6r-fhh7-r47c","origin_repo":"parse-community/parse-server","reviewed_at":"2026-03-11T00:23:21Z"}
@@ -11036,11 +11049,13 @@
 {"cve_id":null,"ghsa_id":"GHSA-7mx2-7q8p-pgmw","origin_repo":null,"reviewed_at":"2024-05-30T00:56:00Z"}
 {"cve_id":"CVE-2026-104852","ghsa_id":"GHSA-7mx3-vvmw-hjmv","origin_repo":"ardatan/graphql-tools","reviewed_at":"2026-10-05T22:56:46Z"}
 {"cve_id":"CVE-2020-17526","ghsa_id":"GHSA-7mx5-x372-xh87","origin_repo":null,"reviewed_at":"2021-04-08T20:26:23Z"}
+{"cve_id":"CVE-2026-144382","ghsa_id":"GHSA-7mx6-8qvh-pvc4","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:50:36Z"}
 {"cve_id":"CVE-2021-27312","ghsa_id":"GHSA-7mxg-r76p-363g","origin_repo":null,"reviewed_at":"2024-04-03T15:34:31Z"}
 {"cve_id":"CVE-2025-43739","ghsa_id":"GHSA-7mxq-h2r7-h449","origin_repo":null,"reviewed_at":"2025-08-19T22:24:01Z"}
 {"cve_id":"CVE-2026-128134","ghsa_id":"GHSA-7mxv-7h3q-9324","origin_repo":"nltk/nltk","reviewed_at":"2026-11-16T18:45:51Z"}
 {"cve_id":"CVE-2025-23204","ghsa_id":"GHSA-7mxx-3cgm-xxv3","origin_repo":"api-platform/core","reviewed_at":"2025-03-24T16:31:08Z"}
 {"cve_id":"CVE-2024-39025","ghsa_id":"GHSA-7p2g-2vxc-5g55","origin_repo":null,"reviewed_at":"2025-01-02T17:22:57Z"}
+{"cve_id":"CVE-2026-144420","ghsa_id":"GHSA-7p2q-4xvg-vxc6","origin_repo":"istio/istio","reviewed_at":"2026-12-04T21:25:58Z"}
 {"cve_id":"CVE-2026-11407","ghsa_id":"GHSA-7p36-fq2r-4h7r","origin_repo":null,"reviewed_at":"2026-06-19T14:48:25Z"}
 {"cve_id":"CVE-2026-6790","ghsa_id":"GHSA-7p3p-8qv8-m2vh","origin_repo":"jetty/jetty.project","reviewed_at":"2026-07-22T22:56:43Z"}
 {"cve_id":"CVE-2026-33682","ghsa_id":"GHSA-7p48-42j8-8846","origin_repo":"streamlit/streamlit","reviewed_at":"2026-03-25T21:20:52Z"}
@@ -11394,6 +11409,7 @@
 {"cve_id":"CVE-2026-31887","ghsa_id":"GHSA-7vvp-j573-5584","origin_repo":"shopware/shopware","reviewed_at":"2026-03-11T19:23:43Z"}
 {"cve_id":"CVE-2022-0177","ghsa_id":"GHSA-7vvq-7r29-5vg3","origin_repo":null,"reviewed_at":"2022-01-25T21:13:47Z"}
 {"cve_id":"CVE-2018-19801","ghsa_id":"GHSA-7vvr-h4p5-m7fh","origin_repo":null,"reviewed_at":"2019-07-25T16:08:17Z"}
+{"cve_id":"CVE-2026-145370","ghsa_id":"GHSA-7vw6-2xxx-fch6","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:52:55Z"}
 {"cve_id":"CVE-2026-1180","ghsa_id":"GHSA-7vw6-5q2f-7w5r","origin_repo":null,"reviewed_at":"2026-01-21T21:55:11Z"}
 {"cve_id":null,"ghsa_id":"GHSA-7vw7-qx38-37vr","origin_repo":null,"reviewed_at":"2024-05-20T17:34:33Z"}
 {"cve_id":"CVE-2024-38229","ghsa_id":"GHSA-7vw9-cfwx-9gx9","origin_repo":"dotnet/aspnetcore","reviewed_at":"2024-10-08T17:43:46Z"}
@@ -12439,6 +12455,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-8f24-6m29-wm2r","origin_repo":null,"reviewed_at":"2024-01-17T20:32:35Z"}
 {"cve_id":"CVE-2026-40299","ghsa_id":"GHSA-8f24-v5vv-gm5j","origin_repo":"amannn/next-intl","reviewed_at":"2026-04-10T21:03:55Z"}
 {"cve_id":"CVE-2024-2435","ghsa_id":"GHSA-8f25-w7qj-r7hc","origin_repo":null,"reviewed_at":"2024-04-02T18:53:36Z"}
+{"cve_id":"CVE-2026-144388","ghsa_id":"GHSA-8f2v-28m2-26xx","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:22:32Z"}
 {"cve_id":"CVE-2026-52771","ghsa_id":"GHSA-8f2v-2qhj-gfwg","origin_repo":"yeswiki/yeswiki","reviewed_at":"2026-07-09T21:00:14Z"}
 {"cve_id":"CVE-2020-25102","ghsa_id":"GHSA-8f2x-hv9r-mh9r","origin_repo":null,"reviewed_at":"2023-07-18T19:33:47Z"}
 {"cve_id":"CVE-2026-107302","ghsa_id":"GHSA-8f34-f56x-9xph","origin_repo":"mcollina/msgpack5","reviewed_at":"2026-10-08T17:40:10Z"}
@@ -12641,6 +12658,7 @@
 {"cve_id":"CVE-2021-23509","ghsa_id":"GHSA-8gwj-8hxc-285w","origin_repo":null,"reviewed_at":"2021-11-04T16:56:49Z"}
 {"cve_id":"CVE-2023-1943","ghsa_id":"GHSA-8gwj-m6vh-2g6j","origin_repo":null,"reviewed_at":"2023-10-18T18:29:01Z"}
 {"cve_id":"CVE-2025-54880","ghsa_id":"GHSA-8gwm-58g9-j8pw","origin_repo":"mermaid-js/mermaid","reviewed_at":"2025-08-19T20:16:45Z"}
+{"cve_id":"CVE-2026-144383","ghsa_id":"GHSA-8gxc-gmm5-cjc4","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:21:11Z"}
 {"cve_id":"CVE-2024-47211","ghsa_id":"GHSA-8h22-6qwx-q4w9","origin_repo":null,"reviewed_at":"2024-10-04T20:31:16Z"}
 {"cve_id":"CVE-2024-26144","ghsa_id":"GHSA-8h22-8cf7-hq6g","origin_repo":"rails/rails","reviewed_at":"2024-02-27T21:41:16Z"}
 {"cve_id":"CVE-2018-16637","ghsa_id":"GHSA-8h24-3cjr-xxmh","origin_repo":null,"reviewed_at":"2024-04-25T21:40:11Z"}
@@ -12842,6 +12860,7 @@
 {"cve_id":"CVE-2026-34727","ghsa_id":"GHSA-8jvc-mcx6-r4cg","origin_repo":"go-vikunja/vikunja","reviewed_at":"2026-04-10T15:30:57Z"}
 {"cve_id":"CVE-2026-25965","ghsa_id":"GHSA-8jvj-p28h-9gm7","origin_repo":"imagemagick/imagemagick","reviewed_at":"2026-02-24T15:40:06Z"}
 {"cve_id":"CVE-2025-48889","ghsa_id":"GHSA-8jw3-6x8j-v96g","origin_repo":"gradio-app/gradio","reviewed_at":"2025-05-29T22:36:59Z"}
+{"cve_id":"CVE-2026-144421","ghsa_id":"GHSA-8jw7-82jp-wr2c","origin_repo":"istio/istio","reviewed_at":"2026-12-04T21:29:02Z"}
 {"cve_id":"CVE-2026-85400","ghsa_id":"GHSA-8jw7-8qw5-gqr3","origin_repo":"typo3/typo3","reviewed_at":"2026-12-02T21:21:36Z"}
 {"cve_id":"CVE-2026-25546","ghsa_id":"GHSA-8jx2-rhfh-q928","origin_repo":"coding-solo/godot-mcp","reviewed_at":"2026-02-04T20:02:32Z"}
 {"cve_id":"CVE-2017-1000089","ghsa_id":"GHSA-8jx9-7j5m-79x4","origin_repo":null,"reviewed_at":"2024-01-30T22:46:28Z"}
@@ -13541,6 +13560,7 @@
 {"cve_id":"CVE-2019-10374","ghsa_id":"GHSA-922h-x9qv-2274","origin_repo":null,"reviewed_at":"2023-03-03T22:51:59Z"}
 {"cve_id":"CVE-2021-4162","ghsa_id":"GHSA-9236-8w7q-rmrv","origin_repo":null,"reviewed_at":"2022-01-05T20:41:25Z"}
 {"cve_id":null,"ghsa_id":"GHSA-9237-rg5p-rhfw","origin_repo":"saltcorn/saltcorn","reviewed_at":"2026-04-22T14:31:34Z"}
+{"cve_id":"CVE-2026-140229","ghsa_id":"GHSA-9239-v992-p74f","origin_repo":"isaacs/node-tar","reviewed_at":"2026-12-05T00:16:01Z"}
 {"cve_id":"CVE-2017-11908","ghsa_id":"GHSA-923j-972p-hchf","origin_repo":null,"reviewed_at":"2023-07-27T00:56:29Z"}
 {"cve_id":"CVE-2026-24846","ghsa_id":"GHSA-923j-vrcg-hxwh","origin_repo":"chainguard-dev/malcontent","reviewed_at":"2026-01-29T22:05:15Z"}
 {"cve_id":"CVE-2026-48587","ghsa_id":"GHSA-923m-gv2p-w5qp","origin_repo":null,"reviewed_at":"2026-08-07T19:56:56Z"}
@@ -13785,6 +13805,7 @@
 {"cve_id":"CVE-2025-32032","ghsa_id":"GHSA-94hh-jmq8-2fgp","origin_repo":"apollographql/router","reviewed_at":"2025-04-07T18:56:30Z"}
 {"cve_id":"CVE-2021-29444","ghsa_id":"GHSA-94hh-pjjg-rwmr","origin_repo":"panva/jose","reviewed_at":"2021-04-16T23:00:49Z"}
 {"cve_id":"CVE-2017-11430","ghsa_id":"GHSA-94hm-8q65-rmxm","origin_repo":null,"reviewed_at":"2020-06-16T21:27:27Z"}
+{"cve_id":"CVE-2026-145369","ghsa_id":"GHSA-94hp-7c48-x2x3","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:53:30Z"}
 {"cve_id":"CVE-2023-26031","ghsa_id":"GHSA-94jh-j374-9r3j","origin_repo":null,"reviewed_at":"2023-11-16T21:02:11Z"}
 {"cve_id":"CVE-2026-55617","ghsa_id":"GHSA-94jp-7776-qj6q","origin_repo":"hydro-dev/hydro","reviewed_at":"2026-06-18T13:06:35Z"}
 {"cve_id":"CVE-2021-40828","ghsa_id":"GHSA-94jq-q5v2-76wj","origin_repo":null,"reviewed_at":"2021-11-24T20:33:58Z"}
@@ -14593,6 +14614,7 @@
 {"cve_id":"CVE-2024-26020","ghsa_id":"GHSA-9gq7-p5w9-w899","origin_repo":null,"reviewed_at":"2024-07-25T18:27:59Z"}
 {"cve_id":"CVE-2017-17836","ghsa_id":"GHSA-9gqg-3fxr-9hv7","origin_repo":null,"reviewed_at":"2020-06-16T21:28:37Z"}
 {"cve_id":"CVE-2016-10594","ghsa_id":"GHSA-9gqh-q4cx-f2h9","origin_repo":null,"reviewed_at":"2020-06-16T21:28:40Z"}
+{"cve_id":"CVE-2026-145239","ghsa_id":"GHSA-9gqj-583v-mpqp","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:11:59Z"}
 {"cve_id":"CVE-2025-66479","ghsa_id":"GHSA-9gqj-5w7c-vx47","origin_repo":"anthropics/sandbox-runtime","reviewed_at":"2025-12-04T16:55:06Z"}
 {"cve_id":"CVE-2012-4437","ghsa_id":"GHSA-9gqj-ppv2-f2hq","origin_repo":null,"reviewed_at":"2023-08-29T21:35:11Z"}
 {"cve_id":"CVE-2023-5547","ghsa_id":"GHSA-9gqp-3g28-w9xc","origin_repo":null,"reviewed_at":"2023-11-10T00:41:42Z"}
@@ -15054,6 +15076,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-9q9m-m2f6-jr5q","origin_repo":null,"reviewed_at":"2020-08-31T18:38:16Z"}
 {"cve_id":"CVE-2026-39803","ghsa_id":"GHSA-9q9q-324x-93r2","origin_repo":"mtrudel/bandit","reviewed_at":"2026-05-19T19:23:49Z"}
 {"cve_id":"CVE-2023-38673","ghsa_id":"GHSA-9q9v-qgwx-84mr","origin_repo":null,"reviewed_at":"2023-07-26T22:33:35Z"}
+{"cve_id":"CVE-2026-144408","ghsa_id":"GHSA-9qc3-h48f-7h96","origin_repo":"intlify/vue-i18n","reviewed_at":"2026-12-04T22:14:08Z"}
 {"cve_id":"CVE-2023-27526","ghsa_id":"GHSA-9qc3-p9jq-2x27","origin_repo":null,"reviewed_at":"2023-09-06T20:53:39Z"}
 {"cve_id":"CVE-2019-13990","ghsa_id":"GHSA-9qcf-c26r-x5rf","origin_repo":null,"reviewed_at":"2020-07-01T17:54:54Z"}
 {"cve_id":null,"ghsa_id":"GHSA-9qcm-fqj9-93m4","origin_repo":null,"reviewed_at":"2022-12-14T21:32:34Z"}
@@ -15948,6 +15971,7 @@
 {"cve_id":"CVE-2022-24512","ghsa_id":"GHSA-c6w8-7mp3-34j9","origin_repo":"dotnet/runtime","reviewed_at":"2022-10-18T21:46:08Z"}
 {"cve_id":"CVE-2026-61836","ghsa_id":"GHSA-c6w9-5g5j-jh2p","origin_repo":"directus/directus","reviewed_at":"2026-07-20T21:48:15Z"}
 {"cve_id":"CVE-2023-25806","ghsa_id":"GHSA-c6wg-cm5x-rqvj","origin_repo":"opensearch-project/security","reviewed_at":"2023-03-07T17:38:38Z"}
+{"cve_id":"CVE-2026-144291","ghsa_id":"GHSA-c6wh-w8c3-cv3g","origin_repo":"isaacs/node-glob","reviewed_at":"2026-12-04T21:47:55Z"}
 {"cve_id":"CVE-2026-44197","ghsa_id":"GHSA-c6wj-9vcj-75pj","origin_repo":"wagtail/wagtail","reviewed_at":"2026-05-08T20:17:31Z"}
 {"cve_id":"CVE-2026-69257","ghsa_id":"GHSA-c6xh-wv4j-ppv5","origin_repo":"flowiseai/flowise","reviewed_at":"2026-08-04T15:51:58Z"}
 {"cve_id":"CVE-2025-65958","ghsa_id":"GHSA-c6xv-rcvw-v685","origin_repo":"open-webui/open-webui","reviewed_at":"2025-12-04T22:03:19Z"}
@@ -16029,6 +16053,7 @@
 {"cve_id":"CVE-2020-25703","ghsa_id":"GHSA-c7v4-m269-4995","origin_repo":null,"reviewed_at":"2021-10-20T16:46:12Z"}
 {"cve_id":null,"ghsa_id":"GHSA-c7v7-rqfm-f44j","origin_repo":"vaadin/platform","reviewed_at":"2025-09-04T15:55:09Z"}
 {"cve_id":"CVE-2024-21495","ghsa_id":"GHSA-c7vf-m394-m4x4","origin_repo":null,"reviewed_at":"2024-02-20T23:45:44Z"}
+{"cve_id":"CVE-2026-144340","ghsa_id":"GHSA-c7vg-7rqj-fjhq","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:39:17Z"}
 {"cve_id":null,"ghsa_id":"GHSA-c7vg-w8q8-c3wf","origin_repo":null,"reviewed_at":"2021-06-25T15:35:07Z"}
 {"cve_id":"CVE-2020-26215","ghsa_id":"GHSA-c7vm-f5p4-8fqh","origin_repo":"jupyter/notebook","reviewed_at":"2020-11-18T21:05:41Z"}
 {"cve_id":null,"ghsa_id":"GHSA-c7w3-x93f-qmm8","origin_repo":"nodemailer/nodemailer","reviewed_at":"2026-03-26T22:26:46Z"}
@@ -16110,6 +16135,7 @@
 {"cve_id":"CVE-2018-14835","ghsa_id":"GHSA-c8mg-wp7h-f2pf","origin_repo":null,"reviewed_at":"2023-07-24T23:49:05Z"}
 {"cve_id":"CVE-2021-20717","ghsa_id":"GHSA-c8mx-43cq-993w","origin_repo":null,"reviewed_at":"2024-04-25T20:40:12Z"}
 {"cve_id":"CVE-2026-118660","ghsa_id":"GHSA-c8p4-j97h-3vg8","origin_repo":"capricorn86/happy-dom","reviewed_at":"2026-10-28T21:06:42Z"}
+{"cve_id":"CVE-2026-144306","ghsa_id":"GHSA-c8pq-854x-25q2","origin_repo":"socketio/socket.io","reviewed_at":"2026-12-04T21:53:24Z"}
 {"cve_id":"CVE-2026-44795","ghsa_id":"GHSA-c8q4-9h32-2ww8","origin_repo":"spinnaker/spinnaker","reviewed_at":"2026-06-22T20:43:37Z"}
 {"cve_id":"CVE-2015-0861","ghsa_id":"GHSA-c8q5-2j73-qvcc","origin_repo":null,"reviewed_at":"2024-04-29T11:59:50Z"}
 {"cve_id":"CVE-2025-31678","ghsa_id":"GHSA-c8q6-wp7v-46r9","origin_repo":null,"reviewed_at":"2025-04-02T17:05:49Z"}
@@ -17291,6 +17317,7 @@
 {"cve_id":"CVE-2023-42460","ghsa_id":"GHSA-cx2q-hfxr-rj97","origin_repo":"vyperlang/vyper","reviewed_at":"2023-09-26T19:34:53Z"}
 {"cve_id":"CVE-2020-5273","ghsa_id":"GHSA-cx2r-mf6x-55rx","origin_repo":"prestashop/ps_linklist","reviewed_at":"2021-10-08T22:31:21Z"}
 {"cve_id":"CVE-2018-12972","ghsa_id":"GHSA-cx2v-jrjc-g54w","origin_repo":null,"reviewed_at":"2022-11-22T19:24:22Z"}
+{"cve_id":"CVE-2026-144335","ghsa_id":"GHSA-cx2x-xp53-fq3w","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:41:46Z"}
 {"cve_id":null,"ghsa_id":"GHSA-cx3c-rmcx-ff35","origin_repo":"open-telemetry/opentelemetry-collector","reviewed_at":"2026-12-01T01:59:32Z"}
 {"cve_id":"CVE-2026-49854","ghsa_id":"GHSA-cx3h-4qpv-8hc9","origin_repo":"tornadoweb/tornado","reviewed_at":"2026-06-12T18:30:19Z"}
 {"cve_id":"CVE-2023-3481","ghsa_id":"GHSA-cx3j-qqxj-9597","origin_repo":"googlechromelabs/critters","reviewed_at":"2023-08-11T18:57:53Z"}
@@ -17341,6 +17368,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-cxjf-x6jp-p7mc","origin_repo":null,"reviewed_at":"2024-08-30T23:37:19Z"}
 {"cve_id":"CVE-2024-28849","ghsa_id":"GHSA-cxjh-pqwp-8mfp","origin_repo":"follow-redirects/follow-redirects","reviewed_at":"2024-03-14T17:19:42Z"}
 {"cve_id":"CVE-2026-65600","ghsa_id":"GHSA-cxjq-mrr5-89rv","origin_repo":"traefik/traefik","reviewed_at":"2026-08-06T16:51:10Z"}
+{"cve_id":"CVE-2026-144417","ghsa_id":"GHSA-cxjx-4v5m-2vfx","origin_repo":"jeecgboot/jeecgboot","reviewed_at":"2026-12-04T22:08:39Z"}
 {"cve_id":"CVE-2020-7618","ghsa_id":"GHSA-cxm3-284p-qc4v","origin_repo":null,"reviewed_at":"2020-08-31T19:01:47Z"}
 {"cve_id":"CVE-2021-4103","ghsa_id":"GHSA-cxm3-v4mv-6mh8","origin_repo":null,"reviewed_at":"2022-01-28T21:55:58Z"}
 {"cve_id":"CVE-2015-6941","ghsa_id":"GHSA-cxm4-7qcw-267r","origin_repo":null,"reviewed_at":"2024-05-01T11:21:22Z"}
@@ -17369,6 +17397,7 @@
 {"cve_id":"CVE-2012-5488","ghsa_id":"GHSA-cxw7-85xm-3xrc","origin_repo":null,"reviewed_at":"2023-02-08T17:56:42Z"}
 {"cve_id":"CVE-2017-16197","ghsa_id":"GHSA-cxwc-8pqp-2whw","origin_repo":null,"reviewed_at":"2020-08-31T18:22:59Z"}
 {"cve_id":"CVE-2024-43415","ghsa_id":"GHSA-cxwf-qc32-375f","origin_repo":"decidim-ice/decidim-module-decidim_awesome","reviewed_at":"2024-11-12T19:52:22Z"}
+{"cve_id":"CVE-2026-145240","ghsa_id":"GHSA-cxwg-46mx-q8hf","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:10:42Z"}
 {"cve_id":"CVE-2013-2254","ghsa_id":"GHSA-cxwh-vmhg-39r2","origin_repo":null,"reviewed_at":"2022-07-08T19:14:16Z"}
 {"cve_id":null,"ghsa_id":"GHSA-cxww-7g56-2vh6","origin_repo":"actions/download-artifact","reviewed_at":"2024-09-03T20:55:34Z"}
 {"cve_id":"CVE-2019-10076","ghsa_id":"GHSA-cxx2-fp39-rf3r","origin_repo":null,"reviewed_at":"2019-05-29T19:05:23Z"}
@@ -17486,6 +17515,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-f366-4rvv-95x2","origin_repo":"microchiptech/cryptoauthlib","reviewed_at":"2020-10-02T16:27:28Z"}
 {"cve_id":null,"ghsa_id":"GHSA-f36p-42jv-8rh2","origin_repo":"wireapp/lithium","reviewed_at":"2022-09-30T04:53:37Z"}
 {"cve_id":"CVE-2025-43810","ghsa_id":"GHSA-f372-9rcj-8w2c","origin_repo":null,"reviewed_at":"2025-09-23T15:10:51Z"}
+{"cve_id":"CVE-2026-144392","ghsa_id":"GHSA-f37p-fqrx-f498","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:22:02Z"}
 {"cve_id":"CVE-2022-1337","ghsa_id":"GHSA-f37q-q7p2-ccfc","origin_repo":null,"reviewed_at":"2022-04-26T13:05:37Z"}
 {"cve_id":"CVE-2026-34781","ghsa_id":"GHSA-f37v-82c4-4x64","origin_repo":"electron/electron","reviewed_at":"2026-04-07T15:52:28Z"}
 {"cve_id":"CVE-2020-29604","ghsa_id":"GHSA-f38c-wxp6-8xjv","origin_repo":null,"reviewed_at":"2025-05-30T14:01:55Z"}
@@ -17748,6 +17778,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-f64g-whxf-w8f2","origin_repo":null,"reviewed_at":"2020-08-31T18:51:50Z"}
 {"cve_id":"CVE-2022-34777","ghsa_id":"GHSA-f655-xhvm-cwp4","origin_repo":null,"reviewed_at":"2022-07-12T18:24:25Z"}
 {"cve_id":"CVE-2026-41207","ghsa_id":"GHSA-f659-372h-6x3x","origin_repo":"netty/netty-incubator-codec-ohttp","reviewed_at":"2026-05-26T23:08:26Z"}
+{"cve_id":"CVE-2026-144333","ghsa_id":"GHSA-f65c-c2qh-wf3m","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:41:17Z"}
 {"cve_id":"CVE-2026-75975","ghsa_id":"GHSA-f65p-4m7j-42xc","origin_repo":"fastify/fast-uri","reviewed_at":"2026-09-02T15:43:30Z"}
 {"cve_id":"CVE-2026-48797","ghsa_id":"GHSA-f65r-h4g3-3h9h","origin_repo":"mcp-tool-shop-org/backpropagate","reviewed_at":"2026-06-26T20:34:29Z"}
 {"cve_id":"CVE-2026-112952","ghsa_id":"GHSA-f66c-mpj2-3r8h","origin_repo":"apostrophecms/apostrophe","reviewed_at":"2026-10-21T17:17:00Z"}
@@ -18158,6 +18189,7 @@
 {"cve_id":"CVE-2018-10875","ghsa_id":"GHSA-fc4h-467w-46rh","origin_repo":null,"reviewed_at":"2024-04-22T22:09:48Z"}
 {"cve_id":null,"ghsa_id":"GHSA-fc4h-xcf3-qj5f","origin_repo":null,"reviewed_at":"2022-10-25T20:22:19Z"}
 {"cve_id":"CVE-2026-34571","ghsa_id":"GHSA-fc4p-p49v-r948","origin_repo":"ci4-cms-erp/ci4ms","reviewed_at":"2026-04-01T22:09:03Z"}
+{"cve_id":"CVE-2026-144412","ghsa_id":"GHSA-fc57-wfhg-7c2w","origin_repo":"mullvad/gotatun","reviewed_at":"2026-12-04T22:09:24Z"}
 {"cve_id":"CVE-2014-0124","ghsa_id":"GHSA-fc5p-vj3h-x7g4","origin_repo":null,"reviewed_at":"2024-01-24T16:17:30Z"}
 {"cve_id":null,"ghsa_id":"GHSA-fc67-c4hg-q653","origin_repo":"aws/amazon-ecs-agent","reviewed_at":"2026-05-07T01:22:45Z"}
 {"cve_id":"CVE-2026-21862","ghsa_id":"GHSA-fc6g-2gcp-2qrq","origin_repo":"rustfs/rustfs","reviewed_at":"2026-02-03T17:31:41Z"}
@@ -18281,6 +18313,7 @@
 {"cve_id":"CVE-2016-4056","ghsa_id":"GHSA-ffcm-vhcw-p32r","origin_repo":null,"reviewed_at":"2024-04-25T21:29:54Z"}
 {"cve_id":"CVE-2024-34537","ghsa_id":"GHSA-ffcv-v6pw-qhrp","origin_repo":"typo3/typo3","reviewed_at":"2024-10-08T22:18:27Z"}
 {"cve_id":"CVE-2025-68469","ghsa_id":"GHSA-fff3-4rp7-px97","origin_repo":"imagemagick/imagemagick","reviewed_at":"2025-08-25T15:54:51Z"}
+{"cve_id":"CVE-2026-144394","ghsa_id":"GHSA-fff3-xpx8-wvvv","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:19:41Z"}
 {"cve_id":"CVE-2015-8557","ghsa_id":"GHSA-fff8-4w9p-7v76","origin_repo":null,"reviewed_at":"2022-06-03T15:40:31Z"}
 {"cve_id":"CVE-2018-9019","ghsa_id":"GHSA-fff9-m6f6-q3mh","origin_repo":null,"reviewed_at":"2024-04-24T20:47:56Z"}
 {"cve_id":"CVE-2023-52555","ghsa_id":"GHSA-fffg-cwc9-xvj7","origin_repo":null,"reviewed_at":"2024-03-01T16:58:15Z"}
@@ -18676,6 +18709,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-fmmf-xq98-g327","origin_repo":"go-vikunja/vikunja","reviewed_at":"2026-10-09T20:57:47Z"}
 {"cve_id":"CVE-2012-5370","ghsa_id":"GHSA-fmmq-j7pq-f85c","origin_repo":null,"reviewed_at":"2023-08-29T20:33:46Z"}
 {"cve_id":"CVE-2026-8759","ghsa_id":"GHSA-fmmw-44rp-jcfp","origin_repo":null,"reviewed_at":"2026-05-23T00:09:54Z"}
+{"cve_id":"CVE-2026-144334","ghsa_id":"GHSA-fmp2-7mgr-gp5h","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:51:31Z"}
 {"cve_id":"CVE-2019-0224","ghsa_id":"GHSA-fmpq-w5q6-9vf9","origin_repo":null,"reviewed_at":"2020-06-16T21:34:58Z"}
 {"cve_id":"CVE-2024-27529","ghsa_id":"GHSA-fmq6-4w57-2w3v","origin_repo":null,"reviewed_at":"2024-11-12T20:46:54Z"}
 {"cve_id":"CVE-2022-1278","ghsa_id":"GHSA-fmq7-gh8v-mjvc","origin_repo":null,"reviewed_at":"2022-09-15T03:23:37Z"}
@@ -19016,6 +19050,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-fv2p-qj5p-wqq4","origin_repo":"lf-edge/ekuiper","reviewed_at":"2025-07-03T14:18:04Z"}
 {"cve_id":"CVE-2025-64494","ghsa_id":"GHSA-fv2r-r8mp-pg48","origin_repo":"charmbracelet/soft-serve","reviewed_at":"2025-11-06T23:48:12Z"}
 {"cve_id":"CVE-2019-0592","ghsa_id":"GHSA-fv38-4c3m-25v8","origin_repo":null,"reviewed_at":"2020-06-16T21:35:13Z"}
+{"cve_id":"CVE-2026-141547","ghsa_id":"GHSA-fv38-chg5-6pg2","origin_repo":"pdm-project/pdm","reviewed_at":"2026-12-04T21:49:17Z"}
 {"cve_id":"CVE-2017-1000093","ghsa_id":"GHSA-fv3c-6cw7-2qcq","origin_repo":null,"reviewed_at":"2022-12-12T15:54:53Z"}
 {"cve_id":"CVE-2020-11888","ghsa_id":"GHSA-fv3h-8x5j-pvgq","origin_repo":null,"reviewed_at":"2020-04-22T19:19:38Z"}
 {"cve_id":"CVE-2022-24881","ghsa_id":"GHSA-fv3m-xhqw-9m79","origin_repo":"ballcat-projects/ballcat-codegen","reviewed_at":"2022-04-27T21:05:15Z"}
@@ -19462,6 +19497,7 @@
 {"cve_id":"CVE-2021-25735","ghsa_id":"GHSA-g42g-737j-qx6j","origin_repo":null,"reviewed_at":"2022-03-22T18:25:38Z"}
 {"cve_id":null,"ghsa_id":"GHSA-g433-pq76-6cmf","origin_repo":"celabshq/hpke-rs","reviewed_at":"2026-02-13T20:05:10Z"}
 {"cve_id":"CVE-2018-12071","ghsa_id":"GHSA-g434-3q2j-hj4r","origin_repo":null,"reviewed_at":"2023-07-25T21:28:58Z"}
+{"cve_id":"CVE-2026-145371","ghsa_id":"GHSA-g435-phf9-7g5m","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:59:18Z"}
 {"cve_id":null,"ghsa_id":"GHSA-g43v-9x7q-83pq","origin_repo":"kerberosmansour/hulumi","reviewed_at":"2026-05-21T20:43:58Z"}
 {"cve_id":null,"ghsa_id":"GHSA-g43w-98wp-m694","origin_repo":null,"reviewed_at":"2024-05-23T14:49:39Z"}
 {"cve_id":"CVE-2022-41226","ghsa_id":"GHSA-g43x-pcc9-f472","origin_repo":null,"reviewed_at":"2022-09-23T13:29:17Z"}
@@ -20191,6 +20227,7 @@
 {"cve_id":"CVE-2023-39526","ghsa_id":"GHSA-gf46-prm4-56pc","origin_repo":"prestashop/prestashop","reviewed_at":"2023-08-09T14:36:16Z"}
 {"cve_id":"CVE-2026-46623","ghsa_id":"GHSA-gf57-4mp6-m85x","origin_repo":"openidentityplatform/openam","reviewed_at":"2026-06-26T17:33:35Z"}
 {"cve_id":"CVE-2026-44721","ghsa_id":"GHSA-gf5m-wcrh-7928","origin_repo":"open-webui/open-webui","reviewed_at":"2026-05-08T19:00:28Z"}
+{"cve_id":"CVE-2026-145237","ghsa_id":"GHSA-gf6w-6mxv-5fj4","origin_repo":"istio/istio","reviewed_at":"2026-12-04T21:28:18Z"}
 {"cve_id":"CVE-2025-31685","ghsa_id":"GHSA-gf72-h4cp-wcm4","origin_repo":null,"reviewed_at":"2025-04-02T15:11:50Z"}
 {"cve_id":"CVE-2017-16198","ghsa_id":"GHSA-gf7h-vg5v-cch6","origin_repo":null,"reviewed_at":"2020-06-16T21:37:02Z"}
 {"cve_id":"CVE-2026-5422","ghsa_id":"GHSA-gf7q-q4j7-hp7c","origin_repo":null,"reviewed_at":"2026-07-09T22:05:59Z"}
@@ -20787,6 +20824,7 @@
 {"cve_id":"CVE-2018-8227","ghsa_id":"GHSA-gqh4-4r89-pr95","origin_repo":null,"reviewed_at":"2023-07-21T17:54:41Z"}
 {"cve_id":"CVE-2018-1000866","ghsa_id":"GHSA-gqhm-4h93-rrhg","origin_repo":null,"reviewed_at":"2024-01-09T18:30:37Z"}
 {"cve_id":"CVE-2023-48910","ghsa_id":"GHSA-gqj2-324p-vx73","origin_repo":null,"reviewed_at":"2023-12-04T23:14:01Z"}
+{"cve_id":"CVE-2026-144381","ghsa_id":"GHSA-gqj6-5294-r46r","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:50:04Z"}
 {"cve_id":"CVE-2022-20616","ghsa_id":"GHSA-gqm2-2gcx-p88w","origin_repo":null,"reviewed_at":"2022-06-20T22:49:42Z"}
 {"cve_id":"CVE-2026-57135","ghsa_id":"GHSA-gqmf-56h7-rrpf","origin_repo":"mervinpraison/praisonai","reviewed_at":"2026-06-18T14:26:28Z"}
 {"cve_id":"CVE-2024-34066","ghsa_id":"GHSA-gqmf-jqgv-v8fw","origin_repo":"pterodactyl/wings","reviewed_at":"2024-05-03T20:28:10Z"}
@@ -20955,6 +20993,7 @@
 {"cve_id":"CVE-2024-39418","ghsa_id":"GHSA-gvgf-pvh5-vjh4","origin_repo":null,"reviewed_at":"2025-11-06T16:49:17Z"}
 {"cve_id":"CVE-2025-1391","ghsa_id":"GHSA-gvgg-2r3r-53x7","origin_repo":"keycloak/keycloak","reviewed_at":"2025-03-10T21:09:43Z"}
 {"cve_id":"CVE-2021-36776","ghsa_id":"GHSA-gvh9-xgrq-r8hw","origin_repo":"rancher/rancher","reviewed_at":"2024-04-24T21:01:53Z"}
+{"cve_id":"CVE-2026-144350","ghsa_id":"GHSA-gvhc-qmqx-22pq","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:42:12Z"}
 {"cve_id":"CVE-2026-53487","ghsa_id":"GHSA-gvhc-wv3v-7pf8","origin_repo":"kite-org/kite","reviewed_at":"2026-07-07T23:40:35Z"}
 {"cve_id":"CVE-2019-10277","ghsa_id":"GHSA-gvhp-v4m2-3rwf","origin_repo":null,"reviewed_at":"2024-01-30T21:09:20Z"}
 {"cve_id":null,"ghsa_id":"GHSA-gvj8-4cj4-h776","origin_repo":"ibexa/core","reviewed_at":"2022-04-29T15:40:48Z"}
@@ -21408,6 +21447,7 @@
 {"cve_id":"CVE-2021-32731","ghsa_id":"GHSA-h4m4-pgp4-whgm","origin_repo":"xwiki/xwiki-platform","reviewed_at":"2021-07-02T16:39:50Z"}
 {"cve_id":"CVE-2025-43770","ghsa_id":"GHSA-h4m4-xp33-37mj","origin_repo":null,"reviewed_at":"2025-08-25T18:27:54Z"}
 {"cve_id":"CVE-2021-42771","ghsa_id":"GHSA-h4m5-qpfp-3mpv","origin_repo":null,"reviewed_at":"2021-10-21T14:33:55Z"}
+{"cve_id":"CVE-2026-144384","ghsa_id":"GHSA-h4mc-mqxc-5vrm","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:39:17Z"}
 {"cve_id":"CVE-2016-10589","ghsa_id":"GHSA-h4mc-r4f4-hcf4","origin_repo":null,"reviewed_at":"2020-06-16T21:38:48Z"}
 {"cve_id":null,"ghsa_id":"GHSA-h4mf-4v27-hggj","origin_repo":"rclone/rclone","reviewed_at":"2026-08-05T20:36:10Z"}
 {"cve_id":"CVE-2020-5251","ghsa_id":"GHSA-h4mf-75hf-67w4","origin_repo":"parse-community/parse-server","reviewed_at":"2020-03-04T19:54:37Z"}
@@ -22222,6 +22262,7 @@
 {"cve_id":"CVE-2023-33498","ghsa_id":"GHSA-hh54-53m7-7ffj","origin_repo":null,"reviewed_at":"2023-06-08T18:05:49Z"}
 {"cve_id":"CVE-2019-1010113","ghsa_id":"GHSA-hh56-x62g-gvhc","origin_repo":null,"reviewed_at":"2019-07-25T15:56:08Z"}
 {"cve_id":"CVE-2022-29047","ghsa_id":"GHSA-hh6f-6fp5-gfpv","origin_repo":null,"reviewed_at":"2022-12-02T21:35:05Z"}
+{"cve_id":"CVE-2026-141557","ghsa_id":"GHSA-hh7f-fmp2-c679","origin_repo":"davidjurgens/potato","reviewed_at":"2026-12-04T21:51:09Z"}
 {"cve_id":"CVE-2025-30150","ghsa_id":"GHSA-hh7j-6x3q-f52h","origin_repo":"shopware/shopware","reviewed_at":"2025-04-08T14:50:13Z"}
 {"cve_id":"CVE-2023-33175","ghsa_id":"GHSA-hh7j-pg39-q563","origin_repo":"mubarakalmehairbi/toui","reviewed_at":"2023-05-24T17:38:52Z"}
 {"cve_id":"CVE-2021-21241","ghsa_id":"GHSA-hh7m-rx4f-4vpv","origin_repo":"pallets-eco/flask-security","reviewed_at":"2021-01-11T20:32:44Z"}
@@ -22407,6 +22448,7 @@
 {"cve_id":"CVE-2024-52810","ghsa_id":"GHSA-hjwq-mjwj-4x6c","origin_repo":"intlify/vue-i18n","reviewed_at":"2024-12-02T17:26:47Z"}
 {"cve_id":null,"ghsa_id":"GHSA-hjx5-v9xg-7h25","origin_repo":null,"reviewed_at":"2024-05-30T15:36:27Z"}
 {"cve_id":null,"ghsa_id":"GHSA-hjx6-f647-mvf9","origin_repo":"inveniosoftware/invenio-communities","reviewed_at":"2024-06-12T19:43:04Z"}
+{"cve_id":"CVE-2026-144353","ghsa_id":"GHSA-hjx8-83j4-9x3q","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:44:03Z"}
 {"cve_id":null,"ghsa_id":"GHSA-hjx8-qv73-f7cm","origin_repo":"go-vikunja/vikunja","reviewed_at":"2026-10-09T20:57:41Z"}
 {"cve_id":"CVE-2019-15608","ghsa_id":"GHSA-hjxc-462x-x77j","origin_repo":null,"reviewed_at":"2021-04-08T22:21:40Z"}
 {"cve_id":"CVE-2026-94562","ghsa_id":"GHSA-hjxg-4v29-j33c","origin_repo":"nukeviet/nukeviet","reviewed_at":"2026-11-30T20:32:58Z"}
@@ -23573,6 +23615,7 @@
 {"cve_id":"CVE-2026-32301","ghsa_id":"GHSA-j77h-rr39-c552","origin_repo":"centrifugal/centrifugo","reviewed_at":"2026-03-13T20:03:22Z"}
 {"cve_id":"CVE-2017-5638","ghsa_id":"GHSA-j77q-2qqg-6989","origin_repo":null,"reviewed_at":"2020-06-16T21:42:23Z"}
 {"cve_id":"CVE-2022-24877","ghsa_id":"GHSA-j77r-2fxf-5jrw","origin_repo":"fluxcd/flux2","reviewed_at":"2022-05-04T18:04:07Z"}
+{"cve_id":"CVE-2026-144387","ghsa_id":"GHSA-j77v-qg7h-37qr","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:40:47Z"}
 {"cve_id":"CVE-2009-0781","ghsa_id":"GHSA-j788-fx57-99wp","origin_repo":null,"reviewed_at":"2022-06-17T21:55:58Z"}
 {"cve_id":"CVE-2018-9209","ghsa_id":"GHSA-j78w-6r73-22vh","origin_repo":null,"reviewed_at":"2024-04-24T22:42:00Z"}
 {"cve_id":"CVE-2026-94563","ghsa_id":"GHSA-j79f-jrwm-2f2h","origin_repo":"nukeviet/nukeviet","reviewed_at":"2026-11-30T20:29:56Z"}
@@ -23857,6 +23900,7 @@
 {"cve_id":"CVE-2017-11366","ghsa_id":"GHSA-jccv-3h4x-35mv","origin_repo":null,"reviewed_at":"2024-04-25T22:17:10Z"}
 {"cve_id":"CVE-2024-6982","ghsa_id":"GHSA-jccx-m9v4-9hwh","origin_repo":null,"reviewed_at":"2025-03-21T22:23:35Z"}
 {"cve_id":"CVE-2023-40579","ghsa_id":"GHSA-jcf2-mxr2-gmqp","origin_repo":"openfga/openfga","reviewed_at":"2023-08-25T19:45:57Z"}
+{"cve_id":"CVE-2026-144349","ghsa_id":"GHSA-jcf5-mpj4-xfg8","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:37:56Z"}
 {"cve_id":"CVE-2026-126206","ghsa_id":"GHSA-jcff-cj73-4w4f","origin_repo":"flavorjones/loofah","reviewed_at":"2026-11-12T20:56:30Z"}
 {"cve_id":"CVE-2019-5884","ghsa_id":"GHSA-jcgc-vxqg-85xx","origin_repo":null,"reviewed_at":"2023-07-07T19:09:25Z"}
 {"cve_id":null,"ghsa_id":"GHSA-jcgg-mg9g-p9wf","origin_repo":null,"reviewed_at":"2024-11-25T18:38:23Z"}
@@ -23880,6 +23924,7 @@
 {"cve_id":"CVE-2019-2692","ghsa_id":"GHSA-jcq3-cprp-m333","origin_repo":null,"reviewed_at":"2020-07-01T17:11:19Z"}
 {"cve_id":"CVE-2026-46521","ghsa_id":"GHSA-jcqp-6r6f-3mfx","origin_repo":"imagemagick/imagemagick","reviewed_at":"2026-05-18T20:36:53Z"}
 {"cve_id":"CVE-2024-34360","ghsa_id":"GHSA-jcqq-g64v-gcm7","origin_repo":"spacemeshos/go-spacemesh","reviewed_at":"2024-05-10T15:33:40Z"}
+{"cve_id":"CVE-2026-144342","ghsa_id":"GHSA-jcqr-c9r9-vgjh","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:52:20Z"}
 {"cve_id":"CVE-2026-8276","ghsa_id":"GHSA-jcqv-2g3v-gm88","origin_repo":null,"reviewed_at":"2026-05-14T21:15:09Z"}
 {"cve_id":null,"ghsa_id":"GHSA-jcr6-4frq-9gjj","origin_repo":null,"reviewed_at":"2023-09-11T20:43:31Z"}
 {"cve_id":"CVE-2017-20146","ghsa_id":"GHSA-jcr6-mmjj-pchw","origin_repo":null,"reviewed_at":"2022-12-30T19:18:39Z"}
@@ -24284,6 +24329,7 @@
 {"cve_id":"CVE-2021-29592","ghsa_id":"GHSA-jjr8-m8g8-p6wv","origin_repo":"tensorflow/tensorflow","reviewed_at":"2021-05-18T16:32:31Z"}
 {"cve_id":"CVE-2026-47680","ghsa_id":"GHSA-jjrm-hr5f-673x","origin_repo":"fluxcd/source-controller","reviewed_at":"2026-06-05T16:32:51Z"}
 {"cve_id":null,"ghsa_id":"GHSA-jjv6-8j6v-6j52","origin_repo":"thephpleague/commonmark","reviewed_at":"2026-09-01T20:21:45Z"}
+{"cve_id":"CVE-2026-145366","ghsa_id":"GHSA-jjv7-h974-mjch","origin_repo":"istio/istio","reviewed_at":"2026-12-04T23:01:14Z"}
 {"cve_id":"CVE-2014-7191","ghsa_id":"GHSA-jjv7-qpx3-h62q","origin_repo":null,"reviewed_at":"2020-06-16T21:43:41Z"}
 {"cve_id":"CVE-2023-46801","ghsa_id":"GHSA-jjvc-v8gw-5255","origin_repo":null,"reviewed_at":"2024-07-15T17:36:37Z"}
 {"cve_id":"CVE-2022-0506","ghsa_id":"GHSA-jjvm-3mfq-7gc7","origin_repo":null,"reviewed_at":"2022-02-09T22:25:48Z"}
@@ -24824,6 +24870,7 @@
 {"cve_id":"CVE-2024-5206","ghsa_id":"GHSA-jw8x-6495-233v","origin_repo":null,"reviewed_at":"2024-06-17T22:31:08Z"}
 {"cve_id":"CVE-2024-45409","ghsa_id":"GHSA-jw9c-mfg7-9rx2","origin_repo":"saml-toolkits/ruby-saml","reviewed_at":"2024-09-10T19:42:03Z"}
 {"cve_id":"CVE-2021-3517","ghsa_id":"GHSA-jw9f-hh49-cvp9","origin_repo":null,"reviewed_at":"2023-03-08T20:01:46Z"}
+{"cve_id":"CVE-2026-144393","ghsa_id":"GHSA-jw9g-h6rh-jp8v","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:20:30Z"}
 {"cve_id":"CVE-2026-45704","ghsa_id":"GHSA-jwcc-gv4m-93x6","origin_repo":"pimcore/pimcore","reviewed_at":"2026-05-27T22:34:01Z"}
 {"cve_id":"CVE-2018-10855","ghsa_id":"GHSA-jwcc-j78w-j73w","origin_repo":null,"reviewed_at":"2020-06-16T21:44:13Z"}
 {"cve_id":"CVE-2024-36264","ghsa_id":"GHSA-jwcg-wv5x-vg3g","origin_repo":null,"reviewed_at":"2024-06-12T19:44:26Z"}
@@ -26325,6 +26372,7 @@
 {"cve_id":"CVE-2024-28181","ghsa_id":"GHSA-mp76-7w5v-pr75","origin_repo":"hopsoft/turbo_boost-commands","reviewed_at":"2024-03-15T19:53:50Z"}
 {"cve_id":"CVE-2015-1866","ghsa_id":"GHSA-mp78-r56v-45qc","origin_repo":null,"reviewed_at":"2020-06-16T21:46:40Z"}
 {"cve_id":"CVE-2025-59160","ghsa_id":"GHSA-mp7c-m3rh-r56v","origin_repo":"matrix-org/matrix-js-sdk","reviewed_at":"2025-09-16T20:18:57Z"}
+{"cve_id":"CVE-2026-144409","ghsa_id":"GHSA-mp7h-j8pr-w35w","origin_repo":"intlify/vue-i18n","reviewed_at":"2026-12-04T21:24:58Z"}
 {"cve_id":"CVE-2026-54490","ghsa_id":"GHSA-mp7j-qc5w-4988","origin_repo":"faye/websocket-driver-node","reviewed_at":"2026-07-15T22:08:17Z"}
 {"cve_id":"CVE-2026-72792","ghsa_id":"GHSA-mp7r-57w4-5qm3","origin_repo":"siyuan-note/siyuan","reviewed_at":"2026-09-04T21:24:19Z"}
 {"cve_id":"CVE-2025-25304","ghsa_id":"GHSA-mp7w-mhcv-673j","origin_repo":"vega/vega","reviewed_at":"2025-02-14T17:33:58Z"}
@@ -26828,6 +26876,7 @@
 {"cve_id":"CVE-2010-0684","ghsa_id":"GHSA-mxf7-pv8q-294h","origin_repo":null,"reviewed_at":"2023-12-21T18:44:09Z"}
 {"cve_id":"CVE-2019-16559","ghsa_id":"GHSA-mxf8-grm7-mvqw","origin_repo":null,"reviewed_at":"2023-10-27T17:43:32Z"}
 {"cve_id":"CVE-2026-25879","ghsa_id":"GHSA-mxfr-6hcw-j9rq","origin_repo":"langroid/langroid","reviewed_at":"2026-05-27T19:38:58Z"}
+{"cve_id":"CVE-2026-144303","ghsa_id":"GHSA-mxfr-rg9v-vp3c","origin_repo":"faye/websocket-driver-node","reviewed_at":"2026-12-04T21:54:48Z"}
 {"cve_id":"CVE-2016-4880","ghsa_id":"GHSA-mxfv-c8p8-qw5h","origin_repo":null,"reviewed_at":"2023-07-07T21:01:59Z"}
 {"cve_id":null,"ghsa_id":"GHSA-mxg3-432p-mr72","origin_repo":"goshs-labs/goshs","reviewed_at":"2026-05-15T17:17:38Z"}
 {"cve_id":"CVE-2025-57808","ghsa_id":"GHSA-mxh2-ccgj-8635","origin_repo":"esphome/esphome","reviewed_at":"2025-09-02T16:46:58Z"}
@@ -27850,6 +27899,7 @@
 {"cve_id":"CVE-2026-33167","ghsa_id":"GHSA-pgm4-439c-5jp6","origin_repo":"rails/rails","reviewed_at":"2026-03-23T20:45:15Z"}
 {"cve_id":"CVE-2022-35650","ghsa_id":"GHSA-pgm5-cr62-prxq","origin_repo":null,"reviewed_at":"2024-04-23T23:36:44Z"}
 {"cve_id":"CVE-2020-7718","ghsa_id":"GHSA-pgmg-gf5p-54j8","origin_repo":null,"reviewed_at":"2021-05-05T18:05:47Z"}
+{"cve_id":"CVE-2026-144302","ghsa_id":"GHSA-pgmr-8h6h-x8vv","origin_repo":"faye/websocket-driver-node","reviewed_at":"2026-12-04T21:54:20Z"}
 {"cve_id":"CVE-2026-9366","ghsa_id":"GHSA-pgp4-xr4j-h5cg","origin_repo":null,"reviewed_at":"2026-06-30T15:34:03Z"}
 {"cve_id":"CVE-2013-1832","ghsa_id":"GHSA-pgp5-rcwp-qvfg","origin_repo":null,"reviewed_at":"2024-01-22T16:49:23Z"}
 {"cve_id":"CVE-2025-62370","ghsa_id":"GHSA-pgp9-98jm-wwq2","origin_repo":"alloy-rs/core","reviewed_at":"2025-10-15T17:27:12Z"}
@@ -28808,6 +28858,7 @@
 {"cve_id":"CVE-2026-31997","ghsa_id":"GHSA-q399-23r3-hfx4","origin_repo":"openclaw/openclaw","reviewed_at":"2026-03-02T22:03:29Z"}
 {"cve_id":"CVE-2020-27178","ghsa_id":"GHSA-q39c-5vh5-vw2p","origin_repo":null,"reviewed_at":"2021-07-26T18:43:04Z"}
 {"cve_id":"CVE-2021-37502","ghsa_id":"GHSA-q3c8-65q7-9v78","origin_repo":null,"reviewed_at":"2023-02-04T00:30:20Z"}
+{"cve_id":"CVE-2026-144293","ghsa_id":"GHSA-q3c8-h5pg-2836","origin_repo":"faye/websocket-driver-ruby","reviewed_at":"2026-12-04T22:05:42Z"}
 {"cve_id":"CVE-2020-35873","ghsa_id":"GHSA-q3cc-7p7g-392c","origin_repo":null,"reviewed_at":"2021-08-19T21:08:56Z"}
 {"cve_id":"CVE-2019-1000013","ghsa_id":"GHSA-q3cc-rr2c-87r6","origin_repo":null,"reviewed_at":"2024-05-02T12:18:21Z"}
 {"cve_id":"CVE-2016-9243","ghsa_id":"GHSA-q3cj-2r34-2cwc","origin_repo":null,"reviewed_at":"2022-06-17T21:29:04Z"}
@@ -29027,6 +29078,7 @@
 {"cve_id":"CVE-2021-28677","ghsa_id":"GHSA-q5hq-fp76-qmrc","origin_repo":null,"reviewed_at":"2021-06-03T21:33:17Z"}
 {"cve_id":"CVE-2026-59161","ghsa_id":"GHSA-q5j5-6p94-4gwc","origin_repo":"qax-os/excelize","reviewed_at":"2026-09-10T15:09:09Z"}
 {"cve_id":"CVE-2024-57072","ghsa_id":"GHSA-q5j8-9m9g-x2jh","origin_repo":null,"reviewed_at":"2025-02-06T23:30:54Z"}
+{"cve_id":"CVE-2026-144391","ghsa_id":"GHSA-q5j8-xrw5-8mhf","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:21:35Z"}
 {"cve_id":"CVE-2022-43484","ghsa_id":"GHSA-q5j9-f95w-f4pr","origin_repo":null,"reviewed_at":"2022-12-05T23:23:07Z"}
 {"cve_id":"CVE-2026-35205","ghsa_id":"GHSA-q5jf-9vfq-h4h7","origin_repo":"helm/helm","reviewed_at":"2026-04-10T15:33:03Z"}
 {"cve_id":"CVE-2022-35996","ghsa_id":"GHSA-q5jv-m6qw-5g37","origin_repo":"tensorflow/tensorflow","reviewed_at":"2022-09-16T22:11:10Z"}
@@ -29225,6 +29277,7 @@
 {"cve_id":"CVE-2019-9764","ghsa_id":"GHSA-q7fx-wm2p-qfj8","origin_repo":null,"reviewed_at":"2023-06-09T23:23:59Z"}
 {"cve_id":"CVE-2025-30373","ghsa_id":"GHSA-q7g5-jq6p-6wvx","origin_repo":"graylog2/graylog2-server","reviewed_at":"2025-04-07T16:37:52Z"}
 {"cve_id":"CVE-2024-27300","ghsa_id":"GHSA-q7g6-xfh2-vhpx","origin_repo":"thorsten/phpmyfaq","reviewed_at":"2024-03-25T19:46:28Z"}
+{"cve_id":"CVE-2026-141548","ghsa_id":"GHSA-q7gf-2v9f-xq2p","origin_repo":"jetperch/pymonocypher","reviewed_at":"2026-12-04T21:51:37Z"}
 {"cve_id":"CVE-2026-128085","ghsa_id":"GHSA-q7gw-24fr-5p69","origin_repo":"open-telemetry/opentelemetry-go","reviewed_at":"2026-11-13T19:00:55Z"}
 {"cve_id":"CVE-2026-26287","ghsa_id":"GHSA-q7hv-xx6h-q2x8","origin_repo":"external-secrets/external-secrets","reviewed_at":"2026-10-06T15:29:25Z"}
 {"cve_id":"CVE-2020-5840","ghsa_id":"GHSA-q7hx-mrv5-6mrp","origin_repo":null,"reviewed_at":"2023-07-13T17:08:04Z"}
@@ -29651,6 +29704,7 @@
 {"cve_id":"CVE-2023-33185","ghsa_id":"GHSA-qg36-9jxh-fj25","origin_repo":"django-ses/django-ses","reviewed_at":"2023-05-22T19:41:56Z"}
 {"cve_id":"CVE-2026-59223","ghsa_id":"GHSA-qg3f-8x3j-ggf2","origin_repo":"open-webui/open-webui","reviewed_at":"2026-07-24T20:49:40Z"}
 {"cve_id":"CVE-2018-8319","ghsa_id":"GHSA-qg3g-2mgh-33j8","origin_repo":null,"reviewed_at":"2020-06-16T21:51:47Z"}
+{"cve_id":"CVE-2026-144336","ghsa_id":"GHSA-qg3h-xpfc-449f","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T21:42:10Z"}
 {"cve_id":"CVE-2023-49898","ghsa_id":"GHSA-qg44-xqwj-wc28","origin_repo":null,"reviewed_at":"2023-12-16T00:46:50Z"}
 {"cve_id":"CVE-2014-4657","ghsa_id":"GHSA-qg47-5px9-32g7","origin_repo":null,"reviewed_at":"2023-08-07T20:09:00Z"}
 {"cve_id":"CVE-2021-29554","ghsa_id":"GHSA-qg48-85hg-mqc5","origin_repo":"tensorflow/tensorflow","reviewed_at":"2021-05-18T20:58:24Z"}
@@ -29794,6 +29848,7 @@
 {"cve_id":"CVE-2025-23368","ghsa_id":"GHSA-qhp6-6p8p-2rqh","origin_repo":"wildfly/wildfly-core","reviewed_at":"2026-02-13T20:52:26Z"}
 {"cve_id":"CVE-2025-3760","ghsa_id":"GHSA-qhp6-vp7c-g7xp","origin_repo":null,"reviewed_at":"2025-04-17T18:31:14Z"}
 {"cve_id":"CVE-2025-48073","ghsa_id":"GHSA-qhpm-86v7-phmm","origin_repo":"academysoftwarefoundation/openexr","reviewed_at":"2025-07-31T19:21:35Z"}
+{"cve_id":"CVE-2026-144404","ghsa_id":"GHSA-qhq2-c99f-cqjv","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:18:54Z"}
 {"cve_id":"CVE-2023-24782","ghsa_id":"GHSA-qhq8-2f3m-gxvp","origin_repo":null,"reviewed_at":"2023-03-14T23:03:22Z"}
 {"cve_id":"CVE-2017-16613","ghsa_id":"GHSA-qhq8-xwqv-pvv9","origin_repo":null,"reviewed_at":"2024-05-01T11:24:02Z"}
 {"cve_id":"CVE-2017-0249","ghsa_id":"GHSA-qhqf-ghgh-x2m4","origin_repo":null,"reviewed_at":"2020-06-16T21:52:02Z"}
@@ -29940,6 +29995,7 @@
 {"cve_id":"CVE-2026-33171","ghsa_id":"GHSA-qm7r-wwq7-6f85","origin_repo":"statamic/cms","reviewed_at":"2026-03-18T20:00:42Z"}
 {"cve_id":null,"ghsa_id":"GHSA-qm7x-rc44-rrqw","origin_repo":"apollographql/apollo-server","reviewed_at":"2021-11-04T19:46:00Z"}
 {"cve_id":"CVE-2017-14238","ghsa_id":"GHSA-qm8m-7626-762h","origin_repo":null,"reviewed_at":"2024-04-24T20:44:27Z"}
+{"cve_id":"CVE-2026-144418","ghsa_id":"GHSA-qm8v-g4f9-qhjx","origin_repo":"istio/istio","reviewed_at":"2026-12-04T21:16:11Z"}
 {"cve_id":"CVE-2026-119282","ghsa_id":"GHSA-qm8w-vx34-5j9j","origin_repo":"nrwl/nx","reviewed_at":"2026-10-30T14:42:14Z"}
 {"cve_id":"CVE-2024-49770","ghsa_id":"GHSA-qm92-93fv-vh7m","origin_repo":"oakserver/oak","reviewed_at":"2024-11-01T21:37:10Z"}
 {"cve_id":"CVE-2022-2421","ghsa_id":"GHSA-qm95-pgcg-qqfq","origin_repo":null,"reviewed_at":"2022-10-28T20:19:04Z"}
@@ -30881,6 +30937,7 @@
 {"cve_id":"CVE-2026-30861","ghsa_id":"GHSA-r55h-3rwj-hcmg","origin_repo":"tencent/weknora","reviewed_at":"2026-03-07T01:59:01Z"}
 {"cve_id":"CVE-2021-25284","ghsa_id":"GHSA-r55w-xph5-xvx2","origin_repo":null,"reviewed_at":"2024-04-22T21:17:02Z"}
 {"cve_id":"CVE-2021-37941","ghsa_id":"GHSA-r562-m862-63w3","origin_repo":null,"reviewed_at":"2024-04-22T22:34:38Z"}
+{"cve_id":"CVE-2026-145368","ghsa_id":"GHSA-r567-vfff-9c27","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:57:53Z"}
 {"cve_id":"CVE-2026-73247","ghsa_id":"GHSA-r56g-q4p6-m3p6","origin_repo":"kestra-io/kestra","reviewed_at":"2026-09-17T17:15:50Z"}
 {"cve_id":"CVE-2024-7598","ghsa_id":"GHSA-r56h-j38w-hrqq","origin_repo":null,"reviewed_at":"2025-03-21T17:44:11Z"}
 {"cve_id":"CVE-2021-41150","ghsa_id":"GHSA-r56q-vv3c-6g9c","origin_repo":"awslabs/tough","reviewed_at":"2021-10-19T18:06:09Z"}
@@ -32084,6 +32141,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-rqxc-9p8h-xqgq","origin_repo":null,"reviewed_at":"2023-12-27T15:07:14Z"}
 {"cve_id":"CVE-2017-12605","ghsa_id":"GHSA-rqxg-xvcq-3v2f","origin_repo":null,"reviewed_at":"2021-10-07T20:53:47Z"}
 {"cve_id":"CVE-2008-1937","ghsa_id":"GHSA-rqxp-6926-hphr","origin_repo":null,"reviewed_at":"2024-02-09T15:51:31Z"}
+{"cve_id":"CVE-2026-145364","ghsa_id":"GHSA-rr2c-p22p-6r9r","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:07:09Z"}
 {"cve_id":"CVE-2025-27188","ghsa_id":"GHSA-rr2g-rrjj-xw86","origin_repo":null,"reviewed_at":"2025-05-01T19:31:13Z"}
 {"cve_id":"CVE-2021-25642","ghsa_id":"GHSA-rr2m-gffv-mgrj","origin_repo":null,"reviewed_at":"2022-08-30T20:55:27Z"}
 {"cve_id":"CVE-2022-30972","ghsa_id":"GHSA-rr2r-g6xm-58xj","origin_repo":null,"reviewed_at":"2022-06-01T20:52:02Z"}
@@ -32938,6 +32996,7 @@
 {"cve_id":"CVE-2025-21613","ghsa_id":"GHSA-v725-9546-7q7m","origin_repo":"go-git/go-git","reviewed_at":"2025-01-06T16:16:30Z"}
 {"cve_id":"CVE-2022-37394","ghsa_id":"GHSA-v725-c588-h936","origin_repo":null,"reviewed_at":"2024-05-14T21:27:20Z"}
 {"cve_id":"CVE-2020-27998","ghsa_id":"GHSA-v726-3vg9-cp34","origin_repo":null,"reviewed_at":"2021-07-26T18:29:52Z"}
+{"cve_id":"CVE-2026-144352","ghsa_id":"GHSA-v72p-9mx4-gh3c","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:40:23Z"}
 {"cve_id":"CVE-2026-48510","ghsa_id":"GHSA-v72x-2h86-7f8m","origin_repo":"messagepack-csharp/messagepack-csharp","reviewed_at":"2026-06-25T18:53:44Z"}
 {"cve_id":"CVE-2026-54301","ghsa_id":"GHSA-v733-mwr6-fgcm","origin_repo":"n8n-io/n8n","reviewed_at":"2026-06-16T19:00:31Z"}
 {"cve_id":"CVE-2018-16859","ghsa_id":"GHSA-v735-2pp6-h86r","origin_repo":null,"reviewed_at":"2024-04-22T22:07:45Z"}
@@ -33472,6 +33531,7 @@
 {"cve_id":"CVE-2017-7657","ghsa_id":"GHSA-vgg8-72f2-qm23","origin_repo":null,"reviewed_at":"2020-06-16T21:57:40Z"}
 {"cve_id":"CVE-2026-32774","ghsa_id":"GHSA-vggc-6pg2-xvp9","origin_repo":null,"reviewed_at":"2026-03-20T20:58:23Z"}
 {"cve_id":"CVE-2024-52506","ghsa_id":"GHSA-vggm-3478-vm5m","origin_repo":"graylog2/graylog2-server","reviewed_at":"2024-11-18T20:02:26Z"}
+{"cve_id":"CVE-2026-144385","ghsa_id":"GHSA-vggp-mrgc-7g8j","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:41:08Z"}
 {"cve_id":"CVE-2024-0831","ghsa_id":"GHSA-vgh3-mwxq-rcp8","origin_repo":null,"reviewed_at":"2024-02-01T20:52:34Z"}
 {"cve_id":"CVE-2026-31822","ghsa_id":"GHSA-vgh8-c6fp-7gcg","origin_repo":"sylius/sylius","reviewed_at":"2026-03-11T00:13:02Z"}
 {"cve_id":"CVE-2025-12758","ghsa_id":"GHSA-vghf-hv5q-vc2g","origin_repo":null,"reviewed_at":"2025-12-02T16:51:42Z"}
@@ -33742,6 +33802,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-vm7j-4rj6-mw2p","origin_repo":null,"reviewed_at":"2020-08-31T18:50:54Z"}
 {"cve_id":"CVE-2024-24778","ghsa_id":"GHSA-vm7w-2724-5m23","origin_repo":null,"reviewed_at":"2025-03-03T20:21:18Z"}
 {"cve_id":"CVE-2022-35991","ghsa_id":"GHSA-vm7x-4qhj-rrcq","origin_repo":"tensorflow/tensorflow","reviewed_at":"2022-09-16T22:15:05Z"}
+{"cve_id":"CVE-2026-68548","ghsa_id":"GHSA-vm84-8c4p-64hx","origin_repo":"xyproto/algernon","reviewed_at":"2026-12-04T21:14:58Z"}
 {"cve_id":"CVE-2026-55766","ghsa_id":"GHSA-vm85-hxw5-5432","origin_repo":"guzzle/psr7","reviewed_at":"2026-06-19T14:35:57Z"}
 {"cve_id":"CVE-2024-27351","ghsa_id":"GHSA-vm8q-m57g-pff3","origin_repo":null,"reviewed_at":"2024-03-18T20:36:41Z"}
 {"cve_id":"CVE-2013-4522","ghsa_id":"GHSA-vm9c-39jx-q45w","origin_repo":null,"reviewed_at":"2025-05-08T17:35:23Z"}
@@ -34273,6 +34334,7 @@
 {"cve_id":"CVE-2021-22114","ghsa_id":"GHSA-vw83-h3mq-3qwj","origin_repo":null,"reviewed_at":"2021-03-22T20:54:58Z"}
 {"cve_id":"CVE-2025-64168","ghsa_id":"GHSA-vw84-hprm-cxmm","origin_repo":"agno-agi/agno","reviewed_at":"2025-10-31T21:24:53Z"}
 {"cve_id":"CVE-2026-40318","ghsa_id":"GHSA-vw86-c94w-v3x4","origin_repo":"siyuan-note/siyuan","reviewed_at":"2026-04-10T19:32:12Z"}
+{"cve_id":"CVE-2026-145372","ghsa_id":"GHSA-vwc3-94w5-r373","origin_repo":"istio/istio","reviewed_at":"2026-12-04T22:54:05Z"}
 {"cve_id":"CVE-2026-76845","ghsa_id":"GHSA-vwc7-r8mq-g2x9","origin_repo":null,"reviewed_at":"2026-09-08T21:20:41Z"}
 {"cve_id":"CVE-2020-25489","ghsa_id":"GHSA-vwcg-7xqw-qcxw","origin_repo":"sqreen/pyminiracer","reviewed_at":"2020-09-18T14:06:03Z"}
 {"cve_id":"CVE-2026-25893","ghsa_id":"GHSA-vwcg-c828-9822","origin_repo":"frangoteam/fuxa","reviewed_at":"2026-02-05T00:27:53Z"}
@@ -34589,6 +34651,7 @@
 {"cve_id":"CVE-2020-36471","ghsa_id":"GHSA-w3g5-2848-2v8r","origin_repo":null,"reviewed_at":"2021-08-18T20:33:21Z"}
 {"cve_id":"CVE-2026-22698","ghsa_id":"GHSA-w3g8-fp6j-wvqw","origin_repo":"rustcrypto/elliptic-curves","reviewed_at":"2026-01-09T22:27:50Z"}
 {"cve_id":"CVE-2024-11734","ghsa_id":"GHSA-w3g8-r9gw-qrh8","origin_repo":"keycloak/keycloak","reviewed_at":"2025-01-13T16:58:23Z"}
+{"cve_id":"CVE-2026-137197","ghsa_id":"GHSA-w3gc-668g-rf8f","origin_repo":"moxystudio/node-cross-spawn","reviewed_at":"2026-12-04T19:52:52Z"}
 {"cve_id":"CVE-2018-8038","ghsa_id":"GHSA-w3gh-g32m-cvhr","origin_repo":null,"reviewed_at":"2020-06-16T21:59:21Z"}
 {"cve_id":"CVE-2021-21676","ghsa_id":"GHSA-w3gm-vv58-wr55","origin_repo":null,"reviewed_at":"2022-12-16T15:13:30Z"}
 {"cve_id":"CVE-2024-1135","ghsa_id":"GHSA-w3h3-4rj7-4ph4","origin_repo":null,"reviewed_at":"2024-04-16T02:54:35Z"}
@@ -34655,6 +34718,7 @@
 {"cve_id":"CVE-2020-2225","ghsa_id":"GHSA-w43x-5f8f-686p","origin_repo":null,"reviewed_at":"2022-06-24T00:53:47Z"}
 {"cve_id":null,"ghsa_id":"GHSA-w443-5h3j-jqcp","origin_repo":null,"reviewed_at":"2025-05-15T18:26:22Z"}
 {"cve_id":"CVE-2022-3277","ghsa_id":"GHSA-w446-h7vg-wv3p","origin_repo":null,"reviewed_at":"2024-05-14T21:22:04Z"}
+{"cve_id":"CVE-2026-144419","ghsa_id":"GHSA-w44g-8m76-8gc5","origin_repo":"istio/istio","reviewed_at":"2026-12-04T21:27:29Z"}
 {"cve_id":null,"ghsa_id":"GHSA-w44m-8mv2-v78h","origin_repo":null,"reviewed_at":"2023-06-22T20:01:48Z"}
 {"cve_id":null,"ghsa_id":"GHSA-w44r-93j7-qv28","origin_repo":"rustls/rustls","reviewed_at":"2026-10-27T16:08:54Z"}
 {"cve_id":"CVE-2020-26303","ghsa_id":"GHSA-w455-mfq9-hf74","origin_repo":null,"reviewed_at":"2024-10-28T14:40:03Z"}
@@ -36509,6 +36573,7 @@
 {"cve_id":"CVE-2018-20227","ghsa_id":"GHSA-x3cr-x949-h5jv","origin_repo":null,"reviewed_at":"2022-11-08T23:22:04Z"}
 {"cve_id":"CVE-2026-35402","ghsa_id":"GHSA-x3cv-r3g3-fpg9","origin_repo":"neo4j-contrib/mcp-neo4j","reviewed_at":"2026-04-17T21:30:50Z"}
 {"cve_id":null,"ghsa_id":"GHSA-x3f4-45xf-rjm7","origin_repo":null,"reviewed_at":"2024-12-02T21:34:27Z"}
+{"cve_id":"CVE-2026-144386","ghsa_id":"GHSA-x3f4-g3q6-f985","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:43:14Z"}
 {"cve_id":null,"ghsa_id":"GHSA-x3f4-v83f-7wp2","origin_repo":"authorizerdev/authorizer","reviewed_at":"2026-04-06T17:59:27Z"}
 {"cve_id":"CVE-2026-6744","ghsa_id":"GHSA-x3f9-vcp2-hgcw","origin_repo":null,"reviewed_at":"2026-05-06T22:07:40Z"}
 {"cve_id":null,"ghsa_id":"GHSA-x3ff-w252-2g7j","origin_repo":"stablelib/stablelib","reviewed_at":"2026-04-01T22:13:35Z"}
@@ -37043,6 +37108,7 @@
 {"cve_id":"CVE-2026-79657","ghsa_id":"GHSA-x99w-6fgc-pmfw","origin_repo":"nltk/nltk","reviewed_at":"2026-09-08T16:42:57Z"}
 {"cve_id":"CVE-2026-40989","ghsa_id":"GHSA-x9c7-5h6g-hq8q","origin_repo":null,"reviewed_at":"2026-07-09T13:38:38Z"}
 {"cve_id":"CVE-2026-32030","ghsa_id":"GHSA-x9cf-3w63-rpq9","origin_repo":"openclaw/openclaw","reviewed_at":"2026-03-03T19:58:32Z"}
+{"cve_id":"CVE-2026-144341","ghsa_id":"GHSA-x9cq-qqfm-8972","origin_repo":"tox-dev/filelock","reviewed_at":"2026-12-04T22:51:01Z"}
 {"cve_id":"CVE-2026-54533","ghsa_id":"GHSA-x9f6-9rvm-mmrg","origin_repo":"vantage6/vantage6","reviewed_at":"2026-06-05T16:45:45Z"}
 {"cve_id":null,"ghsa_id":"GHSA-x9f9-r4m8-9xc2","origin_repo":"arcadedata/arcadedb","reviewed_at":"2026-07-16T20:15:36Z"}
 {"cve_id":null,"ghsa_id":"GHSA-x9ff-22gv-65f4","origin_repo":"labstack/echo","reviewed_at":"2026-10-23T20:49:11Z"}
@@ -37858,6 +37924,7 @@
 {"cve_id":"CVE-2024-21626","ghsa_id":"GHSA-xr7r-f8xq-vfvv","origin_repo":"opencontainers/runc","reviewed_at":"2024-01-31T22:44:08Z"}
 {"cve_id":"CVE-2026-24767","ghsa_id":"GHSA-xr7v-j379-34v9","origin_repo":"nocodb/nocodb","reviewed_at":"2026-01-28T21:41:18Z"}
 {"cve_id":"CVE-2026-6110","ghsa_id":"GHSA-xr7v-m9px-q4qj","origin_repo":null,"reviewed_at":"2026-04-14T20:04:08Z"}
+{"cve_id":"CVE-2026-144294","ghsa_id":"GHSA-xr87-hm5c-qpwp","origin_repo":"faye/websocket-driver-ruby","reviewed_at":"2026-12-04T22:05:10Z"}
 {"cve_id":"CVE-2023-31579","ghsa_id":"GHSA-xr8c-mq5x-5f56","origin_repo":null,"reviewed_at":"2023-11-03T19:23:51Z"}
 {"cve_id":"CVE-2019-1302","ghsa_id":"GHSA-xr8f-59pp-rxxh","origin_repo":null,"reviewed_at":"2022-07-07T23:10:41Z"}
 {"cve_id":"CVE-2026-41427","ghsa_id":"GHSA-xr8f-h2gw-9xh6","origin_repo":"better-auth/better-auth","reviewed_at":"2026-04-16T22:44:27Z"}

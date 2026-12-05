@@ -1124,6 +1124,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pandatix/go-cvss","path":"github.com/pandatix/go-cvss"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/patrickhener/goshs","path":"github.com/patrickhener/goshs"}
 {"checked_at":"2026-11-10T05:26:27Z","module":"github.com/pavel-v-chernykh/keystore-go","path":"github.com/pavel-v-chernykh/keystore-go"}
+{"checked_at":"2026-12-05T06:40:21Z","module":"github.com/pavlo-v-chernykh/keystore-go/v4","path":"github.com/pavlo-v-chernykh/keystore-go/v4"}
 {"checked_at":"2026-11-10T05:26:27Z","module":"github.com/pdfcpu/pdfcpu","path":"github.com/pdfcpu/pdfcpu"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pelletier/go-toml/v2","path":"github.com/pelletier/go-toml/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/perber/leafwiki"}
@@ -1173,6 +1174,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/quic-go/quic-go","path":"github.com/quic-go/quic-go/http3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/quic-go/webtransport-go","path":"github.com/quic-go/webtransport-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/rabbitmq/amqp091-go","path":"github.com/rabbitmq/amqp091-go"}
+{"checked_at":"2026-12-05T06:40:21Z","module":"github.com/rabbitmq/cluster-operator","path":"github.com/rabbitmq/cluster-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/rancher/backup-restore-operator","path":"github.com/rancher/backup-restore-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/rancher/fleet","path":"github.com/rancher/fleet"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/rancher/local-path-provisioner","path":"github.com/rancher/local-path-provisioner"}
@@ -1335,8 +1337,11 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/obi","path":"go.opentelemetry.io/obi"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel","path":"go.opentelemetry.io/otel/baggage"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/bridge/opentracing","path":"go.opentelemetry.io/otel/bridge/opentracing"}
+{"checked_at":"2026-12-05T06:40:21Z","module":"go.opentelemetry.io/otel/exporters/otlp/internal/retry","path":"go.opentelemetry.io/otel/exporters/otlp/internal/retry"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc","path":"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp","path":"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"}
+{"checked_at":"2026-12-05T06:40:21Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric","path":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric"}
+{"checked_at":"2026-12-05T06:40:21Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc","path":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp","path":"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlptrace","path":"go.opentelemetry.io/otel/exporters/otlp/otlptrace"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc","path":"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc"}
