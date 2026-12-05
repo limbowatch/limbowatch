@@ -4033,7 +4033,7 @@ Answered:
 - **Sources:** the runs and APIs named above; limbowatch/limbo-poc commits 0f3d602 and 6129258.
 
 ### F-254
-- **Date:** 2026-12-04 · **Status:** tentative (stored and deployed; the first cron run is 2026-12-05 06:17 UTC)
+- **Date:** 2026-12-04 · **Status:** confirmed by [F-255](#f-255) (the 12-05 cron run started)
 - **Question:** Is the cron's token now a Worker secret that `wrangler deploy` keeps ([F-252](#f-252))?
 - **Method:** The maintainer regenerated the fine-grained token `limbowatch-tracker-dispatch` on GitHub (which makes the old value stop working, including the plain-text copy in version 212a24b6) and ran `npx wrangler secret put TRACKER_DISPATCH_TOKEN` in `deploy/worker`. Then, with wrangler 4.162.0: `wrangler secret list` and `wrangler deployments list`; `scripts/cf_rules.py --zone limbo.watch --routes-only` with the maintainer token; `curl` of https://limbo.watch/ and `/feed/index.json`.
 - **Result:**
@@ -4044,6 +4044,17 @@ Answered:
 - **Caveats:** the token can't be tested without reading it, and the cron can't be started by hand, so it's unproven until the 12-05 run.
 - **Implication:** the 12-05 daily run should show as `tracker (daily)`, event `workflow_dispatch`, at about 06:17 UTC; if not, read the Worker's logs. Settle this entry then.
 - **Sources:** wrangler output (names and types only); GitHub Actions run 47301321673.
+
+### F-255
+- **Date:** 2026-12-05 · **Status:** confirmed (direct observation)
+- **Question:** Does the Worker's cron start the daily tracker run with the token stored as a secret ([F-254](#f-254))?
+- **Method:** `gh run list --workflow tracker.yml` and `gh run view 47488133603 --json jobs` at 06:53 UTC; `gh run list --workflow site`; `https://limbo.watch/feed/index.json`.
+- **Result:**
+  - **The cron started it:** run 47488133603, `tracker (daily)`, event `workflow_dispatch`, created 06:17:17 UTC; `gate` and `track` succeeded at 06:41:44, the report was written and posted to the issue. The site workflow followed at 06:41:47 and the feed's `generated_at` is 06:42:20 UTC.
+  - GitHub's scheduled run for 12-05 hadn't arrived by 06:53; on 12-04 it came at 14:59 (run 47359819652), 8¾ hours late, and was the day's daily run because the cron started nothing ([F-252](#f-252)).
+- **Caveats:** one day. The gate's skip of the 12-05 scheduled run isn't observed yet; it worked on 12-03 (F-252).
+- **Implication:** the cron works again; the daily feed is built about 25 minutes after 06:17 UTC instead of whenever GitHub's schedule runs.
+- **Sources:** GitHub Actions runs 47488133603 and 47359819652; https://limbo.watch/feed/index.json.
 
 ## Archive
 
