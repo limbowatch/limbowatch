@@ -664,6 +664,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/mcp-gateway","path":"github.com/docker/mcp-gateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/model-runner","path":"github.com/docker/model-runner"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/donknap/dpanel","path":"github.com/donknap/dpanel"}
+{"checked_at":"2026-12-06T06:32:37Z","module":"github.com/dop251/goja","path":"github.com/dop251/goja"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/dragonflyoss/Dragonfly2","path":"github.com/dragonflyoss/Dragonfly2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/dragonflyoss/dragonfly","path":"github.com/dragonflyoss/dragonfly"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/drakkan/sftpgo/v2","path":"github.com/drakkan/sftpgo/v2"}
@@ -1103,6 +1104,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openmeterio/openmeter","path":"github.com/openmeterio/openmeter"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openrundev/openrun","path":"github.com/openrundev/openrun"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/openshift-pipelines/pipelines-as-code","path":"github.com/openshift-pipelines/pipelines-as-code"}
+{"checked_at":"2026-12-06T06:32:37Z","module":"github.com/opentofu/opentofu","path":"github.com/opentofu/opentofu"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/oras-project/oras","path":"github.com/oras-project/oras"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/oras-project/oras-go","path":"github.com/oras-project/oras-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/oras-project/oras-go/v3","path":"github.com/oras-project/oras-go/v3"}
