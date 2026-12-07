@@ -1286,6 +1286,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/velero-io/velero","path":"github.com/velero-io/velero"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/versity/versitygw","path":"github.com/versity/versitygw"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/vitessio/vitess","path":"github.com/vitessio/vitess"}
+{"checked_at":"2026-12-07T06:36:49Z","module":"github.com/vjeantet/ldapserver","path":"github.com/vjeantet/ldapserver"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/vmware-tanzu/velero","path":"github.com/vmware-tanzu/velero"}
 {"checked_at":"2026-11-10T06:47:48Z","module":"github.com/vmware/terraform-provider-vmc","path":"github.com/vmware/terraform-provider-vmc"}
 {"checked_at":"2026-11-10T06:47:48Z","module":"github.com/vmware/terraform-provider-vsphere","path":"github.com/vmware/terraform-provider-vsphere"}
