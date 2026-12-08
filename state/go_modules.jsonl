@@ -983,6 +983,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lf-edge/eve/pkg/pillar","path":"github.com/lf-edge/eve/pkg/pillar/evetpm"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lf-edge/eve","path":"github.com/lf-edge/eve/pkg/vault"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lf-edge/eve","path":"github.com/lf-edge/eve/pkg/vtpm"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"github.com/libp2p/go-libp2p","path":"github.com/libp2p/go-libp2p"}
 {"checked_at":"2026-11-10T04:06:59Z","module":"github.com/libp2p/go-libp2p-pubsub","path":"github.com/libp2p/go-libp2p-pubsub"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lima-vm/lima/v2","path":"github.com/lima-vm/lima/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lin-snow/Ech0","path":"github.com/lin-snow/Ech0"}
@@ -1334,8 +1335,12 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/collector/config/configtls","path":"go.opentelemetry.io/collector/config/configtls"}
 {"checked_at":"2026-11-13T15:18:46Z","module":"go.opentelemetry.io/collector/exporter/exporterhelper","path":"go.opentelemetry.io/collector/exporter/exporterhelper"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/contrib/instrumentation/github.com/astaxie/beego/otelbeego","path":"go.opentelemetry.io/contrib/instrumentation/github.com/astaxie/beego/otelbeego"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"go.opentelemetry.io/contrib/instrumentation/github.com/gorilla/mux/otelmux","path":"go.opentelemetry.io/contrib/instrumentation/github.com/gorilla/mux/otelmux"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc","path":"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace","path":"go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp","path":"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"go.opentelemetry.io/contrib/samplers/jaegerremote","path":"go.opentelemetry.io/contrib/samplers/jaegerremote"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"go.opentelemetry.io/contrib/zpages","path":"go.opentelemetry.io/contrib/zpages"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/ebpf-profiler","path":"go.opentelemetry.io/ebpf-profiler"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/obi","path":"go.opentelemetry.io/obi"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/otel","path":"go.opentelemetry.io/otel/baggage"}
@@ -1371,6 +1376,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.woodpecker-ci.org/woodpecker/v2","path":"go.woodpecker-ci.org/woodpecker/v2"}
 {"checked_at":"2026-11-11T12:03:36Z","module":"go.woodpecker-ci.org/woodpecker/v3","path":"go.woodpecker-ci.org/woodpecker/v3"}
 {"checked_at":"2026-11-25T17:41:20Z","module":"goa.design/goa/v3","path":"goa.design/goa/v3"}
+{"checked_at":"2026-12-08T06:51:33Z","module":null,"path":"gocloud.dev"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"gogs.io/gogs","path":"gogs.io/gogs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"golang.org/x/crypto","path":"golang.org/x/crypto"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"golang.org/x/oauth2","path":"golang.org/x/oauth2/jws"}
@@ -1378,6 +1384,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"gopkg.in/go-jose/go-jose.v2","path":"gopkg.in/go-jose/go-jose.v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"goshs.de/goshs/v2","path":"goshs.de/goshs/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"helm.sh/helm/v3","path":"helm.sh/helm/v3"}
+{"checked_at":"2026-12-08T06:51:33Z","module":"helm.sh/helm/v4","path":"helm.sh/helm/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"istio.io/istio","path":"istio.io/istio"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"jwt.go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"knative.dev/pkg","path":"knative.dev/pkg"}
