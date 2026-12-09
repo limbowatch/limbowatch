@@ -4136,6 +4136,18 @@ Answered:
 - **Implication:** the plugin reads stdin only when its first argument is empty or an option (other than `--version` and `--help`), defaults to `--fail-on none` like Trivy's `--exit-code 0`, and refuses Trivy's own JSON format with a message, since limbowatch reads only CycloneDX and SPDX.
 - **Sources:** aquasecurity/trivy v0.77.0 (tag commit 4443afa); raw output in the session scratchpad.
 
+### F-261
+- **Date:** 2026-12-09 · **Status:** confirmed (direct observation)
+- **Question:** What does listing a plugin in Trivy's plugin index take, and how quickly are submissions handled?
+- **Method:** read aquasecurity/trivy-plugin-index (README, `.github/workflows/test.yaml`, `cmd/crawler/main.go`, `plugins/`) and its 8 most recent pull requests through the GitHub API; ran `go run cmd/crawler/main.go site/data/index.yaml` on a shallow clone with `plugins/limbowatch.yaml` added.
+- **Result:**
+  - An entry is two lines, `name` and `repository`. The crawler fetches the repository with go-getter and reads `plugin.yaml` at its root, so a plugin in a subdirectory of a bigger repository needs its own repository (published as `limbowatch/trivy-plugin-limbowatch`, split from `integrations/trivy`, signed tag `v0.1.0-alpha.23`).
+  - The crawler accepted the entry: `limbowatch 0.1.0-alpha.23`, `output: true`.
+  - 12 plugins are listed. Of the 8 latest pull requests, 3 were merged (2025-04-25 to 2026-04-29, two of them for Aqua's own or a well-known tool) and 5 are open without a merge, so a listing can take months or not happen. The README says admission is decided case by case.
+- **Caveats:** 8 pull requests is a small sample.
+- **Implication:** until a listing, the install command is `trivy plugin install github.com/limbowatch/trivy-plugin-limbowatch`; it works the same.
+- **Sources:** github.com/aquasecurity/trivy-plugin-index at its default branch on 2026-12-09.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
