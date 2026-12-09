@@ -4084,6 +4084,25 @@ Answered:
   - Running Trivy (in limbo-poc, the comparison or research) means downloading a database with GitLab-derived C/C++ records. That is the user's decision under the SPEC's rule; until decided, don't run it.
 - **Sources:** https://github.com/aquasecurity/trivy-db, https://github.com/aquasecurity/vuln-list-update, https://github.com/aquasecurity/trivy (docs/guide/scanner/vulnerability.md).
 
+### F-258
+- **Date:** 2026-12-08 · **Status:** confirmed (direct observation)
+- **Question:** What does Trivy report on limbo-poc, run without any GitLab data ([F-257](#f-257))? Part of Q4.
+- **Method:**
+  - Built from source: trivy v0.77.0 (tag commit 4443afa, GitHub-verified signature, on main) and trivy-db f83392a.
+  - Own database: `trivy-db build --only-update ghsa,ruby-advisory-db,php-security-advisories,nodejs-security-wg,govulndb` from shallow clones of github/advisory-database (sparse, `advisories/github-reviewed` only, 38,399 records, 11c80c63b2), rubysec/ruby-advisory-db 22ff3ac, FriendsOfPHP/security-advisories efc1077, nodejs/security-wg 6828278 and golang/vulndb 99ef985. aquasecurity/vuln-list (which holds the GitLab copy) and Trivy's published database were never downloaded. The result lacks only OS, C/C++ (GitLab), Julia, Kubernetes and Aqua's one record, none of which limbo-poc uses.
+  - `trivy fs --skip-db-update --skip-java-db-update --offline-scan --scanners vuln` on limbo-poc 6129258; compared with proof run of 2026-12-08 18:37 UTC.
+- **Result:**
+  - **The six advisories in limbo:** Trivy reports rubyntlm's GHSA-cx24-f932-rr55 (source ruby-advisory-db) and none of the other five (typebox, nats-server's GHSA-38x3-76xf-cq45, go-openapi/spec, go-toml, scapy), as F-257 predicted; the same as bundler-audit.
+  - **mustache** (reviewed, F-229): reported as CVE-2026-130001 via ruby-advisory-db.
+  - **Controls:** all five reported: jackson-databind 50, rack 43, golang.org/x/net 23, lodash 4, requests 3.
+  - **trivy-db takes `golang.org/x/*` and the standard library only from golang/vulndb** and drops GitHub's records for them (`ghsa.go`, trivy-db#675). A first build without govulndb reported nothing on x/net.
+  - **nats-server v2.12.6 now has 7 reviewed advisories** (GHSA-r72h-j7qq-v6qg and 6 more, reviewed 2026-11-20 to 12-01, fixed in 2.12.8 to 2.14.3). Trivy and OSV-Scanner (7 rows in the proof run) both report them, so they now point users to an upgrade that also clears GHSA-38x3-76xf-cq45 (fixed 2.12.7). Limbowatch's output lists many more nats advisories in limbo.
+- **Caveats:** a database built by us, not Aqua's published one; one repository; Trivy built without release ldflags (`Version: dev`).
+- **Implication:**
+  - Q4 for Trivy: for language packages it sees advisories in limbo only through ruby-advisory-db, FriendsOfPHP and nodejs/security-wg, like bundler-audit. Adding it to limbo-poc would show the same as bundler-audit, and needs Aqua's database (with GitLab-derived C/C++ records) or this local build.
+  - limbo-poc README's "At these versions, neither GitHub's reviewed database nor OSV has any other advisory, so no scanner points people to the fix by another route" is now false for nats-server. Its advisory is still unseen by every other tool, but the package no longer looks clean in them.
+- **Sources:** the commits named above; limbowatch/limbo-poc proof run of 2026-12-08 18:37 UTC; GitHub REST API (`advisories/<id>`). Raw output in the session scratchpad.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
