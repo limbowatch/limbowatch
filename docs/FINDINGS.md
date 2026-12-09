@@ -4122,6 +4122,20 @@ Answered:
   - For Trivy itself to report them, its database would need a limbo source upstream in trivy-db: Aqua's decision, and a question of whether they want advisories GitHub hasn't reviewed.
 - **Sources:** aquasecurity/trivy v0.77.0 (tag commit 4443afa); raw output in the session scratchpad.
 
+### F-260
+- **Date:** 2026-12-09 · **Status:** confirmed (direct observation, Trivy source)
+- **Question:** How does Trivy v0.77.0 install and run an output plugin, in the ways the Limbowatch plugin ([F-259](#f-259)) depends on?
+- **Method:** `integrations/trivy` installed from a `.tar.gz` into an isolated `XDG_DATA_HOME`, run by the local Trivy build on limbo-poc 6129258 in each mode; `pkg/plugin/plugin.go`, `pkg/plugin/manager.go` and `pkg/flag/options.go` read.
+- **Result:**
+  - **Install:** `trivy plugin install` downloads with go-getter (a URL, archive, `github.com/org/repo`, or a subdirectory with `//`), reads `plugin.yaml` and copies the platform's `uri` into `$XDG_DATA_HOME/.trivy/plugins/<name>`. The manifest's `version` is shown as given; the index needs `name`, `version`, `repository`, `maintainer`, `summary`, `description` and `platforms`.
+  - **Output mode:** Trivy pipes the report to the plugin's stdin and gives it its own stdout and stderr and the full environment. It passes only the `--output-plugin-arg` words as arguments and sets nothing that says which mode it's in, so a plugin tells the modes apart by its first argument.
+  - **Exit codes:** a non-zero exit from an output plugin becomes `FATAL … plugin error: exit status N` and Trivy exits 1, whatever N. A subcommand plugin's exit code is passed on.
+  - **Trivy's own report is not printed** in output mode: `--output` takes one destination. `trivy convert` turns one saved JSON report into a table and into the plugin's input.
+  - **Results on limbo-poc:** CycloneDX and SPDX JSON both give 13 dependencies and the six advisories in limbo, the same as `limbowatch scan --sbom`; with limbowatch-cli not on PATH the plugin ran 0.1.0a23 from PyPI through `uvx`.
+- **Caveats:** one Trivy version, built from source; output mode is experimental in Trivy.
+- **Implication:** the plugin reads stdin only when its first argument is empty or an option (other than `--version` and `--help`), defaults to `--fail-on none` like Trivy's `--exit-code 0`, and refuses Trivy's own JSON format with a message, since limbowatch reads only CycloneDX and SPDX.
+- **Sources:** aquasecurity/trivy v0.77.0 (tag commit 4443afa); raw output in the session scratchpad.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

@@ -4,7 +4,8 @@
 
 It runs on any host, in any CI that has Python 3.12:
 - a GitLab CI/CD component ([integrations/gitlab](../integrations/gitlab/));
-- an Actions composite action for Gitea, Forgejo and GitHub ([integrations/action](../integrations/action/)).
+- an Actions composite action for Gitea, Forgejo and GitHub ([integrations/action](../integrations/action/));
+- a Trivy plugin, which checks the packages in Trivy's report ([integrations/trivy](../integrations/trivy/)).
 
 It can keep one issue per finding up to date in GitLab, Gitea/Forgejo or GitHub.
 

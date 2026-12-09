@@ -1,0 +1,23 @@
+name: limbowatch
+version: 0.1.0-alpha.23
+repository: github.com/limbowatch/limbowatch
+maintainer: limbowatch
+output: true
+summary: Find packages affected by advisories in limbo, which Trivy's database doesn't have yet
+description: |-
+  Checks the packages in a Trivy report against the limbo feed (https://limbo.watch): security advisories their
+  maintainers published on GitHub, with a fix released, that GitHub hasn't reviewed yet, so they aren't in GitHub's
+  Advisory Database or OSV, and Trivy and most scanners can't report them.
+  Usage:
+    trivy fs --format cyclonedx --output plugin=limbowatch [--output-plugin-arg "--fail-on high"] .
+    trivy limbowatch scan .
+  Needs limbowatch-cli on PATH, or uv or pipx to run it. Linux and macOS.
+platforms:
+  - selector:
+      os: linux
+    uri: ./limbowatch.sh
+    bin: ./limbowatch.sh
+  - selector:
+      os: darwin
+    uri: ./limbowatch.sh
+    bin: ./limbowatch.sh

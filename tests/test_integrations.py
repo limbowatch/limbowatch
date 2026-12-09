@@ -681,3 +681,84 @@ def test_sealed_templates_scan_step_passes_on_only_what_the_image_may(tmp_path: 
     assert sorted(p.name for p in (tmp_path / "report").iterdir()) == ["report.json"]
     steps = yaml.safe_load(template.read_text())["jobs"]["scan"]["steps"]
     assert "cat report/report.md" in str(steps) and "out/" not in str(steps[steps.index(step) + 1 :])
+
+
+TRIVY_PLUGIN = ROOT / "integrations/trivy"
+
+
+def test_trivy_plugin_manifest_and_pins_follow_the_release() -> None:
+    """plugin.yaml has what the Trivy plugin index requires, and the plugin runs this release's limbowatch-cli."""
+    from limbowatch import __version__
+
+    manifest = yaml.safe_load((TRIVY_PLUGIN / "plugin.yaml").read_text())
+    for key in ("name", "version", "repository", "maintainer", "summary", "description", "platforms"):
+        assert manifest.get(key), key
+    assert manifest["name"] == "limbowatch" and manifest["output"] is True
+    base, _, pre = __version__.partition("a")
+    assert manifest["version"] == (f"{base}-alpha.{pre}" if pre else base)  # semver, as the GitLab component's
+    assert {p["selector"]["os"] for p in manifest["platforms"]} == {"linux", "darwin"}
+    for p in manifest["platforms"]:
+        assert p["uri"] == p["bin"] == "./limbowatch.sh"
+    script = (TRIVY_PLUGIN / "limbowatch.sh").read_text()
+    assert f"\nVERSION={__version__}\n" in script
+    readme = (TRIVY_PLUGIN / "README.md").read_text()
+    assert f"Release {__version__}." in readme and f"limbowatch-cli=={__version__}" in readme
+
+
+def _run_trivy_plugin(
+    tmp_path: Path, args: list[str], stdin: str | None, stub_rc: int = 0
+) -> tuple[int, list[str], str]:
+    """The plugin with a stub limbowatch that records its arguments and the SBOM it was given."""
+    stub = tmp_path / "limbowatch"
+    log = tmp_path / "args"
+    stub.write_text(
+        '#!/bin/sh\nprintf "%s\\n" "$@" > "$LOG"\n'
+        'prev=; for a in "$@"; do [ "$prev" = --sbom ] && cp "$a" "$LOG.sbom"; prev=$a; done\nexit "${RC:-0}"\n'
+    )
+    stub.chmod(0o755)
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "LIMBOWATCH_BIN": str(stub),
+        "LOG": str(log),
+        "TMPDIR": str(tmp_path),
+        "RC": str(stub_rc),
+    }
+    proc = subprocess.run(
+        ["sh", str(TRIVY_PLUGIN / "limbowatch.sh"), *args],
+        input=stdin,
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+        stdin=None if stdin is not None else subprocess.DEVNULL,
+    )
+    return proc.returncode, log.read_text().splitlines() if log.exists() else [], proc.stderr
+
+
+def test_trivy_plugin_output_mode_scans_the_report_and_only_reports_by_default(tmp_path: Path) -> None:
+    bom = '{\n  "bomFormat": "CycloneDX",\n  "components": []\n}\n'
+    rc, args, _ = _run_trivy_plugin(tmp_path, [], bom)
+    assert rc == 0 and args[0] == "scan" and "--fail-on=none" in args
+    sbom = args[args.index("--sbom") + 1]
+    assert (tmp_path / "args.sbom").read_text() == bom
+    assert not Path(sbom).exists() and not list(tmp_path.glob("trivy-limbowatch.*"))  # the temporary copy is gone
+    rc, args, _ = _run_trivy_plugin(tmp_path, ["--fail-on", "high", "-o", "sarif=x.sarif"], '{"spdxVersion": "2.3"}')
+    assert rc == 0 and "--fail-on=none" not in args and args[-4:] == ["--fail-on", "high", "-o", "sarif=x.sarif"]
+
+
+def test_trivy_plugin_refuses_other_reports_and_passes_commands_through(tmp_path: Path) -> None:
+    rc, args, err = _run_trivy_plugin(tmp_path, [], '{"SchemaVersion": 2, "Results": []}')  # Trivy's own JSON
+    assert rc == 2 and not args and "--format cyclonedx" in err
+    rc, args, err = _run_trivy_plugin(tmp_path, [], "")
+    assert rc == 2 and not args and "no report" in err
+    rc, args, _ = _run_trivy_plugin(tmp_path, ["scan", ".", "--fail-on", "high"], None)
+    assert rc == 0 and args == ["scan", ".", "--fail-on", "high"]
+    rc, args, _ = _run_trivy_plugin(tmp_path, ["--version"], None)  # never waits for a report on stdin
+    assert rc == 0 and args == ["--version"]
+
+
+def test_trivy_plugin_passes_on_the_scan_exit_code(tmp_path: Path) -> None:
+    """Trivy turns a non-zero exit into "plugin error: exit status N" and exits 1 (README)."""
+    bom = '{"bomFormat": "CycloneDX"}'
+    assert _run_trivy_plugin(tmp_path, ["--fail-on", "high"], bom, stub_rc=1)[0] == 1
+    assert _run_trivy_plugin(tmp_path, ["scan", "."], None, stub_rc=2)[0] == 2

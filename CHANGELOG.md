@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org). The PyPI packages `limbowatch` and `limbowatch-cli`, the GitLab CI/CD component and the Actions action share one version number.
 
+## Unreleased
+
+- **Trivy plugin** ([integrations/trivy](integrations/trivy/), F-259, F-260): `trivy fs --format cyclonedx --output plugin=limbowatch .` checks the packages in Trivy's report against the limbo feed. Trivy's database takes GitHub's reviewed advisories, so it doesn't report advisories in limbo; on limbo-poc it reports one of the six, the plugin all six. It only reports unless `--fail-on` is passed, and `trivy limbowatch <command>` runs any limbowatch command. Install: `trivy plugin install github.com/limbowatch/limbowatch//integrations/trivy`.
+
 ## 0.1.0a23 (2026-12-03)
 
 Still an **alpha**. On PyPI it's `0.1.0a23`; the GitHub tag and the action's ref are `v0.1.0a23`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a23`; the GitLab CI/CD component is `0.1.0-alpha.23`. Scans now check what CI files and Dockerfiles pull in, not only lockfiles, and read advisories whose ranges are written as commits. One breaking change: install commands in CI files are read by default.
