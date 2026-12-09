@@ -1,6 +1,6 @@
 name: limbowatch
 version: 0.1.0-alpha.23
-repository: github.com/limbowatch/limbowatch
+repository: github.com/limbowatch/trivy-plugin-limbowatch
 maintainer: limbowatch
 output: true
 summary: Find packages affected by advisories in limbo, which Trivy's database doesn't have yet

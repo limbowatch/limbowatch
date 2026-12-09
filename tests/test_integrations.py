@@ -703,6 +703,9 @@ def test_trivy_plugin_manifest_and_pins_follow_the_release() -> None:
     assert f"\nVERSION={__version__}\n" in script
     readme = (TRIVY_PLUGIN / "README.md").read_text()
     assert f"Release {__version__}." in readme and f"limbowatch-cli=={__version__}" in readme
+    # published on its own as limbowatch/trivy-plugin-limbowatch (the index reads plugin.yaml at a repository's root)
+    assert manifest["repository"] == "github.com/limbowatch/trivy-plugin-limbowatch"
+    assert f"trivy plugin install {manifest['repository']}" in readme and "](../" not in readme
 
 
 def _run_trivy_plugin(

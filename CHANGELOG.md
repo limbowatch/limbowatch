@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org). The PyPI packages `li
 
 ## Unreleased
 
-- **Trivy plugin** ([integrations/trivy](integrations/trivy/), F-259, F-260): `trivy fs --format cyclonedx --output plugin=limbowatch .` checks the packages in Trivy's report against the limbo feed. Trivy's database takes GitHub's reviewed advisories, so it doesn't report advisories in limbo; on limbo-poc it reports one of the six, the plugin all six. It only reports unless `--fail-on` is passed, and `trivy limbowatch <command>` runs any limbowatch command. Install: `trivy plugin install github.com/limbowatch/limbowatch//integrations/trivy`.
+- **Trivy plugin** ([integrations/trivy](integrations/trivy/), F-259, F-260): `trivy fs --format cyclonedx --output plugin=limbowatch .` checks the packages in Trivy's report against the limbo feed. Trivy's database takes GitHub's reviewed advisories, so it doesn't report advisories in limbo; on limbo-poc it reports one of the six, the plugin all six. It only reports unless `--fail-on` is passed, and `trivy limbowatch <command>` runs any limbowatch command. Install: `trivy plugin install github.com/limbowatch/trivy-plugin-limbowatch`.
 
 ## 0.1.0a23 (2026-12-03)
 
