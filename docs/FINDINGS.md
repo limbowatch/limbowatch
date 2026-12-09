@@ -4056,6 +4056,19 @@ Answered:
 - **Implication:** the cron works again; the daily feed is built about 25 minutes after 06:17 UTC instead of whenever GitHub's schedule runs.
 - **Sources:** GitHub Actions runs 47488133603 and 47359819652; https://limbo.watch/feed/index.json.
 
+### F-256
+- **Date:** 2026-12-08 · **Status:** confirmed (direct observation)
+- **Question:** Are any of Trivy's advisories in limbo, and how long did its past ones wait for review? (aquasecurity/trivy is in `tracker/seeds/advisory-db-reports.txt`.)
+- **Method:** `gh api repos/aquasecurity/{trivy,trivy-db,trivy-action}/security-advisories?state=published`; for each GHSA, `gh api advisories/<id>` (`github_reviewed_at`) and OSV `GET /v1/vulns/<id>`; `https://limbo.watch/feed/all.zip` (generated 2026-12-08 18:43 UTC); github/advisory-database#7214.
+- **Result:**
+  - **None in limbo:** 5 published in aquasecurity/trivy, 1 in trivy-action, 0 in trivy-db; all 6 reviewed and in OSV, none in the feed.
+  - **Time in limbo** (repository `published_at` to `github_reviewed_at`):
+    - GHSA-69fq-xp46-6x23 (critical, the March 2026 supply-chain compromise of trivy, trivy-action and setup-trivy; CVE-2026-33634): 3.1 days, published Saturday 2026-03-21 15:51, reviewed Tuesday 03-24 17:53 UTC. The reporter of advisory-database#7214 asked why it was missing; GitHub answered with that timeline. This is why the repo is in the seed.
+    - GHSA-mcj4-mphf-j9ff (high): 71.3 days. GHSA-8rc5-4fr6-64pw (medium): 49.2. GHSA-q3fv-x8vg-qqm4 (medium): 40.5. GHSA-9p44-j4g5-cfx5 (trivy-action, medium): 0.4. GHSA-xcq4-m2r3-cmrj (2024): same day.
+- **Caveats:** OSV's `published` equals GitHub's review time for these, so it doesn't show when OSV imported them; the limbo time is measured to GitHub's review. Six advisories.
+- **Implication:** even a widely reported critical compromise of a security scanner waited 3 days, over a weekend, before scanners reading GitHub's database or OSV could see it; Trivy's ordinary high advisory waited 71. Nothing to do now: the tracker watches the repo.
+- **Sources:** GitHub REST API (repository and global advisories); OSV API; https://github.com/github/advisory-database/issues/7214.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
