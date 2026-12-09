@@ -4103,6 +4103,25 @@ Answered:
   - limbo-poc README's "At these versions, neither GitHub's reviewed database nor OSV has any other advisory, so no scanner points people to the fix by another route" is now false for nats-server. Its advisory is still unseen by every other tool, but the package no longer looks clean in them.
 - **Sources:** the commits named above; limbowatch/limbo-poc proof run of 2026-12-08 18:37 UTC; GitHub REST API (`advisories/<id>`). Raw output in the session scratchpad.
 
+### F-259
+- **Date:** 2026-12-09 · **Status:** confirmed (Trivy source and docs; direct observation for the SBOM path)
+- **Question:** Can Limbowatch plug into Trivy, and can Trivy report advisories in limbo through it?
+- **Method:**
+  - Read Trivy v0.77.0's plugin and module code and docs (`pkg/plugin`, `pkg/module`, `docs/guide/plugin/user-guide.md`, `docs/guide/advanced/modules.md`).
+  - `trivy fs --format cyclonedx` (local build and database of [F-258](#f-258)) on limbo-poc 6129258, then `limbowatch scan --sbom` (0.1.0a23 from the repo, limbo feed of 2026-12-09 06:41 UTC) on that SBOM.
+- **Result:**
+  - **Trivy has three extension points:**
+    - **Plugins** are executables installed with `trivy plugin install` (from a URL or the plugin index) and run as `trivy <name>`.
+    - **Output plugins** (experimental) receive a built-in scan's report on stdin: `trivy fs --format cyclonedx --output plugin=<name> [--output-plugin-arg …]`. They run with the user's permissions, network included.
+    - **Modules** (experimental) are WebAssembly. A `PostScanner` can insert, update or delete vulnerabilities in Trivy's own results. But the sandbox has no network, and an `Analyzer` reads only files in the scanned target, so a module could only carry a feed built into it, out of date the day after release.
+  - **Trivy reads one vulnerability database.** `--db-repository` takes fallbacks, not extra sources, so a database with the feed added would replace Aqua's, and building a full one needs the GitLab-derived data (F-257).
+  - **Trivy's SBOM is enough for Limbowatch:** 19 components, 13 dependencies scanned (one root without a version, two checked by name only). It found all six of limbo-poc's advisories in limbo (95 advisories in limbo on 6 packages in all) and, correctly, not mustache's reviewed one. No OSV-Scanner needed with `--sbom`.
+- **Caveats:** one repository; output plugins and modules are marked experimental and may change without notice.
+- **Implication:**
+  - An output plugin is a thin wrapper: read the CycloneDX from stdin, run `limbowatch scan --sbom`. Trivy's own table still won't list limbo advisories; the plugin's output does, or a merged report it writes.
+  - For Trivy itself to report them, its database would need a limbo source upstream in trivy-db: Aqua's decision, and a question of whether they want advisories GitHub hasn't reviewed.
+- **Sources:** aquasecurity/trivy v0.77.0 (tag commit 4443afa); raw output in the session scratchpad.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
