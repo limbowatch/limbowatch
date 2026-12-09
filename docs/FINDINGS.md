@@ -4096,7 +4096,7 @@ Answered:
   - **mustache** (reviewed, F-229): reported as CVE-2026-130001 via ruby-advisory-db.
   - **Controls:** all five reported: jackson-databind 50, rack 43, golang.org/x/net 23, lodash 4, requests 3.
   - **trivy-db takes `golang.org/x/*` and the standard library only from golang/vulndb** and drops GitHub's records for them (`ghsa.go`, trivy-db#675). A first build without govulndb reported nothing on x/net.
-  - **nats-server v2.12.6 now has 7 reviewed advisories** (GHSA-r72h-j7qq-v6qg and 6 more, reviewed 2026-11-20 to 12-01, fixed in 2.12.8 to 2.14.3). Trivy and OSV-Scanner (7 rows in the proof run) both report them, so they now point users to an upgrade that also clears GHSA-38x3-76xf-cq45 (fixed 2.12.7). Limbowatch's output lists many more nats advisories in limbo.
+  - **nats-server v2.12.6 now has 7 reviewed advisories** (GHSA-r72h-j7qq-v6qg and 6 more, reviewed 2026-11-19 to 12-01, fixed on the 2.12 line in 2.12.8 to 2.12.12). Trivy and OSV-Scanner (7 rows in the proof run) both report them, so they now point users to an upgrade that also clears GHSA-38x3-76xf-cq45 (fixed 2.12.7). Limbowatch's output lists many more nats advisories in limbo.
 - **Caveats:** a database built by us, not Aqua's published one; one repository; Trivy built without release ldflags (`Version: dev`).
 - **Implication:**
   - Q4 for Trivy: for language packages it sees advisories in limbo only through ruby-advisory-db, FriendsOfPHP and nodejs/security-wg, like bundler-audit. Adding it to limbo-poc would show the same as bundler-audit, and needs Aqua's database (with GitLab-derived C/C++ records) or this local build.
