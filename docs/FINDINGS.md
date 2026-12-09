@@ -143,6 +143,7 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
+- Q38. Should an advisory count as a duplicate only when its reviewed twin covers the same package? Today a shared CVE is enough, so advisories for forks, sub-crates and bundling packages are left out of the feed although nothing reports them; GitHub reviews some of them separately ([F-262](#f-262)).
 
 Answered:
 
@@ -4147,6 +4148,29 @@ Answered:
 - **Caveats:** 8 pull requests is a small sample.
 - **Implication:** until a listing, the install command is `trivy plugin install github.com/limbowatch/trivy-plugin-limbowatch`; it works the same.
 - **Sources:** github.com/aquasecurity/trivy-plugin-index at its default branch on 2026-12-09.
+
+### F-262
+- **Date:** 2026-12-09 · **Status:** confirmed (direct observation); the split of the duplicates by package name is approximate
+- **Question:** Do the findings of 2026-12-03 to 12-09 (F-240 to F-261) still hold against primary sources, is the live feed sound, and does the feed miss advisories it should carry?
+- **Method:**
+  - `gh run list --workflow tracker.yml` and the jobs of each run, 12-03 to 12-09; `https://limbo.watch/feed/index.json` and `all.zip` at 10:23 UTC (generated 06:41 UTC, run 48242544793).
+  - `uv run --with jsonschema python scripts/audit.py` at 10:23 UTC, seed 20261209.
+  - Rechecked with `gh api advisories/<id>`, `gh api repos/<repo>/security-advisories`, OSV `GET /v1/vulns/<id>` and `POST /v1/query`: rack (F-253), Trivy's six advisories (F-256), limbo-poc's six pins and the nats-server v2.12.6 advisories (F-258), trivy-db `glad.go` and `ghsa.go` at f83392a (F-257), limbowatch/trivy-plugin-limbowatch and aquasecurity/trivy-plugin-index's pull requests (F-261), the repos of the advisory-db-reports seed in the feed (F-245).
+  - Every advisory the state classes as a duplicate (`tracker-data` a24600c, the newest facts row per advisory): the packages of its reviewed twin from `gh api advisories/<twin>`, then OSV `POST /v1/query` on the duplicate's own package for a record carrying the shared CVE.
+- **Result:**
+  - **The findings hold.** Every date, count and ID rechecked matches: rack's reviews (13 days in limbo), Trivy's six limbo times (3.1, 71.3, 49.2, 40.5, 0.4 and 0.6 days), nats-server's seven reviewed advisories and their fixes (2.12.8 to 2.12.12, 2.12.7 for GHSA-38x3-76xf-cq45), trivy-db building only Conan from GitLab data and only `github-reviewed` from GitHub, 12 plugins in the index and 3 of the 8 pull requests before ours merged. limbo-poc's six pins are still 404 in GitHub's database and OSV, and its README already says what F-258 found about nats-server.
+  - **F-255's open caveat is settled:** the Worker's cron started the daily run at 06:17 UTC every day from 12-05 to 12-09, and GitHub's late scheduled runs (12-05 to 12-08, 15:44 to 19:51 UTC) each had `gate` pass and `track` skipped.
+  - **Not recorded before:** the index entry was proposed as aquasecurity/trivy-plugin-index#25 (opened 2026-12-09 09:07 UTC; CLA signed, no review yet).
+  - **The audit passes every check:** 520 verdicts sampled live, 0 wrong; 216 reviews in 7 days, 0 missing; 19 metrics, 0 differ; 32,468 feed records, 0 invalid, index matches; 19,642 ranges, 0 disagree; 2,682 GIT entries rebuilt from tags, 0 differ; 0.1.0a1 and 0.1.0a23 read all records; proof 33 high or critical of 94; popular 412 of 1,086, all still unreviewed and not in OSV.
+  - **The advisory-db-reports repos are in the feed** (e.g. django-helpdesk 19, tumf/mcp-shell-server 19, lawebcapsule/d9 10). GitHub reviewed 17 of d9's advisories on 2026-12-08, after github/advisory-database#10746 had asked about them since October.
+  - **The duplicate rule hides advisories no scanner reports.** An advisory is a duplicate when a reviewed GHSA shares its CVE, whatever package that GHSA covers (`tracker.py`, `classify.status`). 236 advisories are duplicates; 96 are in ecosystems GitHub doesn't review and 24 name no package. **64 name packages, in ecosystems GitHub reviews, that the twin doesn't cover, and OSV has no record with the CVE for any of them.** About 14 of the 64 are misspellings of the twin's package (`harbor` for `github.com/goharbor/harbor`, trailing spaces, free text). The other 50 or so are real packages:
+    - forks: 8 of lawebcapsule/d9's (`@wbce-d9/api`, a fork of Directus, whose twins cover `directus`; OSV has nothing for `@wbce-d9/api@12.7.1`), knplabs/knp-snappy, youtube-dl, microstack-tech/parallax (go-ethereum), docker/libnetwork (docker/docker);
+    - sub-crates: 18 of uutils/coreutils (`uu_cp`, `uu_mv`, `uu_chroot` and others), whose twins cover only the `coreutils` crate;
+    - bundling packages: `@vitejs/plugin-rsc` (high, React's CVE-2026-44907), ng2-pdfjs-viewer (high, pdfjs-dist), Microsoft.Native.Quic.MsQuic.OpenSSL (critical and high; twins cover the Schannel package), GeoServer's `gs-app` (critical), nokogiri (xalan), and others.
+  - **GitHub reviews such advisories separately:** uutils' `uu_chcon`, `uu_split` and `uu_env` advisories, duplicates in the tracker until then, were reviewed on 2026-11-20 as their own records (e.g. GHSA-9rv8-9hvg-92mq, CVE-2026-35376, `uu_chcon`), beside the reviewed `coreutils` advisory GHSA-6g8r-74qp-6859. The 18 other `uu_*` advisories are still 404.
+- **Caveats:** misspelled and real names were told apart by hand and by substring, not against the registries (Q14). The audit's duplicate check samples the same rule, so it can't catch this. Whether a project depends on a sub-crate or a fork directly wasn't measured.
+- **Implication:** about 50 advisories in limbo, some high or critical, are left out of the feed and the watcher, though no scanner reports them under their own package. A duplicate should need the twin to cover the advisory's package (same ecosystem and name, compared normalized); otherwise it stays in limbo, with the twin named. That changes the feed's contents and the site's counts, so it's a product decision (Q38). Nothing found wrong in F-240 to F-261.
+- **Sources:** GitHub Actions runs named above; GitHub REST API (global and repository advisories); OSV API; `tracker-data` a24600c; aquasecurity/trivy-db f83392a; aquasecurity/trivy-plugin-index#25; audit report and raw output in the session scratchpad.
 
 ## Archive
 
