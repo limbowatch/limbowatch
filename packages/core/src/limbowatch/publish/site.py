@@ -1721,6 +1721,25 @@ def advisory(i: Item, events: list[dict[str, Any]], now: datetime, related: list
     else:
         facts.append(("CVE", "None cited by the advisory"))
     facts.append(("GitHub Advisory Database", "Not reviewed" if not f.reviewed else "Reviewed"))
+    if f.reviewed_for_other_packages and not f.reviewed and not f.in_osv:
+        twins = ", ".join(
+            f'<a class="mono" href="https://github.com/advisories/{E(g)}">{E(g)}</a>'
+            for g in f.reviewed_for_other_packages
+        )
+        facts.append(
+            (
+                "Same CVE, reviewed",
+                f"As {twins}, for other packages"
+                + (
+                    " and for "
+                    + ", ".join(f'<span class="mono">{E(n)}</span>' for _, n in f.twin_covered)
+                    + ", left out here"
+                    if f.twin_covered
+                    else ""
+                )
+                + ". Scanners report it there, not for the packages above.",
+            )
+        )
     facts.append(("OSV.dev", "Not present" if f.in_osv is False else "Present" if f.in_osv else "Not checked"))
     facts.append(
         (
@@ -2977,7 +2996,8 @@ def methodology(m: dict[str, Any]) -> str:
         ("limbo", "What “in limbo” means", """<p>An advisory is in limbo when all of these are true:</p><ul>
 <li>A maintainer has published it as a GitHub repository security advisory.</li>
 <li>It isn’t in GitHub’s reviewed Advisory Database, either under its own ID or as a duplicate: an already reviewed
-advisory for the same CVE.</li>
+advisory for the same CVE and the same packages. A CVE reviewed for other packages only (a fork, a sub-crate, a package
+that bundles another) doesn’t count, because scanners report it for those packages, not for this one.</li>
 <li>It isn’t in OSV.</li>
 <li>Its package is in an ecosystem GitHub reviews, such as npm, PyPI, Maven, Go, RubyGems, crates.io, NuGet or Packagist.</li></ul>
 <p>Dependabot alerts, npm audit, pip-audit and OSV-Scanner read GitHub’s reviewed database or OSV, as do many tools

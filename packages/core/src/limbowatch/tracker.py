@@ -20,7 +20,7 @@ from typing import Any
 from sqlalchemy import select
 
 from limbowatch import schedule
-from limbowatch.classify import facts_hash, transitions
+from limbowatch.classify import facts_hash, split_twins, transitions
 from limbowatch.ecosystems import info as eco_info
 from limbowatch.ecosystems import package_name
 from limbowatch.http import BudgetExhausted, DeadlineReached, HttpClient
@@ -108,6 +108,8 @@ class RunReport:
     changed: int = 0
     # CVE records read again because they were stored under an older normalize.LINK_RULE (F-120)
     cves_relinked: int = 0
+    # reviewed twins (GHSAs sharing a CVE with an advisory) whose packages were read from OSV this run (F-262)
+    twin_packages_read: int = 0
     # Polls per schedule tier ("new" for first checks) by outcome: "304", "200", "404", "other", and "no_etag" for
     # polls sent without a usable ETag (never polled with this token), which can't come back 304. Shows where the
     # budget goes (FINDINGS F-100).
@@ -198,7 +200,13 @@ class Tracker:
         async for e in github.reviewed_since(self.http, since):
             seen += 1
             batch.append(
-                Reviewed(ghsa_id=e.ghsa_id, cve_id=e.cve_id, reviewed_at=_iso(e.reviewed_at), origin_repo=e.origin_repo)
+                Reviewed(
+                    ghsa_id=e.ghsa_id,
+                    cve_id=e.cve_id,
+                    reviewed_at=_iso(e.reviewed_at),
+                    origin_repo=e.origin_repo,
+                    packages=None if e.packages is None else [list(p) for p in e.packages],
+                )
             )
             if e.origin_repo:
                 origins.add(e.origin_repo)
@@ -432,12 +440,29 @@ class Tracker:
         if self.cfg.nvd:
             await self._refresh_nvd(open_, cves, nvds, now)
 
+        uncited_of = {
+            adv.ghsa_id: sorted(c for c in refs.get(adv.ghsa_id.upper(), []) if c != adv.cve_id) for adv, _ in todo
+        }
+        twins_of = {
+            adv.ghsa_id: sorted(
+                {g for c in [adv.cve_id, *uncited_of[adv.ghsa_id]] if c for g in by_cve.get(c, []) if g != adv.ghsa_id}
+            )
+            for adv, _ in todo
+        }
+        twin_packages = await self._twin_packages(
+            reviewed,
+            {t for ts in twins_of.values() for t in ts},
+            {t for a in open_ for t in twins_of[a.ghsa_id]},
+            report,
+        )
+        with self.store.session() as s:
+            go_modules = {g.path.lower(): g.module.lower() for g in s.execute(select(GoModule)).scalars() if g.module}
+
         changed = 0
         for adv, gone in todo:
             info = cves.get(adv.cve_id or "")
-            uncited = sorted(c for c in refs.get(adv.ghsa_id.upper(), []) if c != adv.cve_id)
-            linked = [c for c in [adv.cve_id, *uncited] if c]
-            dup = sorted({g for c in linked for g in by_cve.get(c, []) if g != adv.ghsa_id})
+            uncited = uncited_of[adv.ghsa_id]
+            twins = split_twins(adv, {t: twin_packages.get(t) for t in twins_of[adv.ghsa_id]}, go_modules)
             n = nvds.get(adv.cve_id or "")
             rv = reviewed.get(adv.ghsa_id)
             f = Facts(
@@ -451,7 +476,9 @@ class Tracker:
                 cited_cve_state=info.data.get("state") if info else None,
                 cited_cve_cna=info.data.get("cna") if info else None,
                 uncited_cves=tuple(uncited),
-                duplicate_of=tuple(dup),
+                duplicate_of=twins.duplicate_of,
+                reviewed_for_other_packages=twins.reviewed_for_other_packages,
+                twin_covered=twins.twin_covered,
                 nvd_status=n.status if n else None,
                 nvd_enriched=n.enriched if n else None,
             )
@@ -471,6 +498,44 @@ class Tracker:
             changed += 1
             report.events += [f"{adv.ghsa_id}: {e}" for e in evs if e != "first seen"]
         report.assessed, report.changed = len(todo), changed
+
+    async def _twin_packages(
+        self, reviewed: dict[str, Reviewed], twins: set[str], fresh: set[str], report: RunReport
+    ) -> dict[str, tuple[tuple[str, str], ...]]:
+        """The packages of each reviewed twin, by GHSA: as stored (from the reviewed list, or from OSV on an earlier
+        run), and for the twins of advisories still open (`fresh`) read again from OSV every run, since GitHub adds
+        packages to a reviewed advisory after its review and the reviewed list isn't read again (F-262). OSV is
+        free of GitHub's budget. A twin with no packages known is left out: its advisory stays a duplicate."""
+        known: dict[str, tuple[tuple[str, str], ...]] = {}
+        for t in twins:
+            row = reviewed.get(t)
+            if row is not None and row.packages is not None:
+                known[t] = tuple((e, n) for e, n in row.packages)
+        want = sorted(t for t in fresh if t in reviewed)
+        sem = asyncio.Semaphore(8)
+        stopped: list[bool] = []
+
+        async def read(t: str) -> tuple[tuple[str, str], ...] | None:
+            async with sem:
+                if stopped:
+                    return None
+                try:
+                    return await osv.packages(self.http, t)
+                except DeadlineReached:
+                    stopped.append(True)
+                    return None
+
+        got = dict(zip(want, await asyncio.gather(*(read(t) for t in want)), strict=True))
+        if stopped:
+            report.stopped_early = report.stopped_early or "DeadlineReached"
+        with self.store.session() as s:
+            for t, pk in got.items():
+                if pk is not None and known.get(t) != pk:
+                    known[t] = pk
+                    if row := s.get(Reviewed, t):
+                        row.packages = [list(p) for p in pk]
+        report.twin_packages_read = sum(pk is not None for pk in got.values())
+        return known
 
     @staticmethod
     def _cve_stale(row: Cve | None, now: datetime) -> bool:

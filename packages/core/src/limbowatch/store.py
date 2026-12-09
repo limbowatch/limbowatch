@@ -55,6 +55,8 @@ class Reviewed(Base):
     cve_id: Mapped[str | None] = mapped_column(String(32), index=True, default=None)
     reviewed_at: Mapped[str | None] = mapped_column(String(32), default=None)
     origin_repo: Mapped[str | None] = mapped_column(String(200), index=True, default=None)
+    # [[ecosystem, name], ...] it covers; None: synced before packages were kept, read when needed (F-262)
+    packages: Mapped[list[list[str]] | None] = mapped_column(JSON, default=None)
 
 
 class Cve(Base):

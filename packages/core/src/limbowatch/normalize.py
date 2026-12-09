@@ -83,7 +83,21 @@ def reviewed_entry(raw: dict[str, Any]) -> ReviewedEntry:
         cve_id=raw.get("cve_id") or None,
         reviewed_at=ts(raw.get("github_reviewed_at") or raw.get("published_at")),
         origin_repo=m.group(1).lower() if m else None,
+        packages=global_packages(raw),
     )
+
+
+def global_packages(raw: dict[str, Any]) -> tuple[tuple[str, str], ...] | None:
+    """(ecosystem, name) of each package a global advisory covers, as GitHub lists them. None when the response
+    doesn't say (no `vulnerabilities` list), so the tracker reads them from OSV rather than take "none"."""
+    if not isinstance(raw.get("vulnerabilities"), list):
+        return None
+    out = set()
+    for v in raw.get("vulnerabilities") or []:
+        p = (v or {}).get("package") or {}
+        if p.get("ecosystem") and p.get("name"):
+            out.add((str(p["ecosystem"]), str(p["name"])))
+    return tuple(sorted(out))
 
 
 def cve_record(raw: dict[str, Any]) -> CveInfo:

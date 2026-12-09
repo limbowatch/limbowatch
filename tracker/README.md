@@ -15,7 +15,7 @@ A daily job that counts published GitHub security advisories still **in limbo**:
 4. **Releases** (docs/RELEASE_CHECKS.md). Collects every release since the last run from ecosyste.ms (npm, PyPI, NuGet, crates.io, Maven, RubyGems), the Go module index and Packagist's change feed. A watched repo whose package released is checked about a day and about three days later, ahead of routine checks; an unwatched repo whose package has at least 100 dependent repositories joins the watchlist. `--no-releases` turns it off.
 5. **Assessment.** For each advisory not yet reviewed:
    - checks OSV and the cited CVE's state (re-checks reserved CVEs about daily);
-   - looks for CVEs from other CNAs that reference it, and for duplicates (the same CVE already reviewed under another GHSA);
+   - looks for CVEs from other CNAs that reference it, and for duplicates: the same CVE already reviewed under another GHSA that covers the advisory's packages. A twin that covers other packages only (a fork, a sub-crate, a bundled copy) is named in `reviewed_for_other_packages` and the advisory stays in limbo (F-262). Twins' packages come from the reviewed list, or from OSV once for twins synced before they were kept;
    - looks up NVD status (capped per run).
 
    It stores a fact snapshot only when something changed, plus a readable event ("in limbo -> reviewed", "CVE-X RESERVED -> PUBLISHED").

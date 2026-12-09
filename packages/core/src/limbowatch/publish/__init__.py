@@ -66,10 +66,19 @@ def items(store: Store) -> list[Item]:
             f = latest.get(a.ghsa_id)
             if f is None:
                 continue
-            adv = with_go_modules(RepoAdvisory.model_validate(a.data), modules)
             facts = Facts.model_validate(f)
+            adv = with_go_modules(without_twin_covered(RepoAdvisory.model_validate(a.data), facts), modules)
             out.append(Item(adv, facts, assess(adv, facts), a.first_seen, tags.get(adv.repo) or {}))
     return out
+
+
+def without_twin_covered(adv: RepoAdvisory, facts: Facts) -> RepoAdvisory:
+    """The advisory without the packages a reviewed twin with its CVE covers (F-262): scanners report it for those
+    already, so the feed, the checker and the site name only the packages still in limbo."""
+    if not facts.twin_covered or facts.reviewed or facts.in_osv:
+        return adv
+    covered = set(facts.twin_covered)
+    return adv.model_copy(update={"packages": tuple(p for p in adv.packages if (p.ecosystem, p.name) not in covered)})
 
 
 def with_go_modules(adv: RepoAdvisory, modules: dict[str, str | None]) -> RepoAdvisory:

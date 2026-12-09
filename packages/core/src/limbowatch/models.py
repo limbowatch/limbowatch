@@ -49,6 +49,7 @@ class ReviewedEntry(Frozen):
     cve_id: str | None
     reviewed_at: datetime | None
     origin_repo: str | None  # repo the advisory originated from, if any
+    packages: tuple[tuple[str, str], ...] | None = None  # (GHSA ecosystem, name) of each package it covers
 
 
 class CveInfo(Frozen):
@@ -93,7 +94,13 @@ class Facts(Frozen):
     cited_cve_state: str | None = None
     cited_cve_cna: str | None = None
     uncited_cves: tuple[str, ...] = ()
-    duplicate_of: tuple[str, ...] = ()  # reviewed GHSAs sharing the advisory's CVE
+    duplicate_of: tuple[str, ...] = ()  # reviewed GHSAs sharing the advisory's CVE and covering its packages
+    # reviewed GHSAs sharing its CVE for other packages only (a fork, a sub-crate, a bundled copy): not a duplicate,
+    # since no scanner reports it for the advisory's own packages (F-262)
+    reviewed_for_other_packages: tuple[str, ...] = ()
+    # (ecosystem, name as entered) of its packages those twins do cover: scanners report the CVE for them already, so
+    # they're left out of what's published and only the uncovered ones count as in limbo
+    twin_covered: tuple[tuple[str, str], ...] = ()
     nvd_status: str | None = None
     nvd_enriched: bool | None = None
 

@@ -8,7 +8,8 @@ recomputed here from the raw `tracker-data` state the site was built from. Versi
 ranges are checked for consistency with `limbowatch.versions`, the parser the watcher uses.
 
 Checks:
-1. verdicts: a random sample of advisories in limbo, likely permanent, duplicates and reviewed, checked live;
+1. verdicts: a random sample of advisories in limbo, likely permanent, duplicates and reviewed, checked live; a
+   duplicate's reviewed twins cover its packages, and the twins of one in limbo for other packages don't (F-262);
 2. reviewed sync: every repository advisory GitHub reviewed in the last 7 days is in the tracker's list;
 3. metrics: every number in metrics.json, recomputed from the state;
 4. feed: OSV-schema validation of every record, record fields against the state, index against the zip, and a
@@ -98,6 +99,7 @@ class State:
             if r["ghsa_id"] not in self.facts or r["id"] > self.facts[r["ghsa_id"]]["id"]:
                 self.facts[r["ghsa_id"]] = r
         self.reviewed = jl("reviewed")
+        self.go_modules = {g["path"].lower(): g["module"].lower() for g in jl("go_modules") if g.get("module")}
         self.repos = jl("repos")
         self.events = jl("events")
         self.runs = sorted(jl("runs"), key=lambda r: r["started_at"])
@@ -163,7 +165,41 @@ class Report:
         self.lines.append(f"  - {text}")
 
 
-def check_verdicts(rep: Report, items: list[dict[str, Any]], n: int, seed: int, run: datetime | None) -> None:
+def twins_for_others(i: dict[str, Any]) -> list[str]:
+    return list(i["f"].get("reviewed_for_other_packages") or [])
+
+
+def pkg_key(ecosystem: str, name: str | None) -> tuple[str, str] | None:
+    """A package as a scanner matches it, or None if no scanner could (free text, an ecosystem GitHub doesn't review).
+    The name cleaner is the feed's (`limbowatch.ecosystems`); which twin covers what is decided here."""
+    from limbowatch.ecosystems import package_name, reviewable
+
+    n = package_name(ecosystem, name)
+    return (ecosystem.strip().lower(), n.name.lower()) if reviewable(ecosystem) and n and n.valid else None
+
+
+def covers(theirs: set[tuple[str, str]], k: tuple[str, str], go_modules: dict[str, str]) -> bool:
+    """Go names a module or a package in it. With the advisory's path resolved to a module (the state's go_modules),
+    a twin naming that module or a path below it covers it; unresolved, either path below the other does. A major
+    version suffix (`/v2`) starts another module."""
+    if k in theirs:
+        return True
+    if k[0] != "go":
+        return False
+
+    def below(path: str, mod: str) -> bool:
+        rest = path[len(mod) + 1 :].split("/")[0] if path.startswith(mod + "/") else None
+        return path == mod or (rest is not None and not re.fullmatch(r"v\d+", rest))
+
+    names = [n for e, n in theirs if e == "go"]
+    if mod := go_modules.get(k[1]):
+        return any(below(n, mod) for n in names)
+    return any(below(k[1], n) or below(n, k[1]) for n in names)
+
+
+def check_verdicts(
+    rep: Report, items: list[dict[str, Any]], n: int, seed: int, run: datetime | None, go_modules: dict[str, str]
+) -> None:
     """Sample the state's verdicts and check each against GitHub, OSV and CVE Services live. A difference is a
     change since the run only when the source dates it after the run started (`run`): a review, an OSV record, an
     edit of the repository advisory, a CVE record's update. Anything dated before is a tracker error (F-169)."""
@@ -176,6 +212,7 @@ def check_verdicts(rep: Report, items: list[dict[str, Any]], n: int, seed: int, 
     sample = ([("limbo", i) for i in pick(lambda i: i["st"] == "limbo" and not i["perm"], n)]
               + [("permanent", i) for i in pick(lambda i: i["st"] == "limbo" and i["perm"], n // 3)]
               + [("duplicate", i) for i in pick(lambda i: i["st"] == "duplicate", n // 5)]
+              + [("other packages", i) for i in pick(lambda i: i["st"] == "limbo" and twins_for_others(i), n // 5)]
               + [("reviewed", i) for i in pick(lambda i: i["st"] == "reviewed", n // 5)])  # fmt: skip
 
     def after(stamp: str | None) -> bool:
@@ -225,11 +262,24 @@ def check_verdicts(rep: Report, items: list[dict[str, Any]], n: int, seed: int, 
             refs = [[x.get("url"), x.get("name")] for x in cna.get("references") or []]
             if g.upper() not in json.dumps([refs, cna.get("source")]).upper():
                 problems.append((f"uncited {c} doesn't reference {g}", False))
-        for dg in f["duplicate_of"]:
+        twins, live = [*f["duplicate_of"], *twins_for_others(i)], []
+        for dg in twins:
             s4, da = gh(f"/advisories/{dg}")
             shared = s4 == 200 and da.get("cve_id") in [f["cited_cve"], *f["uncited_cves"]]
             if not (shared and da.get("type") == "reviewed"):
-                problems.append((f"duplicate_of {dg} isn't a reviewed advisory with a shared CVE", False))
+                problems.append((f"twin {dg} isn't a reviewed advisory with a shared CVE", False))
+            else:
+                live.append(da)
+        if twins and len(live) == len(twins):
+            # F-262: a duplicate's twins cover every package a scanner could match; a twin for others doesn't
+            mine = {k for p in i["a"]["packages"] if (k := pkg_key(p["ecosystem"], p["name"]))}
+            theirs = {k for da in live for v in da.get("vulnerabilities") or []
+                      if (k := pkg_key(v["package"]["ecosystem"], v["package"]["name"]))}  # fmt: skip
+            uncovered = sorted(f"{e}:{n}" for e, n in mine if not covers(theirs, (e, n), go_modules))
+            if f["duplicate_of"] and uncovered:
+                problems.append((f"a duplicate, but its twins don't cover {', '.join(uncovered)}", False))
+            if not f["duplicate_of"] and mine and not uncovered:
+                problems.append(("in limbo, but its twins cover its packages: a duplicate", False))
         return kind, g, problems
 
     with ThreadPoolExecutor(8) as ex:
@@ -343,6 +393,7 @@ def check_feed(rep: Report, st: State, items: list[dict[str, Any]], z: zipfile.Z
             "likely_permanent": lw["likely_permanent"] == i["perm"],
             "cited_cve": lw["cited_cve"] == f["cited_cve"],
             "uncited": sorted(lw["uncited_cves"]) == sorted(f["uncited_cves"]),
+            "reviewed_for_other_packages": lw.get("reviewed_for_other_packages", []) == twins_for_others(i),
             "repository": lw["repository"] == i["repo"],
             "published": r["published"][:19] == (i["a"]["published_at"] or "")[:19],
         }
@@ -736,7 +787,7 @@ def main() -> None:
         feed_path = Path(tmp) / "all.zip"
         feed_path.write_bytes(http.get(f"{SITE}/feed/all.zip", params=NOCACHE).content)
         z = zipfile.ZipFile(feed_path)
-        check_verdicts(rep, items, a.sample, a.seed, at(m["last_run"]["started_at"]))
+        check_verdicts(rep, items, a.sample, a.seed, at(m["last_run"]["started_at"]), st.go_modules)
         check_reviewed_sync(rep, st, at(m["flow_7d"]["ends_at"]))  # type: ignore[arg-type]
         check_metrics(rep, st, items, m)
         recs = check_feed(rep, st, items, z)

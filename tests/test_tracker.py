@@ -20,7 +20,7 @@ from limbowatch import tracker as tracker_mod
 from limbowatch.http import HttpClient
 from limbowatch.models import CveLabel, Status
 from limbowatch.publish import all_events, feed, items, metrics, site
-from limbowatch.store import Event, Repo, Store
+from limbowatch.store import Event, Repo, Reviewed, Store
 from limbowatch.tracker import RunReport, Tracker, TrackerConfig
 
 GH = "https://api.github.com"
@@ -67,8 +67,10 @@ def delta_log() -> list[dict[str, Any]]:
     ]
 
 
-def mock_world(router: respx.MockRouter, *, regexp2_reviewed: bool = False) -> None:
-    reviewed = load("reviewed_page.json")
+def mock_world(
+    router: respx.MockRouter, *, regexp2_reviewed: bool = False, also_reviewed: list[dict[str, Any]] | None = None
+) -> None:
+    reviewed = [*load("reviewed_page.json"), *(also_reviewed or [])]
     if regexp2_reviewed:
         reviewed = [
             *reviewed,
@@ -81,6 +83,7 @@ def mock_world(router: respx.MockRouter, *, regexp2_reviewed: bool = False) -> N
                 "repository_advisory_url": f"{GH}/repos/dlclark/regexp2/security-advisories/GHSA-wq9v-j77v-qr26",
             },
         ]
+    reviewed.sort(key=lambda r: r.get("github_reviewed_at") or "", reverse=True)  # newest review first, as GitHub sorts
     router.get(url__startswith=f"{GH}/advisories?type=reviewed").mock(return_value=httpx.Response(200, json=reviewed))
 
     def regexp2(request: httpx.Request) -> httpx.Response:
@@ -267,6 +270,155 @@ async def test_tracker_end_to_end(tmp_path: Path, no_sleep: Any, monkeypatch: py
     again = Store()
     again.import_jsonl(tmp_path / "state")
     assert {i.adv.ghsa_id for i in items(again)} == set(by_id)
+
+
+def _twin(ghsa: str, *packages: tuple[str, str]) -> dict[str, Any]:
+    """A reviewed advisory sharing regexp2's CVE, as the reviewed list gives it."""
+    return {
+        "ghsa_id": ghsa,
+        "cve_id": "CVE-2026-77299",
+        "type": "reviewed",
+        "github_reviewed_at": "2026-10-01T00:00:00Z",
+        "published_at": "2026-10-01T00:00:00Z",
+        "repository_advisory_url": None,
+        "vulnerabilities": [{"package": {"ecosystem": e, "name": n}} for e, n in packages],
+    }
+
+
+async def test_a_cve_reviewed_for_another_package_leaves_the_advisory_in_limbo(tmp_path: Path, no_sleep: Any) -> None:
+    """F-262: a reviewed GHSA with the same CVE makes a duplicate only when it covers the advisory's package."""
+    seed = tmp_path / "seed.txt"
+    seed.write_text("dlclark/regexp2\n")
+    fork = "GHSA-ffff-ffff-ffff"
+    store = Store()
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        mock_world(router, also_reviewed=[_twin(fork, ("go", "github.com/other/regexp2-fork"))])
+        await run_once(store, seed, no_sleep)
+    regexp2 = {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"]
+    assert regexp2.assessment.status is Status.LIMBO
+    assert regexp2.facts.reviewed_for_other_packages == (fork,) and regexp2.facts.duplicate_of == ()
+    rec = feed.record(regexp2, "2026-12-09T00:00:00Z")
+    assert rec["database_specific"]["limbowatch"]["reviewed_for_other_packages"] == [fork]
+    m = metrics(store, datetime.now(UTC))
+    page = site.build(items(store), m, datetime.now(UTC))["advisory/GHSA-wq9v-j77v-qr26/index.html"]
+    assert "Same CVE, reviewed" in page and f"https://github.com/advisories/{fork}" in page
+
+    # the same CVE reviewed for regexp2's own module: a duplicate
+    same = "GHSA-ssss-ssss-ssss"
+    store = Store()
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        mock_world(router, also_reviewed=[_twin(same, ("go", "github.com/dlclark/regexp2"))])
+        await run_once(store, seed, no_sleep)
+    regexp2 = {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"]
+    assert regexp2.assessment.status is Status.DUPLICATE and regexp2.facts.duplicate_of == (same,)
+
+
+def test_packages_a_twin_covers_are_left_out_of_what_is_published() -> None:
+    """Partly covered (F-262): msquic's advisory names the OpenSSL and the Schannel package, and the CVE is reviewed for
+    Schannel only. Scanners report Schannel already, so the feed names OpenSSL alone."""
+    from limbowatch.classify import assess, split_twins
+    from limbowatch.models import Facts
+    from limbowatch.normalize import repo_advisory
+    from limbowatch.publish import Item, without_twin_covered
+
+    raw = dict(load("repo_advisories_regexp2.json")[0])
+    raw["vulnerabilities"] = [
+        {"package": {"ecosystem": "nuget", "name": n}, "vulnerable_version_range": "< 2.4.5", "patched_versions": "2"}
+        for n in ("Microsoft.Native.Quic.MsQuic.OpenSSL", "Microsoft.Native.Quic.MsQuic.Schannel")
+    ]
+    adv = repo_advisory(raw, "microsoft/msquic")
+    twins = split_twins(adv, {"GHSA-2mxg-prvg-9jfg": [("nuget", "Microsoft.Native.Quic.MsQuic.Schannel")]})
+    f = Facts(
+        ghsa_id=adv.ghsa_id,
+        repo=adv.repo,
+        repo_state="published",
+        reviewed=False,
+        in_osv=False,
+        reviewed_for_other_packages=twins.reviewed_for_other_packages,
+        twin_covered=twins.twin_covered,
+    )
+    shown = without_twin_covered(adv, f)
+    rec = feed.record(Item(shown, f, assess(shown, f), "2026-12-09T00:00:00Z"), "2026-12-09T00:00:00Z")
+    assert [a["package"]["name"] for a in rec["affected"]] == ["Microsoft.Native.Quic.MsQuic.OpenSSL"]
+    assert rec["database_specific"]["limbowatch"]["reviewed_for_other_packages"] == ["GHSA-2mxg-prvg-9jfg"]
+    assert without_twin_covered(adv, f.model_copy(update={"twin_covered": ()})) is adv
+
+
+async def test_twin_packages_are_reread_and_kept_after_the_advisory_leaves_limbo(tmp_path: Path, no_sleep: Any) -> None:
+    """GitHub adds the fork's package to a reviewed twin after its review, past the reviewed list's overlap: OSV is read
+    again every run for the twins of advisories still open, so the advisory becomes a duplicate. Once an advisory is
+    reviewed, its twins' stored packages still decide: no false "duplicate of" event."""
+    seed = tmp_path / "seed.txt"
+    seed.write_text("dlclark/regexp2\n")
+    fork = "GHSA-ffff-ffff-ffff"
+    store = Store()
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        mock_world(router, also_reviewed=[_twin(fork, ("go", "github.com/other/regexp2-fork"))])
+        await run_once(store, seed, no_sleep)
+    assert {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"].assessment.status is Status.LIMBO
+
+    def due() -> None:
+        with store.session() as s:
+            for repo in s.query(Repo):
+                repo.last_polled_at = (datetime.now(UTC) - timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    # reviewed: the fork twin, stored, still covers another package only
+    due()
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        mock_world(router, regexp2_reviewed=True, also_reviewed=[_twin(fork, ("go", "github.com/other/regexp2-fork"))])
+        r2 = await run_once(store, seed, no_sleep)
+    assert [e for e in r2.events if e.startswith("GHSA-wq9v")] == ["GHSA-wq9v-j77v-qr26: in limbo -> reviewed"]
+    regexp2 = {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"]
+    assert regexp2.facts.duplicate_of == () and regexp2.facts.reviewed_for_other_packages == (fork,)
+
+    # another run of the story: still open, and GitHub adds regexp2 itself to the twin (known only through OSV)
+    store = Store()
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        mock_world(router, also_reviewed=[_twin(fork, ("go", "github.com/other/regexp2-fork"))])
+        await run_once(store, seed, no_sleep)
+    due()
+    names = ("github.com/other/regexp2-fork", "github.com/dlclark/regexp2")
+    both = {"id": fork, "affected": [{"package": {"ecosystem": "Go", "name": n}} for n in names]}
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        router.get(f"https://api.osv.dev/v1/vulns/{fork}").mock(return_value=httpx.Response(200, json=both))
+        mock_world(router)
+        r3 = await run_once(store, seed, no_sleep)
+    assert "GHSA-wq9v-j77v-qr26: in limbo -> duplicate of a reviewed advisory" in r3.events
+    assert {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"].facts.duplicate_of == (fork,)
+
+
+async def test_a_twin_synced_without_packages_is_read_from_osv(tmp_path: Path, no_sleep: Any) -> None:
+    """Reviewed entries stored before packages were kept: their packages come from OSV (no GitHub requests) and are
+    stored, and until OSV has them the advisory stays a duplicate."""
+    seed = tmp_path / "seed.txt"
+    seed.write_text("dlclark/regexp2\n")
+    twin = "GHSA-ffff-ffff-ffff"
+    store = Store()
+    with store.session() as s:
+        s.add(Reviewed(ghsa_id=twin, cve_id="CVE-2026-77299", reviewed_at="2026-10-01T00:00:00Z", packages=None))
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        router.get(f"https://api.osv.dev/v1/vulns/{twin}").mock(return_value=httpx.Response(500))
+        mock_world(router)
+        r1 = await run_once(store, seed, no_sleep)
+    assert r1.twin_packages_read == 0
+    regexp2 = {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"]
+    assert regexp2.assessment.status is Status.DUPLICATE  # not known yet: the shared CVE decides, as before
+
+    with store.session() as s:  # due again
+        for repo in s.query(Repo):
+            repo.last_polled_at = (datetime.now(UTC) - timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    osv_twin = {"id": twin, "affected": [{"package": {"ecosystem": "Go", "name": "github.com/other/fork"}},
+                                        {"package": {"ecosystem": "Debian:12", "name": "golang-regexp2"}}]}  # fmt: skip
+    with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
+        route = router.get(f"https://api.osv.dev/v1/vulns/{twin}").mock(return_value=httpx.Response(200, json=osv_twin))
+        mock_world(router)
+        r2 = await run_once(store, seed, no_sleep)
+    assert r2.twin_packages_read == 1 and route.call_count == 1
+    assert any(e.endswith("duplicate of a reviewed advisory -> in limbo") for e in r2.events)
+    with store.session() as s:
+        assert s.get(Reviewed, twin).packages == [["go", "github.com/other/fork"]]  # type: ignore[union-attr]
+    regexp2 = {i.adv.ghsa_id: i for i in items(store)}["GHSA-wq9v-j77v-qr26"]
+    assert regexp2.assessment.status is Status.LIMBO and regexp2.facts.reviewed_for_other_packages == (twin,)
 
 
 async def test_budget_stops_polling_but_keeps_progress(tmp_path: Path, no_sleep: Any) -> None:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from limbowatch.ecosystems import by_osv
 from limbowatch.http import HttpClient, ResponseTooLarge
 
 API = "https://api.osv.dev/v1"
@@ -23,6 +24,22 @@ async def present(http: HttpClient, vuln_id: str) -> bool | None:
     if r.status == 404:
         return False
     return None
+
+
+async def packages(http: HttpClient, vuln_id: str) -> tuple[tuple[str, str], ...] | None:
+    """(GHSA ecosystem, name) of each package an OSV record affects, for a reviewed GHSA whose packages the reviewed
+    list didn't give: OSV holds every reviewed GHSA and costs no GitHub requests (F-262). Ecosystems GitHub has no
+    name for are left out. None when the record can't be read, so the caller can try again on a later run."""
+    r = await http.get(f"{API}/vulns/{vuln_id}")
+    if r.status != 200 or not isinstance(r.body, dict):
+        return None
+    out = set()
+    for a in r.body.get("affected") or []:
+        p = (a or {}).get("package") or {}
+        e = by_osv(str(p.get("ecosystem") or ""))
+        if e and p.get("name"):
+            out.add((e.ghsa, str(p["name"])))
+    return tuple(sorted(out))
 
 
 async def ghsa_ids(http: HttpClient) -> set[str] | None:

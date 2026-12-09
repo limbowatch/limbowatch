@@ -87,6 +87,8 @@ def record(it: Item, modified: str) -> dict[str, Any]:
                 "cited_cve": f.cited_cve,
                 "cited_cve_state": f.cited_cve_state,
                 "uncited_cves": list(f.uncited_cves),
+                # reviewed GHSAs sharing its CVE for other packages only, so not a duplicate (F-262)
+                "reviewed_for_other_packages": list(f.reviewed_for_other_packages),
                 "in_osv": f.in_osv,
                 "reviewed": f.reviewed,
                 "nvd_status": f.nvd_status,

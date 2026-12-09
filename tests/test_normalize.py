@@ -52,3 +52,8 @@ def test_reviewed_entry_origin_repo() -> None:
     e = reviewed_entry(load("reviewed_page.json")[0])
     assert e.origin_repo == "gitpython-developers/gitpython"
     assert e.reviewed_at is not None
+    assert e.packages == (("pip", "Gitpython"),)  # as GitHub lists them; compared cleaned, case folded (F-262)
+    # a response that doesn't list them says nothing about them: unknown, not "none"
+    raw = {k: v for k, v in load("reviewed_page.json")[0].items() if k != "vulnerabilities"}
+    assert reviewed_entry(raw).packages is None
+    assert reviewed_entry(raw | {"vulnerabilities": []}).packages == ()
