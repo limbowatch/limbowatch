@@ -938,6 +938,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kata-containers/kata-containers","path":"github.com/kata-containers/kata-containers"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kcp-dev/kcp","path":"github.com/kcp-dev/kcp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kedacore/keda","path":"github.com/kedacore/keda"}
+{"checked_at":"2026-12-09T06:38:55Z","module":"github.com/kedacore/keda/v2","path":"github.com/kedacore/keda/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kerberos-io/agent/machinery","path":"github.com/kerberos-io/agent/machinery"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kgateway-dev/kgateway","path":"github.com/kgateway-dev/kgateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kimdre/doco-cd","path":"github.com/kimdre/doco-cd"}
@@ -1307,6 +1308,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xuri/excelize","path":"github.com/xuri/excelize"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xuri/excelize/v2","path":"github.com/xuri/excelize/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xyproto/algernon","path":"github.com/xyproto/algernon"}
+{"checked_at":"2026-12-09T06:38:55Z","module":"github.com/yaronf/httpsign","path":"github.com/yaronf/httpsign"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/yusing/godoxy","path":"github.com/yusing/godoxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/zalando/skipper","path":"github.com/zalando/skipper"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/zarf-dev/zarf","path":"github.com/zarf-dev/zarf"}
