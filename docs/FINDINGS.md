@@ -4069,6 +4069,21 @@ Answered:
 - **Implication:** even a widely reported critical compromise of a security scanner waited 3 days, over a weekend, before scanners reading GitHub's database or OSV could see it; Trivy's ordinary high advisory waited 71. Nothing to do now: the tracker watches the repo.
 - **Sources:** GitHub REST API (repository and global advisories); OSV API; https://github.com/github/advisory-database/issues/7214.
 
+### F-257
+- **Date:** 2026-12-08 · **Status:** confirmed (official source code and docs)
+- **Question:** What does Trivy's vulnerability database contain for language packages, and does it include GitLab Advisory Database data (which Limbowatch must not ingest)? Part of Q4.
+- **Method:** Source only, no database downloaded: aquasecurity/trivy-db at f83392a (2026-12-08; `pkg/vulnsrc/vulnsrc.go`, `glad/glad.go`, `ghsa/ghsa.go`, `aqua/aqua.go`, `Makefile`, `.github/workflows/cron.yml`); aquasecurity/vuln-list-update at e350af2 (`glad/glad.go`); aquasecurity/trivy at ad5e976 (`docs/guide/scanner/vulnerability.md`, `docs/guide/coverage/language/golang.md`); `gh api repos/aquasecurity/vuln-list-aqua/contents/vulns`.
+- **Result:**
+  - **GitHub advisories: reviewed only.** The `ghsa` source reads `ghsa/advisories/github-reviewed` from the github/advisory-database tarball, for Composer, Go, Maven, npm, NuGet, pip, RubyGems, crates.io, Erlang, Pub, Swift (and CocoaPods from Swift).
+  - **Other language sources:** ruby-advisory-db (bundler), FriendsOfPHP/security-advisories (Composer), nodejs/security-wg (npm), golang/vulndb (Go standard library only), JuliaLang's OSV feed, kubernetes-sigs/cve-feed-osv, and Aqua's own vuln-list-aqua (one record, AQUA-2024-0001). OSV.dev itself is not a source for language packages.
+  - **GitLab data: yes, C/C++ only.** vuln-list-update clones `gitlab.com/gitlab-org/advisories-community` (GitLab's community copy of its advisory database) for 8 package types into aquasecurity/vuln-list; trivy-db's `glad` source builds only `conan` from it. Trivy's docs list "GitLab Advisories Community" as the C/C++ source, with a 1-month delay. So every Trivy database download carries GitLab-derived Conan records, whatever is scanned.
+  - Trivy's docs (`vulnerability.md` line 51) say pip-installed Python packages get advisories "from the GitLab and GitHub databases"; the code builds no GitLab data for pip. The code decides.
+- **Caveats:** read from source at these commits, not from a built database. Whether advisories-community's licence is covered by the SPEC's rule wasn't checked: reading it means querying GitLab's repository.
+- **Implication:**
+  - For language packages Trivy sees what GitHub has reviewed plus three community databases, so by construction it can't report advisories in limbo, except those a community database already has. On limbo-poc it should behave like bundler-audit: report rubyntlm (ruby-advisory-db) and be silent on the other five. Q4's Trivy lag is GitHub's review lag plus its daily build.
+  - Running Trivy (in limbo-poc, the comparison or research) means downloading a database with GitLab-derived C/C++ records. That is the user's decision under the SPEC's rule; until decided, don't run it.
+- **Sources:** https://github.com/aquasecurity/trivy-db, https://github.com/aquasecurity/vuln-list-update, https://github.com/aquasecurity/trivy (docs/guide/scanner/vulnerability.md).
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
