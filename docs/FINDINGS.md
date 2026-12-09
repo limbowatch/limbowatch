@@ -143,10 +143,10 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
-- Q38. Should an advisory count as a duplicate only when its reviewed twin covers the same package? Today a shared CVE is enough, so advisories for forks, sub-crates and bundling packages are left out of the feed although nothing reports them; GitHub reviews some of them separately ([F-262](#f-262)).
 
 Answered:
 
+- ~~Q38. Should an advisory count as a duplicate only when its reviewed twin covers the same package?~~ **Answered 2026-12-09: yes. A shared CVE makes a duplicate only when the reviewed twins cover every package a scanner could match; otherwise the advisory stays in limbo with the twins named, and the packages they do cover are left out of the feed. 45 advisories rejoin the feed ([F-262](#f-262)).**
 - ~~Q34. Should the upstream check read a range or fix given as a commit by ancestry, in the clone it already makes of a pinned upstream?~~ **Answered 2026-12-03: yes. A fix commit in the pin's history clears it, a pin before a commit bound is affected, and other branches stay *possible*. Every one of 40 commits sampled was in its repository's history ([F-242](#f-242)).**
 - ~~Q32. How should the feed publish the ranges maintainers entered as commits (`< 28924c06…`)?~~ **Answered 2026-12-02: as text (`range_converted: false`), and the watcher calls them *possible*. A commit compared as a version matches by its first digit, in our parser and in OSV-Scanner alike, and a GIT range on a package entry is ignored by OSV-Scanner ([F-238](#f-238)).**
 - ~~Q29. On GitHub, does issue creation create a label that doesn't exist, and do labels set with `GITHUB_TOKEN` (`issues: write`) stick, or are they "silently dropped"? The watcher finds its issues by label ([F-145](#f-145)).~~ **Answered 2026-11-12: a missing label is created, and labels set with `GITHUB_TOKEN` stick ([F-147](#f-147)).**
@@ -4171,6 +4171,24 @@ Answered:
 - **Caveats:** misspelled and real names were told apart by hand and by substring, not against the registries (Q14). The audit's duplicate check samples the same rule, so it can't catch this. Whether a project depends on a sub-crate or a fork directly wasn't measured.
 - **Implication:** about 50 advisories in limbo, some high or critical, are left out of the feed and the watcher, though no scanner reports them under their own package. A duplicate should need the twin to cover the advisory's package (same ecosystem and name, compared normalized); otherwise it stays in limbo, with the twin named. That changes the feed's contents and the site's counts, so it's a product decision (Q38). Nothing found wrong in F-240 to F-261.
 - **Sources:** GitHub Actions runs named above; GitHub REST API (global and repository advisories); OSV API; `tracker-data` a24600c; aquasecurity/trivy-db f83392a; aquasecurity/trivy-plugin-index#25; audit report and raw output in the session scratchpad.
+- **Follow-up (2026-12-09, Q38):** the rule is changed (`classify.split_twins`).
+  - **The rule:** a shared CVE makes a duplicate only when the reviewed twins together cover every package the advisory names with a well-formed name in an ecosystem GitHub reviews.
+    - Names are compared after the feed's cleaning, case folded.
+    - In Go, a module covers its packages, but not a `/vN` module or, once the advisory's path is resolved (F-113), a nested module.
+    - Otherwise the advisory stays in limbo: `reviewed_for_other_packages` names the twins, and the packages they do cover are left out of the feed, the checker and the site.
+  - **Where twin packages come from:** the reviewed list (the store keeps them since this change). For the twins of advisories still open, they're read again from OSV every run, since GitHub adds packages to reviewed advisories after review.
+  - **The independent review found three bugs in the first version, all fixed and tested:**
+    - twin packages were never read again;
+    - an advisory leaving limbo got a false "duplicate of" event, since stored packages were consulted only for open advisories;
+    - a `/v2` or nested Go module counted as covered by its parent.
+  - **Run on a copy of today's state** (`tracker-data` a24600c, 10:49 UTC, budget 30):
+    - 216 twins' packages read from OSV;
+    - 45 advisories moved from duplicate to limbo (6 critical, 10 high, 22 medium, 7 low): the 44 above and GHSA-f8ph-p9p5-vg2p;
+    - the rebuilt feed has 32,513 records, 45 added and none removed;
+    - the 45 validate against the OSV schema, and 0.1.0a1 and 0.1.0a23 read all 32,513;
+    - msquic's two records list only the OpenSSL package, auth0/nextjs-auth0's only `next.js`.
+  - **Assess took 1,044 s in that run, against 43 to 120 s in the daily runs:** 150 NVD requests without an API key (the daily run made 40), not the 216 OSV reads.
+  - The audit now checks twins live: a duplicate's twins cover its packages, and the twins of an advisory in limbo for other packages don't.
 
 ## Archive
 
