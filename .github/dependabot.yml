@@ -1,4 +1,5 @@
-# Weekly, grouped updates: GitHub Actions (pinned by commit), the uv lockfile and the image's base images (by digest).
+# Weekly, grouped updates: GitHub Actions (pinned by commit), the uv lockfile, the image's base images (by digest) and
+# the site Worker's npm tooling. Advisories in limbo, which Dependabot doesn't see, are watched by worker-deps.yml.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -21,4 +22,11 @@ updates:
       interval: weekly
     groups:
       images:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /deploy/worker
+    schedule:
+      interval: weekly
+    groups:
+      worker:
         patterns: ["*"]
