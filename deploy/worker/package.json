@@ -7,12 +7,12 @@
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.8.2",
-    "vitest": "4.1.12",
-    "wrangler": "4.162.0"
+    "@cloudflare/vitest-plugin": "1.11.1",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
   },
   "overrides": {
-    "undici": "7.30.2",
-    "ws": "8.23.0"
+    "undici": "7.30.5",
+    "ws": "8.23.2"
   }
 }
