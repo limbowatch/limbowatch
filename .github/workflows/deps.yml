@@ -1,0 +1,64 @@
+# Watches Limbowatch's own dependencies for advisories in limbo, which Dependabot and OSV-Scanner don't report yet:
+# undici in the Worker's tooling (F-211, F-263) and sqlalchemy at runtime (F-263) were found only by hand-run scans.
+# Checks out only the real lockfiles (sparse), so the deliberately vulnerable fixtures in tests/ and
+# integrations/gitlab/tests/ aren't scanned and findings keep their paths and lines:
+#   uv.lock                                 the packages' runtime and development dependencies
+#   integrations/action/requirements.txt    the action's `install: python` (must match uv.lock)
+#   deploy/cloudflare/requirements.txt      the site's upload tooling
+#   deploy/worker/package-lock.json         the site Worker's test and deploy tooling
+# Daily, after the tracker publishes the feed at about 06:45 UTC, and on pull requests that change one of them. A
+# failed scheduled run is the alert (GitHub emails the workflow's owner); the job summary and the report artifact list
+# the findings. Dependabot does the version bumps (.github/dependabot.yml), but not the exact npm `overrides` in
+# deploy/worker/package.json, which a finding there usually means raising. Read-only: no secrets, and no issues in
+# this public repo.
+name: deps
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  pull_request:
+    paths:
+      - "uv.lock"
+      - "integrations/action/requirements.txt"
+      - "deploy/cloudflare/requirements.txt"
+      - "deploy/worker/package.json"
+      - "deploy/worker/package-lock.json"
+      - ".github/workflows/deps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  limbowatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /uv.lock
+            /integrations/action/requirements.txt
+            /deploy/cloudflare/requirements.txt
+            /deploy/worker/package.json
+            /deploy/worker/package-lock.json
+      - uses: limbowatch/limbowatch-action@ce923c5949912a7eb4eb71aa5c87acfcca26e129 # v0.1.0a23
+        with:
+          fail-on: low
+          # Accepted while they have no fixed release; drop each one once Dependabot can upgrade past it.
+          #   GHSA-g36m-r6gw-cj73  anyio <= 4.16.0 (via httpx): a single PathLike command runs through the shell.
+          #                        Limbowatch never calls run_process/open_process (F-263).
+          extra-args: --ignore GHSA-g36m-r6gw-cj73
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: limbowatch-report
+          path: limbowatch-report/
+          retention-days: 14
+          if-no-files-found: ignore
