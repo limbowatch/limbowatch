@@ -4222,6 +4222,20 @@ Answered:
 - **Implication:** the numbers in the HN post are these, dated 2026-12-10. README.md line 57 (260 critical or high, 2026-11-15) is stale against 411.
 - **Sources:** GitHub REST API (global and repository advisories); OSV API; https://limbo.watch/metrics.json; HN Algolia API.
 
+### F-265
+- **Date:** 2026-12-10 · **Status:** confirmed (direct observation; docs checked)
+- **Question:** Why did ci fail on 97d205c and on Dependabot's PR #9, and can a macOS runner GitHub can't provide be kept from failing ci?
+- **Method:** `gh run view --json jobs` on ci runs 48597027523 (two attempts), 48597378470 (two attempts) and the PR #9 run for ba70d3c. `GET /repos/limbowatch/limbowatch/check-runs/{job}/annotations` on each macOS job. Branch protection and rulesets on `main`. The workflow syntax reference (docs.github.com, `jobs.<job_id>.continue-on-error`, `timeout-minutes`).
+- **Result:**
+  - Every Linux job passed in every run. `Tests (Python 3.12, macos-latest)` was cancelled with 0 steps four times. Each time it was annotated "The job was not acquired by Runner of type hosted even after multiple attempts" about 15 minutes after it was queued, with GitHub's notice that macOS arm64 runners "may experience longer queue times" because of capacity. One more attempt was cancelled by the PR's concurrency group when a newer run superseded it.
+  - **The job's conclusion is `cancelled`, but the run's is `failure`.** A runner that is never acquired fails the workflow run.
+  - The same job passed on 00b579b at 17:07 UTC, between the failures. It was capacity, not the code.
+  - **The docs are silent on whether `continue-on-error` covers this.** It "prevents a workflow run from failing when a job fails". Cancelled jobs, jobs that never get a runner and time spent in the queue aren't mentioned, and `timeout-minutes` doesn't say whether queue time counts.
+  - `main` has no branch protection and its ruleset requires no status checks, and no workflow waits on ci's result.
+- **Caveats:** one afternoon's observation. GitHub's macOS capacity changes over time.
+- **Implication:** the macOS tests moved from ci's matrix to their own workflow, `macos.yml`, so a missing macOS runner makes only that workflow red, without relying on undocumented `continue-on-error` behavior. Move the job back when the runners are reliable.
+- **Sources:** the runs, annotations and docs above.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
