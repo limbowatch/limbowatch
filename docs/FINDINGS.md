@@ -4207,6 +4207,21 @@ Answered:
 - **Implication:** as in F-211, Limbowatch found advisories in its own dependencies that OSV-Scanner, run on the same lockfiles, didn't: 15 this time, 6 days in limbo for 14 of them. The undici pin is the second bump of the Worker's test tooling forced by advisories in limbo, because Dependabot doesn't cover `deploy/worker` and the plugin pins undici exactly. The next release should rebuild the image for the two DSAs.
 - **Sources:** the scans and API responses above.
 
+### F-264
+- **Date:** 2026-12-10 · **Status:** confirmed (direct observation)
+- **Question:** Before quoting them on Hacker News: are the proof's advisories and the site's examples still in limbo, and what are the live counts?
+- **Method:**
+  - `gh api advisories/{ghsa}` and `GET https://api.osv.dev/v1/vulns/{ghsa}` for the 10 GHSA IDs in limbowatch/limbo-poc's README, the 5 package examples on the home page and sqlalchemy's GHSA-r8f3-r58r-x62g (F-263), 16:55 UTC; `gh api repos/{owner}/{repo}/security-advisories/{ghsa}` for state, severity and publication date.
+  - `https://limbo.watch/metrics.json` and the home page (generated 2026-12-10 06:45 UTC, run finished 06:44 UTC); `/check/index.json`; HN Algolia `search_by_date` for `limbo.watch` and `limbowatch`.
+- **Result:**
+  - **Proof: still 6 vs 0.** typebox GHSA-976x-prgx-qv35, nats-server GHSA-38x3-76xf-cq45, go-openapi/spec GHSA-gqhc-vf4h-h7hg, go-toml GHSA-frc4-6h9q-39fq, rubyntlm GHSA-cx24-f932-rr55 and scapy GHSA-c547-xwrv-q9jm are published in their repos and 404 in GitHub's database and OSV; published 2026-06-29 to 09-09, 92 to 164 days ago. mustache (2026-11-18), the lodash control and rack's two control advisories (2026-12-03) are reviewed and in OSV.
+  - **Home page examples:** flatted GHSA-2pmx-fqfh-7m9p, js-yaml GHSA-2xrw-5p2q-h55j (high, published 2026-12-06, fixed in 3.15.3 and 4.3.3), brace-expansion GHSA-6jwq-xf8q-xcwh, @babel/generator GHSA-3fx7-qvcv-cffr and undici GHSA-mqg3-3v4r-cm32, plus sqlalchemy GHSA-r8f3-r58r-x62g: all 404 in both.
+  - **Live:** 14,865 in limbo (13,602 on 12-04), 94% naming a fixed version, 1,227 critical and 5,699 high, median 51.3 days in limbo, 4,769 over 3 months; 9,232 with no CVE anywhere. 7 days to 12-10 06:44 UTC: 1,470 published in watched repos in ecosystems GitHub reviews, 212 reviewed; median review lag of those that left 18.6 days. 18,198 likely permanent. 68,598 repos on schedule. 55 popular projects: 54 pin a version with an advisory in limbo, 411 critical or high (1,084 in all).
+  - **HN:** one earlier story, the blog post (2026-11-24, 1 point, 0 comments, submitted by someone else); none for the home page.
+- **Caveats:** one day's check; flow and counts are floors (watched repos only, F-098).
+- **Implication:** the numbers in the HN post are these, dated 2026-12-10. README.md line 57 (260 critical or high, 2026-11-15) is stale against 411.
+- **Sources:** GitHub REST API (global and repository advisories); OSV API; https://limbo.watch/metrics.json; HN Algolia API.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
