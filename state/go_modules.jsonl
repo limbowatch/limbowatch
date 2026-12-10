@@ -102,6 +102,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/argoproj/gitops-engine","path":"github.com/argoproj/gitops-engine"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/arnika-project/arnika","path":"github.com/arnika-project/arnika"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/arslanbekov/terraform-provider-sendgrid","path":"github.com/arslanbekov/terraform-provider-sendgrid"}
+{"checked_at":"2026-12-10T06:43:39Z","module":"github.com/auth0/go-jwt-middleware","path":"github.com/auth0/go-jwt-middleware"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/authelia/authelia/v4","path":"github.com/authelia/authelia/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/authorizerdev/authorizer","path":"github.com/authorizerdev/authorizer"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/authzed/spicedb","path":"github.com/authzed/spicedb"}
@@ -1030,6 +1031,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/moby/moby/v2","path":"github.com/moby/moby/v2/daemon"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/moby/moby/v2","path":"github.com/moby/moby/v2/daemon/libnetwork/drivers/overlay"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/moby/spdystream","path":"github.com/moby/spdystream"}
+{"checked_at":"2026-12-10T06:43:39Z","module":"github.com/moby/swarmkit","path":"github.com/moby/swarmkit"}
+{"checked_at":"2026-12-10T06:43:39Z","module":"github.com/moby/swarmkit/v2","path":"github.com/moby/swarmkit/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/moby/sys/user","path":"github.com/moby/sys/user"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/modelcontextprotocol/go-sdk","path":"github.com/modelcontextprotocol/go-sdk"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/modelcontextprotocol/registry","path":"github.com/modelcontextprotocol/registry"}
