@@ -4190,6 +4190,23 @@ Answered:
   - **Assess took 1,044 s in that run, against 43 to 120 s in the daily runs:** 150 NVD requests without an API key (the daily run made 40), not the 216 OSV reads.
   - The audit now checks twins live: a duplicate's twins cover its packages, and the twins of an advisory in limbo for other packages don't.
 
+### F-263
+- **Date:** 2026-12-10 · **Status:** confirmed (direct observation)
+- **Question:** Which known vulnerabilities do Limbowatch's own dependencies and its published image have now, and can they be upgraded away? (Re-run of F-211.)
+- **Method:** OSV-Scanner 2.7.1 `scan source -L` on uv.lock, deploy/worker/package-lock.json, integrations/action/requirements.txt and deploy/cloudflare/requirements.txt; `limbowatch scan .` (2e17e99) against the feed of 2026-12-10 06:45 UTC; for each advisory found in a real dependency, `GET /advisories/{id}` (GitHub's reviewed database), `GET api.osv.dev/v1/vulns/{id}` and `GET /repos/{owner}/{repo}/security-advisories/{id}`; `osv-scanner scan image ghcr.io/limbowatch/limbowatch:0.1.0a23` (built 2026-12-03) and `apt list --upgradable` in that image after `apt-get update`; OSV-Scanner's latest release and its go.mod on main.
+- **Result:**
+  - **OSV-Scanner on the lockfiles:** no issues in any of the four (49, 165, 31 and 7 packages).
+  - **Limbowatch on the same files:** 15 advisories in limbo in real dependencies. Each is published in the upstream's repository and returns 404 from both GitHub's reviewed database and OSV:
+    - undici 7.30.2, 13 advisories (7 high, 4 medium, 2 low), all published 2026-12-04, all fixed in 7.30.4. It sits in the Worker's test tooling (wrangler 4.172.1 and miniflare 5.20261207.1, the newest, still pin 7.30.2). npm override raised to 7.30.5, the newest 7.x.
+    - sqlalchemy 2.1.9, GHSA-r8f3-r58r-x62g (high, no CVE, published 2026-12-04, fixed in 2.1.10), a runtime dependency. Upgraded in uv.lock and the action's requirements.
+    - anyio 4.16.0, GHSA-g36m-r6gw-cj73 (high, no CVE, published 2026-11-19, `>= 4.5.0, <= 4.16.0`, no patched version). 4.16.0 is the newest on PyPI. It comes in through httpx. The vulnerable `run_process()`/`open_process()` with a single `PathLike` command are not called anywhere in `packages/` or `scripts/`.
+  - The rest of the scan's findings are the deliberately vulnerable fixtures (`tests/fixtures/`, and brotli 1.2.1 in `integrations/gitlab/tests/go-sample`, which the e2e scripts rely on).
+  - **The 0.1.0a23 image:** 385 advisory–package pairs, 249 with a fixed version in some Debian release. Only glibc 2.41-12+deb13u6 (DSA-6693-1) and openssl 3.5.10-1~deb13u1 (DSA-6682-1) are in trixie-security. The Dockerfile's `apt-get upgrade` installs them on the next build. The Go advisories in the OSV-Scanner binary (otel/trace 1.45.0, x/crypto 0.58.0, F-211) remain: v2.7.1 is still the latest release, and main has the fixes.
+  - **Other upgrades:** httpx 0.28.1 → 0.29.0, typer, semver, idna, certifi, packaging and the dev tools; wrangler 4.162.0 → 4.172.1, @cloudflare/vitest-plugin 1.8.2 → 1.11.1, vitest 4.1.12 → 5.1.2 (the plugin accepts `^4.1.0 || ^5.0.0`), ws override 8.23.0 → 8.23.2. Ruff, mypy, import contracts and 609 Python tests pass, as do the Worker's 28 tests.
+- **Caveats:** the image was scanned for linux/arm64 only, and reachability of the Go advisories wasn't checked. The anyio advisory has no fix, so it stays in both lockfiles until anyio releases one.
+- **Implication:** as in F-211, Limbowatch found advisories in its own dependencies that OSV-Scanner, run on the same lockfiles, didn't: 15 this time, 6 days in limbo for 14 of them. The undici pin is the second bump of the Worker's test tooling forced by advisories in limbo, because Dependabot doesn't cover `deploy/worker` and the plugin pins undici exactly. The next release should rebuild the image for the two DSAs.
+- **Sources:** the scans and API responses above.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
