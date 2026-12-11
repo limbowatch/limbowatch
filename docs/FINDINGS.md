@@ -4234,6 +4234,7 @@ Answered:
   - `main` has no branch protection and its ruleset requires no status checks, and no workflow waits on ci's result.
 - **Caveats:** one afternoon's observation. GitHub's macOS capacity changes over time.
 - **Implication:** the macOS tests moved from ci's matrix to their own workflow, `macos.yml`, so a missing macOS runner makes only that workflow red, without relying on undocumented `continue-on-error` behavior. Move the job back when the runners are reliable.
+- **Update (2026-12-10, later):** the job is back in ci's matrix and `macos.yml` is gone, at the maintainer's request, after macOS runners were assigned within seconds on 79e0999 and on PR #9. A runner that is never acquired fails ci again.
 - **Sources:** the runs, annotations and docs above.
 
 ## Archive

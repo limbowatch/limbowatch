@@ -29,7 +29,9 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         python: ["3.12", "3.13", "3.14"]
-        # macOS runs in macos.yml, so that a macOS runner GitHub can't provide doesn't fail this workflow (F-265)
+        include:
+          - os: macos-latest
+            python: "3.12"
     env:
       UV_PYTHON: ${{ matrix.python }}
     steps:
