@@ -29,6 +29,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/1Panel-dev/kubepi","path":"github.com/1Panel-dev/kubepi"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/AS203038/looking-glass","path":"github.com/AS203038/looking-glass/pkg/utils"}
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/AdguardTeam/dnsproxy","path":"github.com/AdguardTeam/dnsproxy"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/AdguardTeam/golibs","path":"github.com/AdguardTeam/golibs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/AndrewBurian/powermux","path":"github.com/AndrewBurian/powermux"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Anipaleja/nginx-defender","path":"github.com/Anipaleja/nginx-defender"}
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/Azure/draft","path":"github.com/Azure/draft"}
@@ -40,6 +41,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DataDog/dd-trace-go","path":"github.com/DataDog/dd-trace-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DataDog/dd-trace-go/v2","path":"github.com/DataDog/dd-trace-go/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DatanoiseTV/tinyice","path":"github.com/DatanoiseTV/tinyice"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/GoogleCloudPlatform/functions-framework-go","path":"github.com/GoogleCloudPlatform/functions-framework-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/IceWhaleTech/CasaOS","path":"github.com/IceWhaleTech/CasaOS"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/IceWhaleTech/CasaOS-Gateway","path":"github.com/IceWhaleTech/CasaOS-Gateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/IceWhaleTech/CasaOS-UserService","path":"github.com/IceWhaleTech/CasaOS-UserService"}
@@ -586,6 +588,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudflare/circl","path":"github.com/cloudflare/circl"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudflare/goflow","path":"github.com/cloudflare/goflow"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudflare/gokey","path":"github.com/cloudflare/gokey"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/cloudnative-pg/cloudnative-pg","path":"github.com/cloudnative-pg/cloudnative-pg"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudnativelabs/kube-router","path":"github.com/cloudnativelabs/kube-router"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudreve/Cloudreve/v4","path":"github.com/cloudreve/Cloudreve/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cloudreve/cloudreve","path":"github.com/cloudreve/cloudreve"}
@@ -958,6 +961,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubeai-project/kubeai","path":"github.com/kubeai-project/kubeai"}
 {"checked_at":"2026-12-04T15:21:10Z","module":"github.com/kubean-io/kubean","path":"github.com/kubean-io/kubean"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubeedge/kubeedge","path":"github.com/kubeedge/kubeedge"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/kubeflow/hub","path":"github.com/kubeflow/hub"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/kubeflow/hub","path":"github.com/kubeflow/hub/ui/bff"}
 {"checked_at":"2026-11-10T01:23:11Z","module":"github.com/kubeflow/spark-operator","path":"github.com/kubeflow/spark-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubernetes-sigs/aws-load-balancer-controller","path":"github.com/kubernetes-sigs/aws-load-balancer-controller"}
 {"checked_at":"2026-11-17T16:41:50Z","module":"github.com/kubeshark/kubeshark","path":"github.com/kubeshark/kubeshark"}
@@ -1197,6 +1202,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rmyndharis/OpenWA/sdk/go"}
 {"checked_at":"2026-11-28T15:51:57Z","module":"github.com/roadrunner-server/http/v6","path":"github.com/roadrunner-server/http/v6"}
 {"checked_at":"2026-12-03T05:50:33Z","module":"github.com/robotraconteur/robotraconteur_go","path":"github.com/robotraconteur/robotraconteur_go"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/rook/rook","path":"github.com/rook/rook"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/runatlantis/atlantis","path":"github.com/runatlantis/atlantis"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/gosaml2","path":"github.com/russellhaering/gosaml2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/goxmldsig","path":"github.com/russellhaering/goxmldsig"}
@@ -1210,9 +1216,11 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/schollz/croc/v10","path":"github.com/schollz/croc/v10"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/seaweedfs/seaweedfs","path":"github.com/seaweedfs/seaweedfs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/semaphoreui/semaphore","path":"github.com/semaphoreui/semaphore"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/semihalev/sdns","path":"github.com/semihalev/sdns"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/shellhub-io/shellhub","path":"github.com/shellhub-io/shellhub"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/shi-gg/linkdave","path":"github.com/shi-gg/linkdave"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/siderolabs/talos","path":"github.com/siderolabs/talos"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/signintech/gopdf","path":"github.com/signintech/gopdf"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/sigstore/cosign","path":"github.com/sigstore/cosign"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/sigstore/cosign/v2","path":"github.com/sigstore/cosign/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/sigstore/cosign/v3","path":"github.com/sigstore/cosign/v3"}
@@ -1296,6 +1304,7 @@
 {"checked_at":"2026-11-10T06:47:48Z","module":"github.com/vmware/terraform-provider-vmc","path":"github.com/vmware/terraform-provider-vmc"}
 {"checked_at":"2026-11-10T06:47:48Z","module":"github.com/vmware/terraform-provider-vsphere","path":"github.com/vmware/terraform-provider-vsphere"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/vouch/vouch-proxy","path":"github.com/vouch/vouch-proxy"}
+{"checked_at":"2026-12-11T06:50:18Z","module":"github.com/vshulcz/deja-vu","path":"github.com/vshulcz/deja-vu"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/wailsapp/wails/v2","path":"github.com/wailsapp/wails/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/wailsapp/wails/v3","path":"github.com/wailsapp/wails/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/weaveworks/tf-controller","path":"github.com/weaveworks/tf-controller"}
