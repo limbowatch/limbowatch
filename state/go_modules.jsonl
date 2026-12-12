@@ -1093,9 +1093,16 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/sentryexporter","path":"github.com/open-telemetry/opentelemetry-collector-contrib/exporter/sentryexporter"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/azureauthextension","path":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/azureauthextension"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/bearertokenauthextension","path":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/bearertokenauthextension"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension","path":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/healthcheckextension"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/oidcauthextension","path":"github.com/open-telemetry/opentelemetry-collector-contrib/extension/oidcauthextension"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza","path":"github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsfirehosereceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/awsfirehosereceiver"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/cloudflarereceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/cloudflarereceiver"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/githubreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/githubreceiver"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/gitlabreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/gitlabreceiver"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/jaegerreceiver"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/syslogreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/syslogreceiver"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/webhookeventreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/webhookeventreceiver"}
 {"checked_at":"2026-11-19T16:11:12Z","module":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/yanggrpcreceiver","path":"github.com/open-telemetry/opentelemetry-collector-contrib/receiver/yanggrpcreceiver"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/open-telemetry/opentelemetry-operator","path":"github.com/open-telemetry/opentelemetry-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/open-wanderer/wanderer"}
@@ -1348,6 +1355,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/collector/config/confighttp","path":"go.opentelemetry.io/collector/config/confighttp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/collector/config/configtls","path":"go.opentelemetry.io/collector/config/configtls"}
 {"checked_at":"2026-11-13T15:18:46Z","module":"go.opentelemetry.io/collector/exporter/exporterhelper","path":"go.opentelemetry.io/collector/exporter/exporterhelper"}
+{"checked_at":"2026-12-12T06:40:29Z","module":"go.opentelemetry.io/collector/pdata/pprofile","path":"go.opentelemetry.io/collector/pdata/pprofile"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/contrib/instrumentation/github.com/astaxie/beego/otelbeego","path":"go.opentelemetry.io/contrib/instrumentation/github.com/astaxie/beego/otelbeego"}
 {"checked_at":"2026-12-08T06:51:33Z","module":"go.opentelemetry.io/contrib/instrumentation/github.com/gorilla/mux/otelmux","path":"go.opentelemetry.io/contrib/instrumentation/github.com/gorilla/mux/otelmux"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc","path":"go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc"}
