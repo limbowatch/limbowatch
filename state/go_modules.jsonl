@@ -629,6 +629,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/crossplane/crossplane","path":"github.com/crossplane/crossplane"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/crossplane/crossplane-runtime","path":"github.com/crossplane/crossplane-runtime"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/crossplane/crossplane-runtime/v2","path":"github.com/crossplane/crossplane-runtime/v2"}
+{"checked_at":"2026-12-15T06:48:07Z","module":"github.com/crossplane/crossplane/v2","path":"github.com/crossplane/crossplane/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/crowdsecurity/crowdsec","path":"github.com/crowdsecurity/crowdsec"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/crypto-org-chain/cronos","path":"github.com/crypto-org-chain/cronos"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ctfer-io/chall-manager","path":"github.com/ctfer-io/chall-manager"}
