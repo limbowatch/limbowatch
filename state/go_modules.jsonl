@@ -931,6 +931,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/juju/juju","path":"github.com/juju/juju"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/juju/juju","path":"github.com/juju/juju/cmd/jujud"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/juju/utils","path":"github.com/juju/utils/cert"}
+{"checked_at":"2026-12-17T06:41:04Z","module":"github.com/juju/utils/v4","path":"github.com/juju/utils/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/julien040/anyquery","path":"github.com/julien040/anyquery"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/julien040/anyquery/plugins/brave","path":"github.com/julien040/anyquery/plugins/brave"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/julien040/anyquery/plugins/chrome","path":"github.com/julien040/anyquery/plugins/chrome"}
@@ -1150,6 +1151,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pelletier/go-toml/v2","path":"github.com/pelletier/go-toml/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/perber/leafwiki"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/perber/wiki"}
+{"checked_at":"2026-12-17T06:41:04Z","module":"github.com/perses/perses","path":"github.com/perses/perses"}
 {"checked_at":"2026-11-11T12:03:36Z","module":"github.com/pgEdge/control-plane","path":"github.com/pgEdge/control-plane"}
 {"checked_at":"2026-11-11T12:03:36Z","module":"github.com/pgEdge/pgedge-go-llm-lib","path":"github.com/pgEdge/pgedge-go-llm-lib"}
 {"checked_at":"2026-11-11T12:03:36Z","module":"github.com/pgEdge/pgedge-rag-server","path":"github.com/pgEdge/pgedge-rag-server"}
