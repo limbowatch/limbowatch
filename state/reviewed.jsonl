@@ -19115,6 +19115,7 @@
 {"cve_id":"CVE-2026-42333","ghsa_id":"GHSA-fr8f-rwjx-f32v","origin_repo":"quarkiverse/quarkus-openapi-generator","packages":null,"reviewed_at":"2026-05-04T21:15:55Z"}
 {"cve_id":"CVE-2023-44273","ghsa_id":"GHSA-fr8m-434r-g3xp","origin_repo":"consensys-incorporated/gnark-crypto","packages":null,"reviewed_at":"2025-10-15T18:57:59Z"}
 {"cve_id":null,"ghsa_id":"GHSA-fr8x-3vfx-f45h","origin_repo":"gitoxidelabs/gitoxide","packages":null,"reviewed_at":"2026-05-05T19:27:51Z"}
+{"cve_id":null,"ghsa_id":"GHSA-fr98-mjq9-7jmj","origin_repo":"wwbn/avideo","packages":[["composer","wwbn/avideo"]],"reviewed_at":"2026-12-17T19:45:26Z"}
 {"cve_id":null,"ghsa_id":"GHSA-fr9g-2m2h-c27j","origin_repo":null,"packages":null,"reviewed_at":"2023-08-16T21:00:20Z"}
 {"cve_id":"CVE-2026-33442","ghsa_id":"GHSA-fr9j-6mvq-frcv","origin_repo":"kysely-org/kysely","packages":null,"reviewed_at":"2026-03-20T20:48:33Z"}
 {"cve_id":"CVE-2015-0215","ghsa_id":"GHSA-fr9m-pjmm-qx9f","origin_repo":null,"packages":null,"reviewed_at":"2024-01-25T20:43:35Z"}
@@ -31957,6 +31958,7 @@
 {"cve_id":"CVE-2024-51751","ghsa_id":"GHSA-rhm9-gp5p-5248","origin_repo":"gradio-app/gradio","packages":null,"reviewed_at":"2024-11-06T16:29:57Z"}
 {"cve_id":"CVE-2020-36242","ghsa_id":"GHSA-rhm9-p9w5-fwm7","origin_repo":"pyca/cryptography","packages":null,"reviewed_at":"2021-02-10T01:31:02Z"}
 {"cve_id":"CVE-2026-78683","ghsa_id":"GHSA-rhp5-r9x4-f5g2","origin_repo":"nltk/nltk","packages":null,"reviewed_at":"2026-09-08T16:41:11Z"}
+{"cve_id":null,"ghsa_id":"GHSA-rhpm-4qpj-gpx6","origin_repo":"j0k3r/graby","packages":[["composer","j0k3r/graby"]],"reviewed_at":"2026-12-17T19:38:15Z"}
 {"cve_id":"CVE-2024-23173","ghsa_id":"GHSA-rhpm-63w5-79rg","origin_repo":null,"packages":null,"reviewed_at":"2025-09-29T15:21:30Z"}
 {"cve_id":"CVE-2018-17297","ghsa_id":"GHSA-rhq2-2574-78mc","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T21:55:00Z"}
 {"cve_id":"CVE-2021-43831","ghsa_id":"GHSA-rhq2-3vr9-6mcr","origin_repo":"gradio-app/gradio","packages":null,"reviewed_at":"2022-01-18T21:15:21Z"}
@@ -33399,6 +33401,7 @@
 {"cve_id":"CVE-2026-33581","ghsa_id":"GHSA-v8wv-jg3q-qwpq","origin_repo":"openclaw/openclaw","packages":null,"reviewed_at":"2026-03-31T23:54:28Z"}
 {"cve_id":"CVE-2024-41666","ghsa_id":"GHSA-v8wx-v5jq-qhhw","origin_repo":"argoproj/argo-cd","packages":null,"reviewed_at":"2024-07-24T20:54:02Z"}
 {"cve_id":"CVE-2025-66301","ghsa_id":"GHSA-v8x2-fjv7-8hjh","origin_repo":"getgrav/grav","packages":null,"reviewed_at":"2025-12-02T00:36:51Z"}
+{"cve_id":"CVE-2026-68540","ghsa_id":"GHSA-v8x5-rchq-jr47","origin_repo":"fulgur-rs/fulgur","packages":[["rust","fulgur"]],"reviewed_at":"2026-12-17T20:43:17Z"}
 {"cve_id":"CVE-2022-31018","ghsa_id":"GHSA-v8x6-59g4-5g3w","origin_repo":"playframework/playframework","packages":null,"reviewed_at":"2022-06-03T22:18:58Z"}
 {"cve_id":"CVE-2026-55778","ghsa_id":"GHSA-v8x7-r927-cc93","origin_repo":"parse-community/parse-server","packages":null,"reviewed_at":"2026-06-19T19:36:36Z"}
 {"cve_id":"CVE-2022-25896","ghsa_id":"GHSA-v923-w3x8-wh69","origin_repo":null,"packages":null,"reviewed_at":"2022-07-06T21:09:15Z"}
@@ -35402,6 +35405,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-w8jj-cwmc-wgq2","origin_repo":"lin-snow/ech0","packages":null,"reviewed_at":"2026-04-10T19:49:33Z"}
 {"cve_id":"CVE-2025-1945","ghsa_id":"GHSA-w8jq-xcqf-f792","origin_repo":"mmaitre314/picklescan","packages":null,"reviewed_at":"2025-03-10T18:26:35Z"}
 {"cve_id":null,"ghsa_id":"GHSA-w8m4-4v35-v6x3","origin_repo":null,"packages":null,"reviewed_at":"2026-04-29T22:51:44Z"}
+{"cve_id":"CVE-2026-59872","ghsa_id":"GHSA-w8m6-r35w-9xrq","origin_repo":"baserproject/basercms","packages":[["composer","baserproject/basercms"]],"reviewed_at":"2026-12-17T22:23:37Z"}
 {"cve_id":"CVE-2026-26983","ghsa_id":"GHSA-w8mw-frc6-r7m8","origin_repo":"imagemagick/imagemagick","packages":null,"reviewed_at":"2026-02-24T15:46:49Z"}
 {"cve_id":"CVE-2026-41479","ghsa_id":"GHSA-w8p2-r796-3vmq","origin_repo":"authlib/authlib","packages":null,"reviewed_at":"2026-06-08T17:52:04Z"}
 {"cve_id":"CVE-2026-11332","ghsa_id":"GHSA-w8p5-mx5w-cpqj","origin_repo":null,"packages":null,"reviewed_at":"2026-07-16T19:30:13Z"}
