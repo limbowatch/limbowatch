@@ -42,7 +42,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      # Every file Limbowatch reads, by name, and nothing else (OSV-Scanner 2.7.1's lockfile, SBOM and workflow
+      # Every file Limbowatch reads, by name, and nothing else (OSV-Scanner 2.8.0's lockfile, SBOM and workflow
       # readers, and Limbowatch's own). In most repositories that's a handful of files.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

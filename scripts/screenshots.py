@@ -13,7 +13,7 @@
 - home.png: the top of limbo.watch's home page, which is dark in both themes, from a local build without analytics (so
   no consent banner): `limbowatch publish --state <tracker-data>/state --showcase <showcase artifact> --out <dir>`, then --site <dir>.
 
-Needs Google Chrome (CHROME=<path> to override) and OSV-Scanner 2.7.1 on PATH. The GitHub and GitLab screenshots are
+Needs Google Chrome (CHROME=<path> to override) and OSV-Scanner 2.8.0 on PATH. The GitHub and GitLab screenshots are
 captured from a signed-in browser; docs/SCREENSHOTS.md has the steps.
 """
 

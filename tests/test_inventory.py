@@ -69,13 +69,17 @@ def test_osv_scanner_exit_codes() -> None:
         osv_scanner.parse({}, "something else broke", 127, ROOT, _read)
 
 
-def test_osv_scanner_groups_unreadable_files_of_one_kind() -> None:
-    """Several unreadable files of one kind follow the error line, one per tab-indented line (F-131).
-    Recorded from OSV-Scanner 2.7.0, paths rewritten; it drops their leading "/" (F-078)."""
+@pytest.mark.parametrize(
+    "header",
+    ["Error during extraction: (extracting as {})", "Error running {} extractor:"],
+    ids=["2.7", "2.8"],
+)
+def test_osv_scanner_groups_unreadable_files_of_one_kind(header: str) -> None:
+    """One unreadable file follows the header directly, several follow on tab-indented lines (F-131)."""
     stderr = (
-        "Error during extraction: (extracting as java/pomxml) ROOT/a/pom.xml: could not extract pom from "
+        f"{header.format('java/pomxml')} ROOT/a/pom.xml: could not extract pom from "
         "ROOT/a/pom.xml: EOF\n"
-        "Error during extraction: (extracting as javascript/packagelockjson) \n"
+        f"{header.format('javascript/packagelockjson')} \n"
         "\tROOT/w1/package-lock.json: could not extract: invalid character 'x' looking for beginning of object key "
         "string\n"
         "\tROOT/w2/package-lock.json: could not extract: invalid character 'x' looking for beginning of object key "

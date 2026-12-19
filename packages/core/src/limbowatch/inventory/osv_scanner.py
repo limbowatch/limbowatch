@@ -30,14 +30,16 @@ from limbowatch.ecosystems import OFFLINE_ECOSYSTEMS, by_osv
 from limbowatch.inventory import checks
 from limbowatch.models import Dependency, Inventory, Unchecked, UnresolvedDependency
 
-TESTED_VERSION = "2.7.1"  # behaviour verified in F-074 and F-078; 2.7.1 against 2.7.0 in F-153
+TESTED_VERSION = "2.8.0"
 
 # Exit codes (F-078): 0 no findings, 1 findings, 127 an error (e.g. an unreadable lockfile), 128 no lockfiles.
-# One unreadable file of a kind: "Error during extraction: (extracting as java/pomxml) PATH: ERROR". Several of
-# the same kind: that line ends after the kind, and each file follows on its own tab-indented line (F-131).
-_EXTRACT_ERROR = re.compile(r"^Error during extraction: \(extracting as [^)]+\) ?(.*)$")
+# 2.8 names the plugin type. Keep the 2.7 prefix for older installations. Multiple files from the same
+# extractor follow the header on separate tab-indented lines (F-131).
+_EXTRACT_ERROR = re.compile(
+    r"^(?:Error running \S+ extractor:|Error during extraction: \(extracting as [^)]+\)) ?(.*)$"
+)
 _PATH_ERROR = re.compile(r"^(.+?): (.+)$")
-# The resolver's errors, one per pom.xml, each on its own line, the first also after "Error during extraction" (F-132).
+# The resolver's errors appear one per pom.xml, with the first after the plugin header (F-132).
 _FAILED_RESOLUTION = re.compile(r"failed resolution for (.+?): (.+)$")
 MAVEN_PLUGINS = "java/pomxml,transitivedependency/pomxml"
 # Added to the defaults: the actions a GitHub workflow uses (`uses: owner/repo@ref` in .github/workflows/), as GitHub

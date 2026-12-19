@@ -435,7 +435,7 @@ def test_own_feed_cli_pipelines_install_the_release_and_no_image() -> None:
 SEALED = ROOT / "deploy/sealed/github/limbowatch.yml"
 
 # Every file name OSV-Scanner reads in `scan source` (its lockfile and sbom presets: each extractor's FileRequired
-# in osv-scalibr c80efcc, which OSV-Scanner 2.7.1 pins), one example path each. Check again on a new OSV-Scanner.
+# in osv-scalibr 5246807, which OSV-Scanner 2.8.0 pins), one example path each. Check again on a new OSV-Scanner.
 OSV_SCANNER_FILES = [
     "package-lock.json", "npm-shrinkwrap.json", "web/pnpm-lock.yaml", "yarn.lock", "bun.lock",
     "requirements.txt", "api/requirements-dev.txt", "dev-requirements.txt", "Pipfile.lock", "poetry.lock", "pdm.lock",
@@ -480,7 +480,7 @@ def test_sealed_template_checks_out_every_file_the_scan_reads_and_nothing_else(t
     file OSV-Scanner and Limbowatch read (else a dependency would go unreported) and nothing more."""
     from limbowatch.inventory import ci, osv_scanner, upstream
 
-    assert osv_scanner.TESTED_VERSION == "2.7.1", "a new OSV-Scanner: check OSV_SCANNER_FILES against its extractors"
+    assert osv_scanner.TESTED_VERSION == "2.8.0", "a new OSV-Scanner: check OSV_SCANNER_FILES against its extractors"
     checkout = next(s for s in _sealed()["jobs"]["collect"]["steps"] if "actions/checkout@" in s.get("uses", ""))
     assert checkout["with"]["sparse-checkout-cone-mode"] is False and checkout["with"]["persist-credentials"] is False
     ours = [*upstream.UPSTREAM_FILES, *(f"cmake/x{s}" for s in upstream.UPSTREAM_SUFFIXES),

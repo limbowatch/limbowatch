@@ -1,6 +1,6 @@
 """List the dependencies of the popular projects the home page counts (FINDINGS F-203).
 
-    PATH=<dir with osv-scanner 2.7.1>:$PATH uv run --frozen --package limbowatch python scripts/showcase.py \
+    PATH=<dir with osv-scanner 2.8.0>:$PATH uv run --frozen --package limbowatch python scripts/showcase.py \
         --projects tracker/showcase/projects.txt --out showcase.json
 
 For each project: a shallow, blob-less clone of only its dependency files (lockfiles and the manifests next to them;

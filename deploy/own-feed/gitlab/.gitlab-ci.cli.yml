@@ -17,7 +17,7 @@
 
 variables:
   LIMBOWATCH_VERSION: 0.1.0a23
-  OSV_SCANNER_VERSION: 2.7.1
+  OSV_SCANNER_VERSION: 2.8.0
   FOCUS_GROUPS: $CI_PROJECT_NAMESPACE # space-separated GitLab groups whose projects' dependencies to watch
   BUDGET: "3500" # GitHub requests a run
 
