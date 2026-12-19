@@ -35,6 +35,7 @@
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/Azure/draft","path":"github.com/Azure/draft"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Azure/go-ntlmssp","path":"github.com/Azure/go-ntlmssp"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/BishopFox/sliver","path":"github.com/BishopFox/sliver"}
+{"checked_at":"2026-12-19T06:36:05Z","module":"github.com/ChainSafe/go-schnorrkel","path":"github.com/ChainSafe/go-schnorrkel"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/CosmWasm/wasmd","path":"github.com/CosmWasm/wasmd"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/CosmWasm/wasmvm","path":"github.com/CosmWasm/wasmvm"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/CosmWasm/wasmvm/v2","path":"github.com/CosmWasm/wasmvm/v2"}
@@ -601,6 +602,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/codenotary/immudb","path":"github.com/codenotary/immudb/pkg/client"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/coder/coder","path":"github.com/coder/coder"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/coder/coder/v2","path":"github.com/coder/coder/v2"}
+{"checked_at":"2026-12-19T06:36:05Z","module":"github.com/coder/websocket","path":"github.com/coder/websocket"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cometbft/cometbft","path":"github.com/cometbft/cometbft"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/cometbft/cometbft","path":"github.com/cometbft/cometbft/light"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/concourse/dex","path":"github.com/concourse/dex"}
@@ -791,6 +793,7 @@
 {"checked_at":"2026-11-12T15:50:47Z","module":"github.com/getfider/fider","path":"github.com/getfider/fider"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/getkin/kin-openapi","path":"github.com/getkin/kin-openapi"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/getkin/kin-openapi","path":"github.com/getkin/kin-openapi/openapi3filter"}
+{"checked_at":"2026-12-19T06:36:05Z","module":"github.com/getplumber/plumber","path":"github.com/getplumber/plumber"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/getsops/sops/v3","path":"github.com/getsops/sops/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/git-lfs/git-lfs","path":"github.com/git-lfs/git-lfs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/git-lfs/git-lfs/v3","path":"github.com/git-lfs/git-lfs/v3"}
@@ -1203,6 +1206,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/platform-mesh/kubernetes-graphql-gateway","path":"github.com/platform-mesh/kubernetes-graphql-gateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/play-with-docker/play-with-docker","path":"github.com/play-with-docker/play-with-docker"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/plentico/plenti","path":"github.com/plentico/plenti"}
+{"checked_at":"2026-12-19T06:36:05Z","module":"github.com/plgd-dev/go-coap/v3","path":"github.com/plgd-dev/go-coap/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pocket-id/pocket-id","path":"github.com/pocket-id/pocket-id"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pocket-id/pocket-id/backend","path":"github.com/pocket-id/pocket-id/backend"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/pocketbase/pocketbase","path":"github.com/pocketbase/pocketbase"}
