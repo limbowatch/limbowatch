@@ -916,6 +916,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/huandu/facebook/v2","path":"github.com/huandu/facebook/v2"}
 {"checked_at":"2026-11-10T02:46:18Z","module":"github.com/huandu/go-sqlbuilder","path":"github.com/huandu/go-sqlbuilder"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/hydraide/hydraide","path":"github.com/hydraide/hydraide"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"github.com/hyperledger/fabric","path":"github.com/hyperledger/fabric"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/hyperledger/fabric-ca","path":"github.com/hyperledger/fabric-ca"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/identrail/identrail","path":"github.com/identrail/identrail"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/imgproxy/imgproxy","path":"github.com/imgproxy/imgproxy"}
@@ -937,6 +938,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ipld/go-codec-dagpb","path":"github.com/ipld/go-codec-dagpb"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ipld/go-ipld-prime","path":"github.com/ipld/go-ipld-prime"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ipld/go-ipld-prime","path":"github.com/ipld/go-ipld-prime/codec/json"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"github.com/ipni/index-provider","path":"github.com/ipni/index-provider"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"github.com/ipni/storetheindex","path":"github.com/ipni/storetheindex"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/iskorotkov/avro/v2","path":"github.com/iskorotkov/avro/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/ixofoundation/ixo-blockchain","path":"github.com/ixofoundation/ixo-blockchain"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/j3ssie/osmedeus","path":"github.com/j3ssie/osmedeus"}
@@ -1249,6 +1252,7 @@
 {"checked_at":"2026-11-28T15:51:57Z","module":"github.com/roadrunner-server/http/v6","path":"github.com/roadrunner-server/http/v6"}
 {"checked_at":"2026-12-03T05:50:33Z","module":"github.com/robotraconteur/robotraconteur_go","path":"github.com/robotraconteur/robotraconteur_go"}
 {"checked_at":"2026-12-11T06:50:18Z","module":"github.com/rook/rook","path":"github.com/rook/rook"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"github.com/rudderlabs/rudder-server","path":"github.com/rudderlabs/rudder-server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/runatlantis/atlantis","path":"github.com/runatlantis/atlantis"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/gosaml2","path":"github.com/russellhaering/gosaml2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/russellhaering/goxmldsig","path":"github.com/russellhaering/goxmldsig"}
@@ -1307,6 +1311,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/telepresenceio/telepresence"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/teslamotors/fleet-telemetry","path":"github.com/teslamotors/fleet-telemetry/server/streaming"}
 {"checked_at":"2026-12-04T09:17:08Z","module":"github.com/tg123/sshpiper","path":"github.com/tg123/sshpiper"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"github.com/tg123/sshpiper/cmd/sshpiperd","path":"github.com/tg123/sshpiper/cmd/sshpiperd"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tharsis/ethermint","path":"github.com/tharsis/ethermint"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/tharsis/evmos","path":"github.com/tharsis/evmos"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/theagentrouter/agent-router"}
@@ -1461,6 +1466,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"pkg.go.dev/github.com/redis/go-redis/v9"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"pkg.jsn.cam/caddy-defender","path":"pkg.jsn.cam/caddy-defender"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"sigs.k8s.io/aws-load-balancer-controller","path":"sigs.k8s.io/aws-load-balancer-controller"}
+{"checked_at":"2026-12-20T06:35:47Z","module":"sigs.k8s.io/cluster-api-provider-azure","path":"sigs.k8s.io/cluster-api-provider-azure"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"software.sslmate.com/src/go-pkcs12","path":"software.sslmate.com/src/go-pkcs12"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"stdlib"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"teler.app"}

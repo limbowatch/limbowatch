@@ -3728,7 +3728,7 @@
 {"cve_id":"CVE-2021-42228","ghsa_id":"GHSA-3ww4-cp53-6g2x","origin_repo":null,"packages":null,"reviewed_at":"2021-10-15T17:38:56Z"}
 {"cve_id":"CVE-2023-50782","ghsa_id":"GHSA-3ww4-gg4f-jr7f","origin_repo":null,"packages":null,"reviewed_at":"2024-02-05T23:04:50Z"}
 {"cve_id":"CVE-2026-34360","ghsa_id":"GHSA-3ww8-jw56-9f5h","origin_repo":"hapifhir/org.hl7.fhir.core","packages":null,"reviewed_at":"2026-03-30T17:21:28Z"}
-{"cve_id":"CVE-2026-140250","ghsa_id":"GHSA-3wwj-8j6r-q339","origin_repo":"isaacs/node-tar","packages":null,"reviewed_at":"2026-12-02T00:54:08Z"}
+{"cve_id":"CVE-2026-140250","ghsa_id":"GHSA-3wwj-8j6r-q339","origin_repo":"isaacs/node-tar","packages":[["npm","tar"]],"reviewed_at":"2026-12-02T00:54:08Z"}
 {"cve_id":"CVE-2022-0666","ghsa_id":"GHSA-3wwj-wh2w-g4xp","origin_repo":null,"packages":null,"reviewed_at":"2022-02-23T15:04:54Z"}
 {"cve_id":null,"ghsa_id":"GHSA-3wwm-hjv7-23r3","origin_repo":"pyload/pyload","packages":null,"reviewed_at":"2025-07-30T13:18:38Z"}
 {"cve_id":"CVE-2025-24359","ghsa_id":"GHSA-3wwr-3g9f-9gc7","origin_repo":"lmfit/asteval","packages":null,"reviewed_at":"2025-01-24T18:45:30Z"}
