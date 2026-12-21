@@ -814,6 +814,7 @@
 {"checked_at":"2026-11-29T15:58:40Z","module":"github.com/go-gost/gosocks5","path":"github.com/go-gost/gosocks5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-jose/go-jose/v3","path":"github.com/go-jose/go-jose/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-jose/go-jose/v4","path":"github.com/go-jose/go-jose/v4"}
+{"checked_at":"2026-12-21T06:29:43Z","module":"github.com/go-mysql-org/go-mysql","path":"github.com/go-mysql-org/go-mysql"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/jsonpointer","path":"github.com/go-openapi/jsonpointer"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/jsonreference","path":"github.com/go-openapi/jsonreference"}
 {"checked_at":"2026-11-22T15:06:10Z","module":"github.com/go-openapi/runtime","path":"github.com/go-openapi/runtime"}
@@ -1220,6 +1221,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/project-zot/zot"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/projectcapsule/capsule","path":"github.com/projectcapsule/capsule"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/projectcapsule/capsule-proxy","path":"github.com/projectcapsule/capsule-proxy"}
+{"checked_at":"2026-12-21T06:29:43Z","module":"github.com/projectcontour/contour","path":"github.com/projectcontour/contour"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/projectdiscovery/interactsh","path":"github.com/projectdiscovery/interactsh"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/projectdiscovery/nuclei","path":"github.com/projectdiscovery/nuclei"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/projectdiscovery/nuclei/v3","path":"github.com/projectdiscovery/nuclei/v3"}
@@ -1269,6 +1271,7 @@
 {"checked_at":"2026-12-11T06:50:18Z","module":"github.com/semihalev/sdns","path":"github.com/semihalev/sdns"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/shellhub-io/shellhub","path":"github.com/shellhub-io/shellhub"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/shi-gg/linkdave","path":"github.com/shi-gg/linkdave"}
+{"checked_at":"2026-12-21T06:29:43Z","module":"github.com/siddontang/go-mysql","path":"github.com/siddontang/go-mysql"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/siderolabs/talos","path":"github.com/siderolabs/talos"}
 {"checked_at":"2026-12-11T06:50:18Z","module":"github.com/signintech/gopdf","path":"github.com/signintech/gopdf"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/sigstore/cosign","path":"github.com/sigstore/cosign"}
