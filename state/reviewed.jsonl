@@ -72,6 +72,7 @@
 {"cve_id":"CVE-2022-31052","ghsa_id":"GHSA-22p3-qrh9-cx32","origin_repo":"matrix-org/synapse","packages":null,"reviewed_at":"2022-06-29T21:51:23Z"}
 {"cve_id":"CVE-2026-54706","ghsa_id":"GHSA-22p9-r2f5-22mf","origin_repo":"onionshare/onionshare","packages":null,"reviewed_at":"2026-07-31T16:31:37Z"}
 {"cve_id":"CVE-2026-48801","ghsa_id":"GHSA-22p9-wv53-3rq4","origin_repo":"markdown-it/linkify-it","packages":null,"reviewed_at":"2026-06-26T20:47:58Z"}
+{"cve_id":"CVE-2026-59182","ghsa_id":"GHSA-22pj-m7g6-rh43","origin_repo":"shellhub-io/shellhub","packages":[["go","github.com/shellhub-io/shellhub"]],"reviewed_at":"2026-12-21T15:02:00Z"}
 {"cve_id":"CVE-2013-4752","ghsa_id":"GHSA-22pv-7v9j-hqxp","origin_repo":null,"packages":null,"reviewed_at":"2023-08-17T22:51:04Z"}
 {"cve_id":"CVE-2025-29925","ghsa_id":"GHSA-22q5-9phm-744v","origin_repo":"xwiki/xwiki-platform","packages":null,"reviewed_at":"2025-03-19T20:34:43Z"}
 {"cve_id":"CVE-2013-1865","ghsa_id":"GHSA-22q6-wwq7-2jj9","origin_repo":null,"packages":null,"reviewed_at":"2023-02-08T18:06:23Z"}
@@ -7535,6 +7536,7 @@
 {"cve_id":"CVE-2020-8927","ghsa_id":"GHSA-5v8v-66v8-mwm7","origin_repo":null,"packages":[["nuget","Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.android-x86"],["nuget","Microsoft.NETCore.App.Runtime.AOT.linux-x64.Cross.browser-wasm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.android-x86"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.browser-wasm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.ios-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.iossimulator-x86"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.maccatalyst-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvos-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.osx-x64.Cross.tvossimulator-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-x86.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm"],["nuget","Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.browser-wasm.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.linux-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.AOT.osx-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.linux-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.LLVM.osx-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.android-x86.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.browser-wasm"],["nuget","Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.browser-wasm.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.ios-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.iossimulator-x86.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.linux-arm"],["nuget","Microsoft.NETCore.App.Runtime.Mono.linux-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.linux-musl-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.linux-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.maccatalyst-x64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.osx-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.osx-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvos-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvos-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-arm64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.arm64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.tvossimulator-x64.Msi.x86"],["nuget","Microsoft.NETCore.App.Runtime.Mono.win-x64"],["nuget","Microsoft.NETCore.App.Runtime.Mono.win-x86"],["nuget","Microsoft.NETCore.App.Runtime.browser-wasm"],["nuget","Microsoft.NETCore.App.Runtime.linux-arm"],["nuget","Microsoft.NETCore.App.Runtime.linux-arm64"],["nuget","Microsoft.NETCore.App.Runtime.linux-musl-arm"],["nuget","Microsoft.NETCore.App.Runtime.linux-musl-arm64"],["nuget","Microsoft.NETCore.App.Runtime.linux-musl-x64"],["nuget","Microsoft.NETCore.App.Runtime.linux-x64"],["nuget","Microsoft.NETCore.App.Runtime.osx-arm64"],["nuget","Microsoft.NETCore.App.Runtime.osx-x64"],["nuget","Microsoft.NETCore.App.Runtime.win-arm"],["nuget","Microsoft.NETCore.App.Runtime.win-arm64"],["nuget","Microsoft.NETCore.App.Runtime.win-x64"],["nuget","Microsoft.NETCore.App.Runtime.win-x86"],["pip","brotli"],["pip","brotlicffi"],["pip","brotlipy"],["rust","compu-brotli-sys"]],"reviewed_at":"2022-06-16T23:47:42Z"}
 {"cve_id":"CVE-2022-23532","ghsa_id":"GHSA-5v8v-gwmw-qw97","origin_repo":"neo4j-contrib/neo4j-apoc-procedures","packages":[["maven","org.neo4j.procedure:apoc"]],"reviewed_at":"2023-01-13T21:28:46Z"}
 {"cve_id":"CVE-2026-37977","ghsa_id":"GHSA-5v8v-xvjv-57x7","origin_repo":null,"packages":null,"reviewed_at":"2026-04-08T00:08:09Z"}
+{"cve_id":"CVE-2026-134166","ghsa_id":"GHSA-5v8x-rm7w-m4c7","origin_repo":"nodeca/probe-image-size","packages":[["npm","probe-image-size"]],"reviewed_at":"2026-12-21T22:55:17Z"}
 {"cve_id":null,"ghsa_id":"GHSA-5v93-9mqw-p9mh","origin_repo":"open-web3-stack/open-runtime-module-library","packages":null,"reviewed_at":"2025-02-14T17:26:08Z"}
 {"cve_id":"CVE-2022-3290","ghsa_id":"GHSA-5v95-j4rr-6f3c","origin_repo":null,"packages":null,"reviewed_at":"2022-09-30T00:51:30Z"}
 {"cve_id":"CVE-2021-22538","ghsa_id":"GHSA-5v95-v8c8-3rh6","origin_repo":"google/exposure-notifications-verification-server","packages":null,"reviewed_at":"2021-05-20T22:26:21Z"}
@@ -10604,6 +10606,7 @@
 {"cve_id":"CVE-2026-39388","ghsa_id":"GHSA-7ccv-rp6m-rffr","origin_repo":"openbao/openbao","packages":null,"reviewed_at":"2026-04-21T17:26:42Z"}
 {"cve_id":"CVE-2025-59035","ghsa_id":"GHSA-7cf7-9wrr-vrf4","origin_repo":"indico/indico","packages":null,"reviewed_at":"2025-09-10T20:28:08Z"}
 {"cve_id":"CVE-2026-55501","ghsa_id":"GHSA-7cfm-pqrj-xgq7","origin_repo":"decolua/9router","packages":null,"reviewed_at":"2026-07-06T21:46:20Z"}
+{"cve_id":"CVE-2026-92543","ghsa_id":"GHSA-7cfq-22r6-qp73","origin_repo":"moby/moby","packages":[["go","github.com/docker/docker"],["go","github.com/moby/moby/v2"]],"reviewed_at":"2026-12-21T22:36:26Z"}
 {"cve_id":"CVE-2026-44778","ghsa_id":"GHSA-7cfq-5mhv-jrp9","origin_repo":"inspektor-gadget/inspektor-gadget","packages":null,"reviewed_at":"2026-06-22T20:35:42Z"}
 {"cve_id":"CVE-2015-5467","ghsa_id":"GHSA-7cfq-72w2-24q4","origin_repo":null,"packages":null,"reviewed_at":"2023-09-21T16:55:31Z"}
 {"cve_id":"CVE-2025-4759","ghsa_id":"GHSA-7cfr-5cjf-32p4","origin_repo":null,"packages":null,"reviewed_at":"2025-05-16T21:45:31Z"}
@@ -11202,6 +11205,7 @@
 {"cve_id":"CVE-2025-24372","ghsa_id":"GHSA-7pq5-qcp6-mcww","origin_repo":"ckan/ckan","packages":null,"reviewed_at":"2025-02-05T17:41:33Z"}
 {"cve_id":"CVE-2025-22146","ghsa_id":"GHSA-7pq6-v88g-wf3w","origin_repo":"getsentry/sentry","packages":null,"reviewed_at":"2025-01-15T21:25:27Z"}
 {"cve_id":"CVE-2025-59941","ghsa_id":"GHSA-7pq9-rf9p-wcrf","origin_repo":"filecoin-project/go-f3","packages":null,"reviewed_at":"2025-09-29T20:40:02Z"}
+{"cve_id":"CVE-2026-134165","ghsa_id":"GHSA-7pqp-3q23-mwr8","origin_repo":"nodeca/probe-image-size","packages":[["npm","probe-image-size"]],"reviewed_at":"2026-12-21T22:55:04Z"}
 {"cve_id":"CVE-2026-19693","ghsa_id":"GHSA-7pqw-9j4j-h8q3","origin_repo":null,"packages":null,"reviewed_at":"2026-09-08T20:42:52Z"}
 {"cve_id":"CVE-2019-8140","ghsa_id":"GHSA-7pr3-34rg-g53m","origin_repo":null,"packages":null,"reviewed_at":"2024-01-10T16:10:57Z"}
 {"cve_id":"CVE-2021-41109","ghsa_id":"GHSA-7pr3-p5fm-8r9x","origin_repo":"parse-community/parse-server","packages":null,"reviewed_at":"2021-09-30T16:43:12Z"}
@@ -12652,6 +12656,7 @@
 {"cve_id":"CVE-2025-27892","ghsa_id":"GHSA-8g35-7rmw-7f59","origin_repo":"shopware/shopware","packages":[["composer","shopware/core"],["composer","shopware/platform"]],"reviewed_at":"2025-04-08T16:33:06Z"}
 {"cve_id":"CVE-2022-40487","ghsa_id":"GHSA-8g35-prrr-gxxf","origin_repo":null,"packages":null,"reviewed_at":"2022-11-01T21:38:06Z"}
 {"cve_id":"CVE-2024-27097","ghsa_id":"GHSA-8g38-3m6v-232j","origin_repo":"ckan/ckan","packages":null,"reviewed_at":"2024-03-13T15:30:03Z"}
+{"cve_id":"CVE-2026-145573","ghsa_id":"GHSA-8g3h-c45c-7pg3","origin_repo":"ultrajson/ultrajson","packages":[["pip","ultrajson"]],"reviewed_at":"2026-12-21T22:56:07Z"}
 {"cve_id":null,"ghsa_id":"GHSA-8g3r-968r-c644","origin_repo":null,"packages":null,"reviewed_at":"2020-08-31T18:54:12Z"}
 {"cve_id":"CVE-2016-3269","ghsa_id":"GHSA-8g43-4g4j-g9r5","origin_repo":null,"packages":null,"reviewed_at":"2023-07-31T20:04:27Z"}
 {"cve_id":"CVE-2002-2006","ghsa_id":"GHSA-8g4f-fh7f-4fwh","origin_repo":null,"packages":null,"reviewed_at":"2024-02-12T20:18:08Z"}
@@ -16549,6 +16554,7 @@
 {"cve_id":"CVE-2018-1337","ghsa_id":"GHSA-cfw5-v7cw-69cw","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T21:31:24Z"}
 {"cve_id":"CVE-2026-44182","ghsa_id":"GHSA-cfw7-6c5v-2wjq","origin_repo":"jupyter-server/enterprise_gateway","packages":null,"reviewed_at":"2026-06-03T21:37:16Z"}
 {"cve_id":null,"ghsa_id":"GHSA-cfwc-xjfp-44jg","origin_repo":null,"packages":null,"reviewed_at":"2020-08-31T18:59:23Z"}
+{"cve_id":"CVE-2026-107588","ghsa_id":"GHSA-cfx6-c7xx-c77g","origin_repo":"vaadin/web-components","packages":[["maven","com.vaadin:vaadin"],["maven","com.vaadin:vaadin-charts-flow"],["maven","com.vaadin:vaadin-charts-flow-svg-generator"],["npm","@vaadin/charts"]],"reviewed_at":"2026-12-22T00:15:23Z"}
 {"cve_id":"CVE-2021-29593","ghsa_id":"GHSA-cfx7-2xpc-8w4h","origin_repo":"tensorflow/tensorflow","packages":null,"reviewed_at":"2021-05-18T15:44:05Z"}
 {"cve_id":null,"ghsa_id":"GHSA-cfxh-frx4-9gjg","origin_repo":"spscommerce/woodland","packages":null,"reviewed_at":"2023-12-15T03:13:18Z"}
 {"cve_id":"CVE-2017-16107","ghsa_id":"GHSA-cfxm-4p54-5w7h","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T21:31:27Z"}
@@ -18011,6 +18017,7 @@
 {"cve_id":"CVE-2016-10659","ghsa_id":"GHSA-f757-9c4x-chff","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T21:33:54Z"}
 {"cve_id":"CVE-2026-20896","ghsa_id":"GHSA-f75j-4cw6-rmx4","origin_repo":"go-gitea/gitea","packages":null,"reviewed_at":"2026-07-21T20:28:58Z"}
 {"cve_id":null,"ghsa_id":"GHSA-f75p-x5vm-83qp","origin_repo":null,"packages":null,"reviewed_at":"2024-05-30T13:02:41Z"}
+{"cve_id":"CVE-2026-139877","ghsa_id":"GHSA-f763-mv98-7rv9","origin_repo":"sidorares/node-mysql2","packages":[["npm","mysql2"]],"reviewed_at":"2026-12-21T19:32:13Z"}
 {"cve_id":"CVE-2022-0414","ghsa_id":"GHSA-f768-8pvq-mm6r","origin_repo":null,"packages":null,"reviewed_at":"2022-02-01T15:33:18Z"}
 {"cve_id":"CVE-2026-46554","ghsa_id":"GHSA-f76x-f9vj-92jv","origin_repo":"nocodb/nocodb","packages":null,"reviewed_at":"2026-05-21T20:39:53Z"}
 {"cve_id":"CVE-2022-35948","ghsa_id":"GHSA-f772-66g8-q5h3","origin_repo":"nodejs/undici","packages":null,"reviewed_at":"2022-08-18T19:02:56Z"}
@@ -19495,6 +19502,7 @@
 {"cve_id":"CVE-2024-27320","ghsa_id":"GHSA-g2m8-f3x2-qprw","origin_repo":null,"packages":null,"reviewed_at":"2024-09-12T19:49:53Z"}
 {"cve_id":"CVE-2023-30855","ghsa_id":"GHSA-g2mc-fqqc-hxg3","origin_repo":"pimcore/pimcore","packages":null,"reviewed_at":"2023-05-02T16:43:08Z"}
 {"cve_id":"CVE-2026-34732","ghsa_id":"GHSA-g2mg-cgr6-vmv7","origin_repo":"wwbn/avideo","packages":null,"reviewed_at":"2026-04-01T21:05:59Z"}
+{"cve_id":"CVE-2026-149638","ghsa_id":"GHSA-g2p2-75pc-2pm6","origin_repo":"vaadin/flow","packages":[["maven","com.vaadin:flow-server"],["maven","com.vaadin:vaadin"],["maven","com.vaadin:vaadin-core"]],"reviewed_at":"2026-12-22T00:58:44Z"}
 {"cve_id":"CVE-2026-32129","ghsa_id":"GHSA-g2p6-hh5v-7hfm","origin_repo":"stellar/rs-soroban-poseidon","packages":null,"reviewed_at":"2026-03-13T15:40:31Z"}
 {"cve_id":"CVE-2016-10607","ghsa_id":"GHSA-g2pf-qjgf-6fw3","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T21:35:55Z"}
 {"cve_id":"CVE-2026-33132","ghsa_id":"GHSA-g2pf-ww5m-2r9m","origin_repo":"zitadel/zitadel","packages":null,"reviewed_at":"2026-03-18T17:25:41Z"}
@@ -21174,6 +21182,7 @@
 {"cve_id":"CVE-2026-32179","ghsa_id":"GHSA-gvvw-8j96-8g5r","origin_repo":"microsoft/msquic","packages":null,"reviewed_at":"2026-04-16T01:04:03Z"}
 {"cve_id":null,"ghsa_id":"GHSA-gvvw-rr8m-fj76","origin_repo":null,"packages":null,"reviewed_at":"2025-01-27T12:30:28Z"}
 {"cve_id":null,"ghsa_id":"GHSA-gvvx-fc6p-2h9x","origin_repo":null,"packages":null,"reviewed_at":"2023-08-21T20:46:50Z"}
+{"cve_id":"CVE-2026-134164","ghsa_id":"GHSA-gvwc-5hr5-44p8","origin_repo":"nodeca/probe-image-size","packages":[["npm","probe-image-size"]],"reviewed_at":"2026-12-21T22:54:31Z"}
 {"cve_id":"CVE-2024-57086","ghsa_id":"GHSA-gvwq-6fmx-28xm","origin_repo":null,"packages":null,"reviewed_at":"2025-04-10T12:50:02Z"}
 {"cve_id":"CVE-2026-59875","ghsa_id":"GHSA-gvwx-54wh-qm9j","origin_repo":"isaacs/node-tar","packages":null,"reviewed_at":"2026-07-20T21:51:12Z"}
 {"cve_id":"CVE-2026-23980","ghsa_id":"GHSA-gvxg-9hqx-f4rg","origin_repo":null,"packages":null,"reviewed_at":"2026-02-26T15:28:27Z"}
@@ -22176,6 +22185,7 @@
 {"cve_id":"CVE-2025-24884","ghsa_id":"GHSA-hcr5-wv4p-h2g2","origin_repo":"richardoc/kube-audit-rest","packages":null,"reviewed_at":"2025-01-29T20:47:51Z"}
 {"cve_id":"CVE-2024-34693","ghsa_id":"GHSA-hcr7-cqwc-q5gq","origin_repo":null,"packages":null,"reviewed_at":"2024-06-20T16:15:09Z"}
 {"cve_id":"CVE-2025-24016","ghsa_id":"GHSA-hcrc-79hj-m3qh","origin_repo":"wazuh/wazuh","packages":null,"reviewed_at":"2025-04-22T16:53:39Z"}
+{"cve_id":"CVE-2026-120326","ghsa_id":"GHSA-hcrc-q55c-m29x","origin_repo":"vaadin/flow","packages":[["maven","com.vaadin:flow-server"],["maven","com.vaadin:vaadin"],["maven","com.vaadin:vaadin-core"]],"reviewed_at":"2026-12-22T00:15:37Z"}
 {"cve_id":"CVE-2025-25283","ghsa_id":"GHSA-hcrg-fc28-fcg5","origin_repo":"jkroso/parse-duration","packages":null,"reviewed_at":"2025-02-12T19:45:51Z"}
 {"cve_id":"CVE-2023-24451","ghsa_id":"GHSA-hcvf-pfrm-jxgf","origin_repo":null,"packages":null,"reviewed_at":"2023-02-02T23:17:24Z"}
 {"cve_id":"CVE-2024-23329","ghsa_id":"GHSA-hcvp-2cc7-jrwr","origin_repo":"dgtlmoon/changedetection.io","packages":null,"reviewed_at":"2024-01-23T12:50:59Z"}
@@ -24761,6 +24771,7 @@
 {"cve_id":"CVE-2026-112937","ghsa_id":"GHSA-jqc4-5cvw-7w85","origin_repo":"tox-dev/filelock","packages":null,"reviewed_at":"2026-10-23T22:28:41Z"}
 {"cve_id":null,"ghsa_id":"GHSA-jqc5-2p7q-fqfc","origin_repo":"hynetworks/hysteria","packages":null,"reviewed_at":"2026-06-26T20:19:01Z"}
 {"cve_id":"CVE-2026-24686","ghsa_id":"GHSA-jqc5-w2xx-5vq4","origin_repo":"theupdateframework/go-tuf","packages":null,"reviewed_at":"2026-01-26T23:49:55Z"}
+{"cve_id":"CVE-2026-149205","ghsa_id":"GHSA-jqc8-qjfv-5m6r","origin_repo":"zarr-developers/numcodecs","packages":[["pip","numcodecs"]],"reviewed_at":"2026-12-21T22:57:01Z"}
 {"cve_id":"CVE-2026-90711","ghsa_id":"GHSA-jqcg-44mw-7w3h","origin_repo":"jshttp/proxy-addr","packages":null,"reviewed_at":"2026-10-05T23:30:26Z"}
 {"cve_id":null,"ghsa_id":"GHSA-jqcp-xc3v-f446","origin_repo":null,"packages":null,"reviewed_at":"2025-01-29T22:19:01Z"}
 {"cve_id":"CVE-2026-32286","ghsa_id":"GHSA-jqcq-xjh3-6g23","origin_repo":null,"packages":null,"reviewed_at":"2026-03-18T13:00:31Z"}
@@ -29198,6 +29209,7 @@
 {"cve_id":"CVE-2022-39312","ghsa_id":"GHSA-q4qq-jhjv-7rh2","origin_repo":"dataease/dataease","packages":null,"reviewed_at":"2022-10-18T18:05:36Z"}
 {"cve_id":"CVE-2022-35589","ghsa_id":"GHSA-q4qv-3x58-rxmh","origin_repo":null,"packages":null,"reviewed_at":"2022-08-18T19:09:10Z"}
 {"cve_id":"CVE-2019-7726","ghsa_id":"GHSA-q4qv-fmwc-qxpx","origin_repo":null,"packages":null,"reviewed_at":"2021-04-07T22:06:28Z"}
+{"cve_id":"CVE-2026-149639","ghsa_id":"GHSA-q4r3-45q2-2846","origin_repo":"vaadin/flow","packages":[["maven","com.vaadin:flow-client"],["maven","com.vaadin:flow-server"],["maven","com.vaadin:vaadin"],["maven","com.vaadin:vaadin-core"]],"reviewed_at":"2026-12-22T00:23:56Z"}
 {"cve_id":"CVE-2026-30836","ghsa_id":"GHSA-q4r8-xm5f-56gw","origin_repo":"smallstep/certificates","packages":null,"reviewed_at":"2026-03-19T16:27:53Z"}
 {"cve_id":"CVE-2021-39132","ghsa_id":"GHSA-q4rf-3fhx-88pf","origin_repo":"rundeck/rundeck","packages":null,"reviewed_at":"2021-08-30T22:03:16Z"}
 {"cve_id":"CVE-2025-9095","ghsa_id":"GHSA-q4rg-7cjj-5r86","origin_repo":null,"packages":null,"reviewed_at":"2025-08-19T16:10:18Z"}
@@ -31595,6 +31607,7 @@
 {"cve_id":"CVE-2026-33504","ghsa_id":"GHSA-r9w3-57w2-gch2","origin_repo":"ory/hydra","packages":null,"reviewed_at":"2026-03-20T20:55:04Z"}
 {"cve_id":"CVE-2022-24802","ghsa_id":"GHSA-r9w3-g83q-m6hq","origin_repo":"rebeccastevens/deepmerge-ts","packages":null,"reviewed_at":"2022-04-01T17:26:03Z"}
 {"cve_id":"CVE-2020-7955","ghsa_id":"GHSA-r9w6-rhh9-7v53","origin_repo":null,"packages":null,"reviewed_at":"2021-07-27T15:08:01Z"}
+{"cve_id":"CVE-2026-137058","ghsa_id":"GHSA-r9w7-75q6-r884","origin_repo":"harrisiirak/cron-parser","packages":[["npm","cron-parser"]],"reviewed_at":"2026-12-21T22:41:27Z"}
 {"cve_id":null,"ghsa_id":"GHSA-r9w8-h9r3-54w4","origin_repo":"sveltejs/devalue","packages":null,"reviewed_at":"2026-10-01T15:15:56Z"}
 {"cve_id":"CVE-2026-2666","ghsa_id":"GHSA-r9wp-qq53-qvjx","origin_repo":null,"packages":null,"reviewed_at":"2026-02-19T20:30:51Z"}
 {"cve_id":"CVE-2026-39308","ghsa_id":"GHSA-r9x3-wx45-2v7f","origin_repo":"mervinpraison/praisonai","packages":null,"reviewed_at":"2026-04-06T23:09:19Z"}
@@ -32401,6 +32414,7 @@
 {"cve_id":"CVE-2022-1064","ghsa_id":"GHSA-rr8m-29g8-8cgc","origin_repo":null,"packages":null,"reviewed_at":"2022-03-30T16:42:34Z"}
 {"cve_id":"CVE-2026-75598","ghsa_id":"GHSA-rr8v-fxxf-c986","origin_repo":"gradleup/shadow","packages":null,"reviewed_at":"2026-11-09T21:48:13Z"}
 {"cve_id":"CVE-2023-25767","ghsa_id":"GHSA-rr93-7c6x-8v4v","origin_repo":null,"packages":null,"reviewed_at":"2023-02-15T18:33:24Z"}
+{"cve_id":"CVE-2026-137940","ghsa_id":"GHSA-rr9w-vmjp-9cg9","origin_repo":"python-pillow/pillow","packages":[["pip","pillow"]],"reviewed_at":"2026-12-22T00:26:04Z"}
 {"cve_id":"CVE-2020-28472","ghsa_id":"GHSA-rrc9-gqf8-8rwg","origin_repo":null,"packages":null,"reviewed_at":"2021-04-06T20:37:10Z"}
 {"cve_id":"CVE-2026-44545","ghsa_id":"GHSA-rrc9-mx66-ffcm","origin_repo":null,"packages":null,"reviewed_at":"2026-07-11T22:53:32Z"}
 {"cve_id":"CVE-2023-30867","ghsa_id":"GHSA-rrcg-jwr5-32g7","origin_repo":null,"packages":null,"reviewed_at":"2023-12-16T00:46:25Z"}
@@ -33000,6 +33014,7 @@
 {"cve_id":"CVE-2023-49276","ghsa_id":"GHSA-v4v2-8h88-65qj","origin_repo":"louislam/uptime-kuma","packages":null,"reviewed_at":"2023-11-24T16:54:20Z"}
 {"cve_id":"CVE-2016-4042","ghsa_id":"GHSA-v4vj-49m5-wjhw","origin_repo":null,"packages":null,"reviewed_at":"2024-04-29T16:51:12Z"}
 {"cve_id":"CVE-2014-8328","ghsa_id":"GHSA-v4vm-gj2x-6qhm","origin_repo":null,"packages":null,"reviewed_at":"2023-08-15T22:34:06Z"}
+{"cve_id":"CVE-2024-52808","ghsa_id":"GHSA-v4w4-w6jm-frqw","origin_repo":"mindersec/minder","packages":[["go","github.com/mindersec/minder"]],"reviewed_at":"2026-12-21T15:00:42Z"}
 {"cve_id":"CVE-2016-9015","ghsa_id":"GHSA-v4w5-p2hg-8fh6","origin_repo":null,"packages":null,"reviewed_at":"2023-07-31T20:59:18Z"}
 {"cve_id":"CVE-2023-22479","ghsa_id":"GHSA-v4w5-r2xc-7f8h","origin_repo":"1panel-dev/kubepi","packages":null,"reviewed_at":"2023-01-09T21:57:10Z"}
 {"cve_id":"CVE-2026-23842","ghsa_id":"GHSA-v4w8-49pv-mf72","origin_repo":"gunthercox/chatterbot","packages":null,"reviewed_at":"2026-01-20T18:36:17Z"}
@@ -37579,6 +37594,7 @@
 {"cve_id":"CVE-2023-44483","ghsa_id":"GHSA-xfrj-6vvc-3xm2","origin_repo":null,"packages":null,"reviewed_at":"2023-10-20T22:59:19Z"}
 {"cve_id":"CVE-2021-32681","ghsa_id":"GHSA-xfrw-hxr5-ghqf","origin_repo":"wagtail/wagtail","packages":null,"reviewed_at":"2021-06-17T18:56:56Z"}
 {"cve_id":"CVE-2021-21632","ghsa_id":"GHSA-xfrw-pcmc-r2p3","origin_repo":null,"packages":null,"reviewed_at":"2022-12-15T17:25:38Z"}
+{"cve_id":"CVE-2026-110803","ghsa_id":"GHSA-xfv2-cqh5-2wc4","origin_repo":"vaadin/framework","packages":[["maven","com.vaadin:vaadin-server"],["maven","com.vaadin:vaadin-server-mpr-jakarta"]],"reviewed_at":"2026-12-21T22:42:02Z"}
 {"cve_id":"CVE-2015-2156","ghsa_id":"GHSA-xfv3-rrfm-f2rv","origin_repo":null,"packages":null,"reviewed_at":"2020-06-30T20:59:55Z"}
 {"cve_id":"CVE-2023-6393","ghsa_id":"GHSA-xfv5-jqgp-vqhj","origin_repo":null,"packages":null,"reviewed_at":"2023-12-06T21:43:18Z"}
 {"cve_id":"CVE-2024-45691","ghsa_id":"GHSA-xfv7-h2qg-rjm7","origin_repo":null,"packages":null,"reviewed_at":"2024-11-20T18:25:26Z"}
