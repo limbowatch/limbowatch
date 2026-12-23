@@ -4,6 +4,7 @@ Versions follow [semantic versioning](https://semver.org). The PyPI packages `li
 
 ## Unreleased
 
+- **Python 3.15** is supported: the tests run on it in CI, beside 3.12, 3.13 and 3.14. The image stays on Python 3.14.
 - **Security updates.** The image and CI tooling now use OSV-Scanner 2.8.0, which updates OpenTelemetry Trace and Go's x/crypto. Limbowatch recognizes unreadable lockfiles with both the 2.7 and 2.8 error formats. The site uploader now uses urllib3 2.8.1 and the Worker tooling uses ws 8.23.4.
 - **Local packages with OSV-Scanner 2.8.0** (F-266). OSV-Scanner 2.8.0 describes local packages differently from 2.7. A Go module that `replace` points at a local path would have been checked as the published version; it's listed as not checked, as before. Local Cargo crates and pnpm `file:` packages, which 2.8.0 leaves out, are listed again. pnpm `file:` packages in lockfiles before version 9 are no longer checked as registry packages, with either version.
 - **Unreadable lockfiles** (F-266): when several lockfiles of one kind couldn't be read and an error spanned lines, only the first was listed. Now all are.
