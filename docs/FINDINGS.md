@@ -4235,6 +4235,7 @@ Answered:
 - **Caveats:** one afternoon's observation. GitHub's macOS capacity changes over time.
 - **Implication:** the macOS tests moved from ci's matrix to their own workflow, `macos.yml`, so a missing macOS runner makes only that workflow red, without relying on undocumented `continue-on-error` behavior. Move the job back when the runners are reliable.
 - **Update (2026-12-10, later):** the job is back in ci's matrix and `macos.yml` is gone, at the maintainer's request, after macOS runners were assigned within seconds on 79e0999 and on PR #9. A runner that is never acquired fails ci again.
+- **Update (2026-12-23):** it happened again, on 5a86bc2 and on PR #13 (0 steps, the same annotation, every Linux job passed), so the macOS job is removed from ci at the maintainer's request. The tests now run on Linux only, on Python 3.12 to 3.15. The action's self-test in limbowatch/limbowatch-action still covers its pip install on macOS.
 - **Sources:** the runs, annotations and docs above.
 
 ## Archive

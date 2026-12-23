@@ -22,16 +22,12 @@ jobs:
       - run: uv run lint-imports
 
   test:
-    name: Tests (Python ${{ matrix.python }}, ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest   # no macOS job: GitHub often has no runner for it, which fails the run (F-265)
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
         python: ["3.12", "3.13", "3.14", "3.15"]
-        include:
-          - os: macos-latest
-            python: "3.12"
     env:
       UV_PYTHON: ${{ matrix.python }}
     steps:
