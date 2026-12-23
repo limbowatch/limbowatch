@@ -216,6 +216,9 @@ def test_a_dotted_pre_release_is_below_its_release() -> None:
     assert affected("pub", "4.0.0-beta.0", rng) is False and affected("pub", "4.0.0", rng) is False
     ranges = osv_ranges("pub", rng)
     assert ranges and ranges[0][0]["events"][1] == {"fixed": "4.0.0-beta.0"}
+    got = {v: affected("npm", v, "<= 3.0.0.rc2") for v in ("3.0.0-rc1", "3.0.0-rc2", "3.0.0-rc3", "3.0.0")}
+    assert got == {"3.0.0-rc1": True, "3.0.0-rc2": True, "3.0.0-rc3": False, "3.0.0": False}
+    assert osv_ranges("npm", "= 3.0.0.rc2") == ([], ["3.0.0-rc2"])
     assert affected("npm", "1.2.3", "<= 1.2.3.Final") is True  # not a pre-release word: read as before
 
 

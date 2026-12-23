@@ -385,13 +385,17 @@ def parse_range(rng: str) -> list[Alternative] | None:
 
 
 # A pre-release written after a dot. univers reads "3.0.0.beta-1" as a build of 3.0.0, above every 3.0.0 beta (F-267)
-_DOTTED_PRE = re.compile(r"(v?\d+\.\d+\.\d+)\.(dev|pre|preview|alpha|beta|rc)(?:[.-]?(\d+))?", re.I)
+_DOTTED_PRE = re.compile(r"(v?\d+\.\d+\.\d+)\.(dev|pre|preview|alpha|beta|rc)(?:([.-]?)(\d+))?", re.I)
 
 
 def _semver(ver: str) -> str:
-    """ "3.0.0.beta-1" and "4.0.0.beta.0" as the semantic versions they mean: 3.0.0-beta.1 and 4.0.0-beta.0."""
+    """The semantic version a dotted pre-release means: 3.0.0-beta.1 for "3.0.0.beta-1", 4.0.0-beta.0 for
+    "4.0.0.beta.0", and 3.0.0-rc2 for "3.0.0.rc2" (not -rc.2, which semver puts below it)."""
     m = _DOTTED_PRE.fullmatch(ver)
-    return f"{m.group(1)}-{m.group(2)}" + (f".{m.group(3)}" if m.group(3) else "") if m else ver
+    if not m:
+        return ver
+    base, word, sep, number = m.groups()
+    return f"{base}-{word}{'.' if sep else ''}{number or ''}"
 
 
 def _mk(cls: Any, ver: str) -> Any:
@@ -877,7 +881,8 @@ def osv_ranges(
     for cons in alts:
         ops = [op for op, _ in cons]
         if ops == ["="]:
-            versions.append(cons[0][1])
+            exact = cons[0][1]
+            versions.append(_semver(exact) if VERSION_CLASS.get(ghsa_ecosystem) is SemverVersion else exact)
             continue
         lows = [v for op, v in cons if op == ">="]
         highs = [(op, v) for op, v in cons if op in ("<", "<=")]
