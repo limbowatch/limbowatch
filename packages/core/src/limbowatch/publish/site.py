@@ -1959,7 +1959,7 @@ unzip -q limbo-db.zip -d limbo-db
 osv-scanner scan source --offline-vulnerabilities \\
   --local-db-path limbo-db -r .</pre>
 <p class="ink2" style="margin:10px 0 0;font-size:var(--fs-m)">This checks your dependencies against the limbo feed only, so run it
-next to your usual scan: everything it finds is something OSV doesn’t have yet. Tested with OSV-Scanner 2.7.1; 2.7.0 skips npm
+next to your usual scan: everything it finds is something OSV doesn’t have yet. Tested with OSV-Scanner 2.8.0; 2.7.0 skips npm
 lockfile entries that have no <span class="mono">resolved</span> field
 (<a href="https://github.com/google/osv-scanner/issues/3177">#3177</a>).
 We’re proposing upstream that OSV-Scanner add the feed to a normal scan, rather than building another scanner.</p></div></li></ol></section>
