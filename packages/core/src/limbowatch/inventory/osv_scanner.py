@@ -24,6 +24,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs
 
 from limbowatch import audit
 from limbowatch.ecosystems import OFFLINE_ECOSYSTEMS, by_osv
@@ -50,7 +51,10 @@ _NOT_WALKED = {".git", ".gradle", "node_modules", "build", "target", ".idea"}
 
 
 def extraction_errors(stderr: str) -> list[tuple[str, str]]:
-    """(path, error) for every file OSV-Scanner couldn't read, as printed (paths may lack their leading "/")."""
+    """(path, error) for every file OSV-Scanner couldn't read, as printed (paths may lack their leading "/").
+
+    An error can span lines (a YAML error's second line is indented by spaces), and the group's next file comes after
+    it. So a group lasts until the next header: a file listed after any other line still counts (F-266)."""
     out: list[tuple[str, str]] = []
     listing = False
     for line in stderr.splitlines():
@@ -61,8 +65,6 @@ def extraction_errors(stderr: str) -> list[tuple[str, str]]:
                 out.append((pe.group(1), pe.group(2)))
         elif listing and line.startswith("\t") and (pe := _PATH_ERROR.match(line.strip())):
             out.append((pe.group(1), pe.group(2)))
-        else:
-            listing = False
     return out
 
 
@@ -340,6 +342,7 @@ class _Lockfile:
     uv: dict[str, str]
     npm_registry: set[tuple[str, str]]
     npm_linked: set[tuple[str, str]]
+    pnpm_local: set[tuple[str, str]]
 
 
 def _from_source(
@@ -349,6 +352,7 @@ def _from_source(
     is_req = base.endswith(".txt")
     npm = base in ("package-lock.json", "npm-shrinkwrap.json")
     reqs = checks.requirements(text) if is_req else []
+    pnpm = checks.pnpm_local(text) if base == "pnpm-lock.yaml" else []
     lock = _Lockfile(
         rel,
         text,
@@ -357,6 +361,7 @@ def _from_source(
         checks.uv_sources(text) if base == "uv.lock" else {},
         checks.npm_registry_without_resolved(text) if npm else set(),
         checks.npm_linked(text) if npm else set(),
+        {(p.name, v) for p in pnpm if not p.registry_too for v in (p.version, f"file:{p.path}")},
     )
     deps: list[Dependency] = []
     out: list[UnresolvedDependency] = []
@@ -372,6 +377,14 @@ def _from_source(
             reason = Unchecked.VCS if r.kind == checks.VCS else Unchecked.PATH
             out.append(UnresolvedDependency(reason=reason, source=rel, name=r.name, ecosystem="pip", detail=r.spec,
                                             line=r.line))  # fmt: skip
+    # Local packages OSV-Scanner 2.8.0 leaves out, which 2.7 listed (F-266)
+    local = [("rust", name, ver, "") for (name, ver), kind in lock.cargo.items() if kind == checks.PATH]
+    local += [("npm", p.name, p.version, p.path) for p in pnpm]
+    reported = {(u.name, u.version) for u in out}
+    for eco, name, ver, detail in local:
+        if (name, ver) not in reported and (name, f"file:{detail}") not in reported:
+            out.append(UnresolvedDependency(reason=Unchecked.LOCAL, source=rel, name=name, version=ver, ecosystem=eco,
+                                            detail=detail, line=checks.locate(text, rel, name, ver)))  # fmt: skip
     return deps, out
 
 
@@ -392,7 +405,11 @@ def _one(p: dict[str, Any], lock: _Lockfile) -> Dependency | UnresolvedDependenc
         return unchecked(Unchecked.UNKNOWN_ECOSYSTEM)
     if name.startswith((".", "/")):
         return unchecked(Unchecked.PATH)
+    if path := _replace_path(purl):  # 2.8.0 keeps the module's name and version, which aren't what's built (F-266)
+        return unchecked(Unchecked.PATH, path)
     note = None
+    if (name, ver) in lock.pnpm_local:
+        return unchecked(Unchecked.LOCAL)
     if (name, ver) in lock.npm_linked:  # a linked local package, whatever OSV-Scanner calls it (F-153)
         return unchecked(Unchecked.LOCAL)
     if purl and "source=LOCAL" in purl:
@@ -410,3 +427,9 @@ def _one(p: dict[str, Any], lock: _Lockfile) -> Dependency | UnresolvedDependenc
     if req is not None and req.kind == checks.RANGE:
         return unchecked(Unchecked.RANGE_ONLY, req.spec)
     return Dependency(ecosystem=eco.ghsa, name=name, version=ver, source=lock.rel, line=line, purl=purl, note=note)
+
+
+def _replace_path(purl: str | None) -> str:
+    """The local path a go.mod `replace` points a module at, from OSV-Scanner 2.8.0's purl; "" without one."""
+    query = (purl or "").partition("?")[2].partition("#")[0]
+    return parse_qs(query).get("replace_path", [""])[0]

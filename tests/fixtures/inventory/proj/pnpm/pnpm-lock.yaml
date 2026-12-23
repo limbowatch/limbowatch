@@ -1,0 +1,46 @@
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      loc:
+        specifier: file:libs/loc
+        version: file:libs/loc
+      tarb:
+        specifier: file:libs/tarb-1.0.0.tgz
+        version: file:libs/tarb-1.0.0.tgz
+      lnk:
+        specifier: link:../lnk
+        version: link:../lnk
+      gitd:
+        specifier: github:o/gitd
+        version: https://codeload.github.com/o/gitd/tar.gz/0123456789012345678901234567890123456789
+      '@s/loc2':
+        specifier: file:libs/loc2
+        version: file:libs/loc2(ms@2.1.3)
+      ms:
+        specifier: 2.1.3
+        version: 2.1.3
+
+packages:
+
+  '@s/loc2@file:libs/loc2':
+    resolution: {directory: libs/loc2, type: directory}
+    peerDependencies:
+      ms: '*'
+
+  gitd@https://codeload.github.com/o/gitd/tar.gz/0123456789012345678901234567890123456789:
+    resolution: {tarball: https://codeload.github.com/o/gitd/tar.gz/0123456789012345678901234567890123456789}
+    version: 1.2.3
+
+  loc@file:libs/loc:
+    resolution: {directory: libs/loc, type: directory}
+
+  ms@2.1.3:
+    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
+
+  tarb@file:libs/tarb-1.0.0.tgz:
+    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==, tarball: file:libs/tarb-1.0.0.tgz}
+    version: 1.0.0
+
+snapshots: {}

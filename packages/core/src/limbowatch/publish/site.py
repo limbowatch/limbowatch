@@ -2073,7 +2073,7 @@ GITEA_USE = """steps:
       fail-on: high
       issues: gitea                     # optional: one issue per finding
       issues-token: ${{{{ secrets.LIMBOWATCH_TOKEN }}}}"""
-CLI_USE = """pipx install limbowatch-cli=={release}   # needs OSV-Scanner 2.8.0
+CLI_USE = """pipx install limbowatch-cli=={release}   # needs OSV-Scanner 2.7.1
 limbowatch scan .
 limbowatch scan . --fail-on high -o table -o html=report.html -o sarif=limbowatch.sarif"""
 
@@ -2142,7 +2142,7 @@ limbo, the ones Dependabot, npm audit and OSV-Scanner don’t report yet. It sho
 looks, and tells you which upgrade clears it.</p></div>
 <div class="contact card"><h2 class="xs">Try it</h2><pre>pipx install limbowatch-cli=={RELEASE}
 limbowatch scan .</pre><p class="small" style="margin:12px 0 0">Needs <a href="https://google.github.io/osv-scanner/installation/">OSV-Scanner</a>
-2.8.0. <a href="{WATCHER_DOC}">Guide</a></p><p class="small" style="margin:8px 0 0"><span class="pill"><i></i>New</span>
+2.7.1. <a href="{WATCHER_DOC}">Guide</a></p><p class="small" style="margin:8px 0 0"><span class="pill"><i></i>New</span>
 <a href="/scan/standalone/">Run it without limbo.watch</a></p></div></div>
 <nav class="links" aria-label="On this page"><a href="#choose">Choose how to run it</a><a href="#use">Set it up</a>
 <a href="#see">What you see</a><a href="#reports">Reports</a><a href="#data">Your data</a></nav>
@@ -2285,7 +2285,7 @@ OWN_FEED_GH_CLI = f"{REPO_URL}/blob/main/deploy/own-feed/github/limbo-feed-cli.y
 OWN_FEED_GL_CLI = f"{REPO_URL}/blob/main/deploy/own-feed/gitlab/.gitlab-ci.cli.yml"
 SEALED_GH = f"{REPO_URL}/blob/main/deploy/sealed/github/limbowatch.yml"  # docs/WATCHER.md#sealed-scan
 SEALED_NO_FEED_GH = f"{REPO_URL}/blob/main/deploy/sealed/github/limbowatch-no-feed.yml"
-NO_FEED_CLI = """# needs OSV-Scanner 2.8.0
+NO_FEED_CLI = """# needs OSV-Scanner 2.7.1
 pipx install limbowatch-cli=={release}
 # a read-only GitHub token: 5,000 requests an hour instead of 60
 export GITHUB_TOKEN=…

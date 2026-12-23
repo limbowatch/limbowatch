@@ -4237,6 +4237,24 @@ Answered:
 - **Update (2026-12-10, later):** the job is back in ci's matrix and `macos.yml` is gone, at the maintainer's request, after macOS runners were assigned within seconds on 79e0999 and on PR #9. A runner that is never acquired fails ci again.
 - **Sources:** the runs, annotations and docs above.
 
+### F-266
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation; found by the independent review before 0.1.0a24)
+- **Question:** Does OSV-Scanner 2.8.0 (3aa8153) report the same inventory as 2.7.1?
+- **Method:** OSV-Scanner 2.7.1 and the 2.8.0 darwin/arm64 release (SHA-256 checked) on `tests/fixtures/inventory/proj`, on a pnpm lockfile of version 9 and one of version 6, and on hand-made lockfiles with a local package in 12 other formats: Composer, Bundler, Bun, PDM, Pipenv, Pub, Yarn 1 and Berry, Poetry, uv, Mix and NuGet. Offline, compared package by package.
+- **Result:**
+  - **No, for local packages in three formats.**
+    - **Go:** for `replace example.com/m => ../m`, 2.7.1 names the package `../m`, without a version. 2.8.0 keeps `example.com/m` and its required version, with the path only in the purl (`?replace_path=..%2Fm`). Limbowatch didn't read that, so it would have checked the published version of code the project doesn't use.
+    - **Cargo:** 2.8.0 leaves out packages without a `source` (workspace members and path dependencies). 2.7.1 listed them.
+    - **pnpm, lockfile version 9:** 2.8.0 leaves out `file:` directories and tarballs. 2.7.1 listed them, a directory at version `file:<path>`.
+  - The other 12 formats gave identical lists, and the Maven fixture (`maven/proj`) resolved to the 10 packages recorded with 2.7.0.
+  - **In both versions:** pnpm `file:` packages in lockfile version 6 are reported as registry packages.
+  - **In both versions, unreadable lockfiles went unmentioned.** When several files of one kind fail, a YAML error's second line starts with spaces, and Limbowatch stopped reading the list there. Of two broken pnpm lockfiles, only the first was listed. 0.1.0a23 has this too.
+  - The tests missed the change because the inventory fixture was recorded with 2.7.0. Only the new error format had been checked.
+  - **0.1.0a23 with 2.8.0** also has the Go, Cargo and pnpm problems, and doesn't know 2.8.0's error format. From 3aa8153 on, main's install text, the action's default and the CLI own-feed templates paired the two.
+- **Caveats:** one hand-made lockfile per format. Local packages in Bundler, Composer, PDM, Poetry, Pub and Yarn lockfiles are reported like registry packages by both versions, and `file:`/path entries in a Pipfile.lock are left out by both; neither is changed here.
+- **Implication:** Limbowatch reads `replace_path`, adds local Cargo and pnpm packages from the lockfile, and reads a group of errors to its end. The fixture is recorded with both versions and one test checks both. What installs 0.1.0a23 names 2.7.1 again, and a test keeps those pins equal; the next release moves them to 2.8.0. A new OSV-Scanner version needs the fixture recorded again, not only its error text checked.
+- **Sources:** the runs above; commit 3aa8153.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
