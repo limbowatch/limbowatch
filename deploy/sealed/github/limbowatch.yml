@@ -31,7 +31,7 @@ permissions: {}
 
 env:
   # Update with each Limbowatch release: https://github.com/limbowatch/limbowatch/releases
-  IMAGE: ghcr.io/limbowatch/limbowatch:0.1.0a24@sha256:b7f08df56d48dfd735d55f10b8774b1f5808c19dea1936cb51ec39a88d1f401f
+  IMAGE: ghcr.io/limbowatch/limbowatch:0.1.0a25@sha256:7258647c6f86e06c0965a6eafbc4e007bc9b62ae6eced831091ba0d83cf072eb
   # The feed: the limbo feed, checked against limbo.watch's build attestation. For a feed you build yourself
   # (docs/OWN_FEED.md), either set FEED_URL to where it's served (https, ending in /feed/), or set FEED_BRANCH to the
   # branch it's committed to (FEED_REPOSITORY too, if that's another repository; a private one needs a

@@ -51,8 +51,8 @@ concurrency:
 env:
   # The Limbowatch release this feed is built with: its image (attested: gh attestation verify
   # oci://ghcr.io/limbowatch/limbowatch:<tag> --owner limbowatch) and its seed lists.
-  LIMBOWATCH_IMAGE: ghcr.io/limbowatch/limbowatch:0.1.0a24@sha256:b7f08df56d48dfd735d55f10b8774b1f5808c19dea1936cb51ec39a88d1f401f
-  LIMBOWATCH_REF: v0.1.0a24
+  LIMBOWATCH_IMAGE: ghcr.io/limbowatch/limbowatch:0.1.0a25@sha256:7258647c6f86e06c0965a6eafbc4e007bc9b62ae6eced831091ba0d83cf072eb
+  LIMBOWATCH_REF: v0.1.0a25
   WATCH: ${{ vars.LIMBO_FEED_WATCH || 'popular' }}
   PUBLISH: ${{ vars.LIMBO_FEED_PUBLISH || 'pages' }}
 
