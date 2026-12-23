@@ -78,6 +78,7 @@
 {"checked_at":"2026-11-27T17:07:20Z","module":"github.com/VirusTotal/yara-x/go","path":"github.com/VirusTotal/yara-x/go"}
 {"checked_at":"2026-12-02T03:12:57Z","module":"github.com/WebReflection/flatted/golang","path":"github.com/WebReflection/flatted/golang"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/Wei-Shaw/sub2api","path":"github.com/Wei-Shaw/sub2api"}
+{"checked_at":"2026-12-23T06:36:47Z","module":"github.com/ag-ui-protocol/ag-ui/sdks/community/go","path":"github.com/ag-ui-protocol/ag-ui/sdks/community/go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/alexandre-daubois/ember","path":"github.com/alexandre-daubois/ember"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/almeidapaulopt/tsdproxy","path":"github.com/almeidapaulopt/tsdproxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/altcha-org/altcha-lib-go","path":"github.com/altcha-org/altcha-lib-go"}
@@ -1257,6 +1258,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rmyndharis/OpenWA/sdk/go"}
 {"checked_at":"2026-11-28T15:51:57Z","module":"github.com/roadrunner-server/http/v6","path":"github.com/roadrunner-server/http/v6"}
 {"checked_at":"2026-12-03T05:50:33Z","module":"github.com/robotraconteur/robotraconteur_go","path":"github.com/robotraconteur/robotraconteur_go"}
+{"checked_at":"2026-12-23T06:36:47Z","module":"github.com/romitou/insatutorat","path":"github.com/romitou/insatutorat"}
 {"checked_at":"2026-12-11T06:50:18Z","module":"github.com/rook/rook","path":"github.com/rook/rook"}
 {"checked_at":"2026-12-20T06:35:47Z","module":"github.com/rudderlabs/rudder-server","path":"github.com/rudderlabs/rudder-server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/runatlantis/atlantis","path":"github.com/runatlantis/atlantis"}
