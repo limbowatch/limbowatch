@@ -3,6 +3,7 @@ ls-remote (a local repo), OSV, NVD, GitHub pagination, polling with renamed repo
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -13,7 +14,7 @@ import httpx
 import pytest
 import respx
 from conftest import load
-from limbowatch.http import BudgetExhausted, HttpClient
+from limbowatch.http import ArrayItems, BudgetExhausted, HttpClient
 from limbowatch.sources import cve, github, gitrefs, nvd, osv
 from limbowatch.watch import upstream
 
@@ -242,3 +243,51 @@ async def test_retries_and_rate_limits(no_sleep: Any) -> None:
             assert (made.status, made.body) == (201, {"id": 1})
             assert (await http.request("GET", "https://x.example/req-down", auth=None)).status == -1
     assert 4 in slept and 1 in slept  # retry-after honoured (+1 for GitHub's secondary limit)
+
+
+def read_array(data: bytes, size: int) -> list[dict[str, Any]]:
+    items = ArrayItems()
+    got = [i for n in range(0, len(data), size) for i in items.feed(data[n : n + size])]
+    return got + list(items.feed(b"", final=True))
+
+
+def test_array_items_wherever_the_chunks_break() -> None:
+    objs = [
+        {"name": 'a"]},{', "n": -1.5e3, "deep": [{"x": [1, {"y": "\\"}]}]},
+        {},
+        {"name": "é😀", "z": None},
+        {"b": "x" * 300},
+    ]
+    for text in (json.dumps(objs), json.dumps(objs, ensure_ascii=False), " " + json.dumps(objs, indent=2) + "\n"):
+        data = text.encode()
+        for size in range(1, len(data) + 1):
+            assert read_array(data, size) == objs, size
+    assert read_array(b" [ ] ", 1) == []
+
+
+@pytest.mark.parametrize("bad", [
+    b"", b"  ", b"{}", b"[", b'[{"a": 1}', b'[{"a": 1},', b'[{"a": 1},]', b'[{"a": 1} {"a": 2}]', b'[{"a": 1}] x',
+    b"[1, 2]",
+    b'[{"a": }]', b'[{"a": "cut', b"[,]", b"[]]", b'[{"a": "\xff"}]', b'[{"a": "\xc3',
+])  # fmt: skip
+def test_array_items_refuses_anything_else(bad: bytes) -> None:
+    for size in (1, 3, 100):
+        with pytest.raises(ValueError):
+            read_array(bad, size)
+
+
+async def test_get_fields_keeps_only_those_and_retries_like_any_get(no_sleep: Any) -> None:
+    url = "https://packages.ecosyste.ms/x"
+    page = [{"name": "a", "repo_metadata": {"big": "x" * 1000}, "n": 1}, {"name": "b"}]
+    with respx.mock() as r:
+        route = r.get(url).mock(side_effect=[
+            httpx.Response(503), httpx.ReadError("cut"), httpx.Response(200, json=page, headers={"etag": "e"}),
+            httpx.Response(404, json={"error": "no"}), httpx.Response(200, json={"error": "no"}),
+            httpx.Response(200, content=b'[{"name": "a"}, {"na')])  # fmt: skip
+        async with HttpClient(sleep=no_sleep) as http:
+            got = await http.get(url, fields=("name", "n"))
+            assert (got.status, got.body, got.etag) == (200, [{"name": "a", "n": 1}, {"name": "b"}], "e")
+            assert route.call_count == 3
+            assert (await http.get(url, fields=("name",))).status == 404
+            for _ in range(2):  # not an array, then one cut short: no page, rather than a short one
+                assert not isinstance((await http.get(url, fields=("name",))).body, list)

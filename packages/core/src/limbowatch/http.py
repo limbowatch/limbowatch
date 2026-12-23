@@ -18,10 +18,12 @@
 from __future__ import annotations
 
 import asyncio
+import codecs
 import hashlib
+import json
 import logging
 import time
-from collections.abc import Collection
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass, field
 from http.cookiejar import CookieJar, CookiePolicy
 from typing import TYPE_CHECKING, Any
@@ -94,6 +96,58 @@ class ResponseTooLarge(Exception):
     def __init__(self, url: str, max_bytes: int) -> None:
         super().__init__(f"{url} is larger than {max_bytes:,} bytes")
         self.url, self.max_bytes = url, max_bytes
+
+
+class ArrayItems:
+    """The objects of a JSON array, as its bytes arrive. Holds the object being read and little more. Raises
+    ValueError for anything else than an array of objects."""
+
+    def __init__(self) -> None:
+        self._text = codecs.getincrementaldecoder("utf-8")()
+        self._json = json.JSONDecoder()
+        self._buf = ""
+        self._retry_at = 0  # an unfinished object is tried again once the buffer has doubled: linear, not quadratic
+        self._expect = "["  # then "{" or "]" for the first object, "," or "]" after one, "{" after a comma
+
+    def feed(self, data: bytes, final: bool = False) -> Iterator[dict[str, Any]]:
+        """The objects that `data` completes. `final`, once, at the end: raises if the array isn't finished."""
+        self._buf += self._text.decode(data, final)
+        if len(self._buf) < self._retry_at and not final:
+            return
+        pos, self._retry_at = 0, 0
+        while (pos := _skip_space(self._buf, pos)) < len(self._buf):
+            c = self._buf[pos]
+            if c not in self._expect:
+                raise ValueError(f"expected one of {self._expect!r}, got {c!r}")
+            if c == "{":
+                try:
+                    item, pos = self._json.raw_decode(self._buf, pos)
+                except ValueError:
+                    if final:
+                        raise
+                    self._retry_at = 2 * (len(self._buf) - pos)
+                    break
+                self._expect = ",]"
+                yield item
+            else:
+                self._expect = {"[": "{]", ",": "{", "]": " "}[c]
+                pos += 1
+        self._buf = self._buf[pos:]
+        if final and self._expect != " ":
+            raise ValueError("the array is cut short")
+
+
+def _skip_space(s: str, pos: int) -> int:
+    while pos < len(s) and s[pos] in " \t\r\n":
+        pos += 1
+    return pos
+
+
+def _with_body(r: httpx.Response, body: bytes) -> httpx.Response:
+    """`r` with a body already decoded, so it mustn't claim an encoding or the old length."""
+    dropped = ("content-encoding", "content-length")
+    kept = [(k, v) for k, v in r.headers.multi_items() if k.lower() not in dropped]
+    return httpx.Response(r.status_code, headers=kept, content=body, request=r.request)
 
 
 @dataclass
@@ -190,6 +244,7 @@ class HttpClient:
         max_bytes: int | None = None,
         patient: bool = True,
         anonymous: bool = False,
+        fields: Collection[str] | None = None,
     ) -> Response:
         """GET (or POST with `json_body`). Returns status 304 with no body when `etag` still matches.
 
@@ -197,7 +252,8 @@ class HttpClient:
         GET: the body is streamed and ResponseTooLarge raised once it passes the cap, so a huge or decompressing
         response can't exhaust memory (FINDINGS F-192). `patient=False` makes one attempt with a short timeout and
         returns whatever comes back (a rate limit, an error, nothing) at once: no retries, no waiting. `anonymous`
-        leaves the GitHub token out.
+        leaves the GitHub token out. `fields`: the answer is a JSON array of objects, of which only these fields are
+        wanted: it's read as a stream, one object at a time, and the rest is never held in memory (FINDINGS F-270).
         """
         self._check_deadline()
         parts = urlsplit(url)
@@ -224,7 +280,7 @@ class HttpClient:
                 self._nvd_last = time.monotonic()
         sem = self._sems.get(host, self._default_sem)
         async with sem:
-            r = await self._send(url, headers, json_body, is_gh, max_bytes, patient)
+            r = await self._send(url, headers, json_body, is_gh, max_bytes, patient, fields)
         self.stats.requests[host] = self.stats.requests.get(host, 0) + 1
         if r is None:
             self.stats.failures += 1
@@ -325,6 +381,7 @@ class HttpClient:
         is_gh: bool,
         max_bytes: int | None = None,
         patient: bool = True,
+        fields: Collection[str] | None = None,
     ) -> httpx.Response | None:
         for attempt in range(6):
             self._check_deadline()
@@ -333,6 +390,8 @@ class HttpClient:
                     r = await self._client.post(url, headers=headers, json=json_body)
                 elif max_bytes is not None:
                     r = await self._get_capped(url, headers, max_bytes)
+                elif fields is not None:
+                    r = await self._get_fields(url, headers, fields)
                 elif not patient:
                     r = await self._client.get(url, headers=headers, timeout=IMPATIENT_TIMEOUT)
                 else:
@@ -372,10 +431,25 @@ class HttpClient:
                 body += chunk
                 if len(body) > max_bytes:
                     raise ResponseTooLarge(url, max_bytes)
-            # the body is decoded already, so the new response mustn't claim an encoding or the old length
-            dropped = ("content-encoding", "content-length")
-            kept = [(k, v) for k, v in r.headers.multi_items() if k.lower() not in dropped]
-            return httpx.Response(r.status_code, headers=kept, content=bytes(body), request=r.request)
+            return _with_body(r, bytes(body))
+
+    async def _get_fields(self, url: str, headers: dict[str, str], fields: Collection[str]) -> httpx.Response:
+        """A GET of a JSON array of objects, keeping only `fields` of each. An answer that isn't one, or is cut
+        short, comes back with an empty body, which no caller takes for a page."""
+        async with self._client.stream("GET", url, headers=headers) as r:
+            if r.status_code != 200:
+                await r.aread()
+                return r
+            items = ArrayItems()
+            kept: list[dict[str, Any]] = []
+            try:
+                async for chunk in r.aiter_bytes():
+                    kept += [{k: i[k] for k in fields if k in i} for i in items.feed(chunk)]
+                kept += [{k: i[k] for k in fields if k in i} for i in items.feed(b"", final=True)]
+            except ValueError as e:
+                log.warning("not a JSON array of objects", extra={"url": url, "error": str(e)[:200]})
+                return _with_body(r, b"")
+            return _with_body(r, json.dumps(kept).encode())
 
     async def _space_write(self, host: str) -> None:
         lock = self._write_locks.setdefault(host, asyncio.Lock())

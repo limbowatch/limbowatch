@@ -38,6 +38,8 @@ MAVEN_INTERVAL = timedelta(hours=20)  # one pass a day: Maven Central asks tools
 _LAST_UPDATED = re.compile(rb"<lastUpdated>(\d{14})</lastUpdated>")
 # ecosyste.ms registries whose latest-release sort is current (F-101); Go and Packagist use their own feeds
 ECOSYSTEMS_REGISTRIES = ("npmjs.org", "pypi.org", "nuget.org", "crates.io", "repo1.maven.org", "rubygems.org")
+# all that's read of a package: 95% of a page, up to 235 MB, is `repo_metadata` (F-270)
+ECOSYSTEMS_FIELDS = ("name", "repository_url", "latest_release_published_at", "dependent_repos_count")
 ECOSYSTEMS_OVERLAP = timedelta(hours=6)  # about 6 extra npm pages a run (5 MB gzipped each, F-105)
 _PSEUDO = re.compile(r"\d{14}-[0-9a-f]{12}")  # Go pseudo-version: a commit, not a release
 
@@ -91,7 +93,7 @@ async def ecosystems(
     for page in range(1, max_pages + 1):
         url = (f"{ECOSYSTEMS_API}/{quote(registry)}/packages?sort=latest_release_published_at&order=desc"
                f"&per_page=1000&page={page}")  # fmt: skip
-        r = await http.get(url)
+        r = await http.get(url, fields=ECOSYSTEMS_FIELDS)
         if not r.ok or not isinstance(r.body, list):
             return done(False)
         for p in r.body:

@@ -143,10 +143,10 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
-- Q39. Which step of the tracker takes 7 GB when an own feed catches up after weeks, and how should it be bounded ([F-269](#f-269))? Until then a private GitHub repo's 8 GB runner can fail every run.
 
 Answered:
 
+- ~~Q39. Which step of the tracker takes 7 GB when an own feed catches up after weeks, and how should it be bounded ([F-269](#f-269))?~~ **Answered 2026-12-23: the package registries' pages, held whole. They're read as a stream now ([F-270](#f-270)).**
 - ~~Q38. Should an advisory count as a duplicate only when its reviewed twin covers the same package?~~ **Answered 2026-12-09: yes. A shared CVE makes a duplicate only when the reviewed twins cover every package a scanner could match; otherwise the advisory stays in limbo with the twins named, and the packages they do cover are left out of the feed. 45 advisories rejoin the feed ([F-262](#f-262)).**
 - ~~Q34. Should the upstream check read a range or fix given as a commit by ancestry, in the clone it already makes of a pinned upstream?~~ **Answered 2026-12-03: yes. A fix commit in the pin's history clears it, a pin before a commit bound is affected, and other branches stay *possible*. Every one of 40 commits sampled was in its repository's history ([F-242](#f-242)).**
 - ~~Q32. How should the feed publish the ranges maintainers entered as commits (`< 28924c06…`)?~~ **Answered 2026-12-02: as text (`range_converted: false`), and the watcher calls them *possible*. A commit compared as a version matches by its first digit, in our parser and in OSV-Scanner alike, and a GIT range on a package entry is ignored by OSV-Scanner ([F-238](#f-238)).**
@@ -4296,6 +4296,19 @@ Answered:
 - **Caveats:** the step wasn't traced. The timing fits the package-release feeds (`sources/releases.py`), read for all registries at once, up to 60 pages of 1,000 packages each; after 20 days without a run there's more to read. Not measured: a daily run's peak, and a first run's.
 - **Implication:** not a regression in 0.1.0a24. An own feed that hasn't run for weeks can fail this way in a private repo and won't recover by itself, because the state is saved only at the end (Q39).
 - **Sources:** limbo-poc run 51305108920; own-feed-test run 51305131646; own-feed-test-private runs 51305143173, 51305155163 and 51311587667; GitLab pipeline 3238238511.
+
+### F-270
+- **Date:** 2026-12-23 · **Status:** confirmed (direct measurement)
+- **Question:** Q39: which step of the tracker takes 7 GB ([F-269](#f-269)), and how should it be bounded?
+- **Method:** On GitHub runners, before and after the fix: one page of 1,000 packages from each of the six ecosyste.ms registries, then all six and the Go index side by side, as the tracker reads them, for the last 1 and 20 days. Peak memory from `getrusage`. Then the tracker on the saved state and the 8 GB private runner of F-269.
+- **Result:**
+  - **Cause:** the release feeds. A page was 40 to 235 MB of JSON, over 95% of it `repo_metadata`, which the tracker doesn't use; parsing one took 0.35 to 1.8 GB at its peak. Up to four were read at a time, and each registry kept its last page while it read the next.
+  - **Peak memory:** 1 day 6.1 GB before, 125 MB after; 20 days 12.8 GB before, 204 MB after.
+  - **Same answers:** on the same bytes of all six pages, the streamed reader and `json.loads` gave the same four fields of all 1,000 packages, in the same time.
+  - **On the private runner:** the tracker finished in 20 minutes and peaked at 361 MB; the released versions were killed at 7 GB after 7 to 9 minutes.
+- **Caveats:** one day's pages; their size varies between days (npm's was 116 MB, then 40 MB an hour later). One object is still held whole, however large. On the private runner four registries stopped early, each after six refused requests (no connection error or cut page was logged): ecosyste.ms limits anonymous use to 5,000 requests an hour. Three did in the 20-day run before the fix. Such a feed is reported as incomplete and keeps its place.
+- **Implication:** a daily run was already near an 8 GB runner's limit, not only one catching up. Pages are read as a stream, one package at a time, keeping four fields (`HttpClient.get(fields=…)`).
+- **Sources:** GitHub Actions runs 51315260645 and 51317842361; own-feed-test-private run 51319052507.
 
 ## Archive
 
