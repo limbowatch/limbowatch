@@ -680,6 +680,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/libnetwork","path":"github.com/docker/libnetwork"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/mcp-gateway","path":"github.com/docker/mcp-gateway"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/model-runner","path":"github.com/docker/model-runner"}
+{"checked_at":"2026-12-23T18:59:52Z","module":"github.com/dolthub/go-mysql-server","path":"github.com/dolthub/go-mysql-server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/donknap/dpanel","path":"github.com/donknap/dpanel"}
 {"checked_at":"2026-12-06T06:32:37Z","module":"github.com/dop251/goja","path":"github.com/dop251/goja"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/dragonflyoss/Dragonfly2","path":"github.com/dragonflyoss/Dragonfly2"}
