@@ -143,6 +143,7 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
+- Q39. Which step of the tracker takes 7 GB when an own feed catches up after weeks, and how should it be bounded ([F-269](#f-269))? Until then a private GitHub repo's 8 GB runner can fail every run.
 
 Answered:
 
@@ -4283,6 +4284,18 @@ Answered:
 - **Caveats:** the e2e scripts for GitHub and GitLab issues weren't run: nothing in the issue code changed. Known and left for later, with no such range in the feed: the browser checker (`publish/check.js`) doesn't read dotted pre-releases, and two upper bounds inside one `||` alternative are still an AND. Round 1 also found that ranges in files included with `-r` are checked as pins, and that Poetry and Yarn 1 local packages are checked as registry packages; both are older than this release.
 - **Implication:** 0.1.0a24 can be tagged once its image is built and pinned.
 - **Sources:** the audit report; GitHub Actions runs 51295259465, 51295532828 and 51296247801; PR #14.
+
+### F-269
+- **Date:** 2026-12-23 · **Status:** confirmed for the memory use; tentative for the step
+- **Question:** Do the released 0.1.0a24 pipelines work, and why did the command-line own-feed pipeline fail in a private GitHub repo?
+- **Method:** Ran the released files: the proof repository, the own-feed pipeline (image, public repo; CLI, private repo; CLI, GitLab) and the sealed scan. The private run was cancelled twice, so `limbowatch track` 0.1.0a23 and 0.1.0a24 ran side by side on copies of its saved state (last run 2026-12-03, 277 repos, `--budget 400`), memory logged every 5 s.
+- **Result:**
+  - **Passed:** the proof (6 of 7 examples reported by Limbowatch and by no other scanner; mustache's is reviewed), the public own feed, GitLab (4 repos, 42 advisories, 39 findings in the sample). The sealed scan collected dependency files only and failed its gate on known findings, as set up.
+  - **Failed:** the private CLI pipeline, after 17 and 6 minutes, with only "The operation was canceled".
+  - **Cause:** out of memory, in both releases. Each stayed under 300 MB for about 5 minutes, then grew to 7 GB within about 90 seconds and was killed (exit 143). GitHub gives a private repo's runner 8 GB here.
+- **Caveats:** the step wasn't traced. The timing fits the package-release feeds (`sources/releases.py`), read for all registries at once, up to 60 pages of 1,000 packages each; after 20 days without a run there's more to read. Not measured: a daily run's peak, and a first run's.
+- **Implication:** not a regression in 0.1.0a24. An own feed that hasn't run for weeks can fail this way in a private repo and won't recover by itself, because the state is saved only at the end (Q39).
+- **Sources:** limbo-poc run 51305108920; own-feed-test run 51305131646; own-feed-test-private runs 51305143173, 51305155163 and 51311587667; GitLab pipeline 3238238511.
 
 ## Archive
 
