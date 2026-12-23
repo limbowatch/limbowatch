@@ -1,7 +1,8 @@
 """The watcher's inventory reports every dependency it can't check (SPEC; FINDINGS F-078).
 
-`osv_scanner.json` / `.stderr` are OSV-Scanner 2.7.0's real output for `fixtures/inventory/proj`,
-recorded offline with paths rewritten to /ROOT.
+`osv_scanner.json` / `.stderr` are OSV-Scanner 2.8.0's real output for `fixtures/inventory/proj`, and
+`osv_scanner-2.7.*` are 2.7.1's, recorded offline with paths rewritten to /ROOT. The two list local packages
+differently (F-266); the inventory must not.
 """
 
 import json
@@ -22,14 +23,18 @@ def _read(p: Path) -> str | None:
     return f.read_text() if f.exists() else None
 
 
-def _recorded() -> object:
+RECORDINGS = pytest.mark.parametrize("stem", ["osv_scanner-2.7", "osv_scanner"], ids=["2.7.1", "2.8.0"])
+
+
+def _recorded(stem: str) -> object:
     return osv_scanner.parse(
-        json.loads((INV / "osv_scanner.json").read_text()), (INV / "osv_scanner.stderr").read_text(), 127, ROOT, _read
+        json.loads((INV / f"{stem}.json").read_text()), (INV / f"{stem}.stderr").read_text(), 127, ROOT, _read
     )
 
 
-def test_osv_scanner_inventory_checks_what_it_can() -> None:
-    inv = _recorded()
+@RECORDINGS
+def test_osv_scanner_inventory_checks_what_it_can(stem: str) -> None:
+    inv = _recorded(stem)
     got = {(d.ecosystem, d.name, d.version, d.source) for d in inv.dependencies}  # type: ignore[attr-defined]
     assert got == {
         ("npm", "@vendure/core", "3.0.0", "npm/package-lock.json"),
@@ -37,29 +42,45 @@ def test_osv_scanner_inventory_checks_what_it_can() -> None:
         ("go", "github.com/gin-gonic/gin", "1.9.1", "go/go.mod"),
         ("rust", "serde", "1.0.200", "cargo/Cargo.lock"),
         ("pip", "requests", "2.31.0", "py/requirements.txt"),
+        ("npm", "ms", "2.1.3", "pnpm/pnpm-lock.yaml"),
     }
     by_name = {d.name: d for d in inv.dependencies}  # type: ignore[attr-defined]
-    assert by_name["no-resolved"].note and "3177" in by_name["no-resolved"].note
     assert by_name["requests"].line == 1 and by_name["serde"].line == 4
     assert by_name["@vendure/core"].line == 3
 
 
-def test_osv_scanner_inventory_names_everything_else() -> None:
-    inv = _recorded()
+@RECORDINGS
+def test_osv_scanner_inventory_names_everything_else(stem: str) -> None:
+    inv = _recorded(stem)
     got = {(u.reason, u.source, u.name) for u in inv.unresolved}  # type: ignore[attr-defined]
     assert got == {
         (Unchecked.LOCKFILE_UNREADABLE, "bad/package-lock.json", ""),
         (Unchecked.LOCAL, "npm/package-lock.json", "local-thing"),
         (Unchecked.VCS, "npm/package-lock.json", "https://github.com/owner/gitdep"),
-        (Unchecked.PATH, "go/go.mod", "../local"),
+        # `replace example.com/local => ../local`: 2.7 names it by its path, 2.8 by the module it replaces
+        (Unchecked.PATH, "go/go.mod", "../local" if stem.endswith("2.7") else "example.com/local"),
         (Unchecked.LOCAL, "cargo/Cargo.lock", "mylocal"),
         (Unchecked.VCS, "cargo/Cargo.lock", "gitcrate"),  # reported as crates.io by OSV-Scanner
         (Unchecked.RANGE_ONLY, "py/requirements.txt", "flask"),  # reported as version "2"
         (Unchecked.NO_VERSION, "py/requirements.txt", "numpy"),
         (Unchecked.VCS, "py/requirements.txt", "pkg"),  # left out by OSV-Scanner
         (Unchecked.PATH, "py/requirements.txt", ""),  # -e ./localpkg, left out too
+        (Unchecked.LOCAL, "pnpm/pnpm-lock.yaml", "loc"),  # 2.8 leaves out these three, and `mylocal` above
+        (Unchecked.LOCAL, "pnpm/pnpm-lock.yaml", "@s/loc2"),
+        (Unchecked.LOCAL, "pnpm/pnpm-lock.yaml", "tarb"),
+        (Unchecked.VCS, "pnpm/pnpm-lock.yaml", "https://github.com/o/gitd"),
     }
+    assert len(inv.unresolved) == len(got)  # type: ignore[attr-defined]  # each reported once
     assert "bad/package-lock.json" not in inv.sources  # type: ignore[attr-defined]
+
+
+def test_a_registry_package_that_osv_scanner_2_7_0_calls_local_is_checked_with_a_note() -> None:
+    """2.7.0 gave a package-lock entry without `resolved` the purl `source=LOCAL` (osv-scanner#3177, F-078)."""
+    pkg = {"name": "no-resolved", "version": "1.0.0", "ecosystem": "npm"}
+    pkg["purl"] = "pkg:npm/no-resolved@1.0.0?source=LOCAL"
+    data = {"results": [{"source": {"path": "/ROOT/npm/package-lock.json"}, "packages": [{"package": pkg}]}]}
+    (d,) = osv_scanner.parse(data, "", 0, ROOT, _read).dependencies
+    assert d.name == "no-resolved" and d.note and "3177" in d.note
 
 
 def test_osv_scanner_exit_codes() -> None:
@@ -91,6 +112,85 @@ def test_osv_scanner_groups_unreadable_files_of_one_kind(header: str) -> None:
     assert got == [(Unchecked.LOCKFILE_UNREADABLE, p) for p in ("a/pom.xml", "w1/package-lock.json",
                                                                "w2/package-lock.json")]  # fmt: skip
     assert inv.unresolved[1].detail.startswith("could not extract: invalid character")
+
+
+@pytest.mark.parametrize(
+    "header",
+    ["Error during extraction: (extracting as javascript/pnpmlock) ", "Error running javascript/pnpmlock extractor: "],
+    ids=["2.7", "2.8"],
+)
+def test_unreadable_files_after_an_error_of_several_lines_are_reported(header: str) -> None:
+    """OSV-Scanner's real output for two broken pnpm lockfiles; the second went unmentioned (F-266)."""
+    error = "could not extract: yaml: unmarshal errors:\n  line 2: cannot unmarshal !!str `just-a-...` into map\n"
+    stderr = f"{header}\n\tROOT/a/pnpm-lock.yaml: {error}\tROOT/b/pnpm-lock.yaml: {error}No package sources found\n"
+    inv = osv_scanner.parse({}, stderr, 127, ROOT, _read)
+    assert [(u.reason, u.source) for u in inv.unresolved] == [
+        (Unchecked.LOCKFILE_UNREADABLE, "a/pnpm-lock.yaml"), (Unchecked.LOCKFILE_UNREADABLE, "b/pnpm-lock.yaml")
+    ]  # fmt: skip
+
+
+def test_a_go_module_replaced_by_a_path_is_not_checked_as_the_published_one() -> None:
+    def scan(purl: str) -> object:
+        pkg = {"name": "example.com/m", "version": "2.10.0", "ecosystem": "Go", "purl": purl}
+        data = {"results": [{"source": {"path": "/ROOT/x/go.mod"}, "packages": [{"package": pkg}]}]}
+        return osv_scanner.parse(data, "", 0, ROOT, _read)
+
+    local = scan("pkg:golang/example.com/m@2.10.0?replace_path=.%2Fthird_party%2Fm")
+    assert not local.dependencies  # type: ignore[attr-defined]
+    (u,) = local.unresolved  # type: ignore[attr-defined]
+    assert (u.reason, u.name, u.detail) == (Unchecked.PATH, "example.com/m", "./third_party/m")
+    assert len(scan("pkg:golang/example.com/m@2.10.0").dependencies) == 1  # type: ignore[attr-defined]
+
+
+def test_pnpm_local_packages_before_version_9() -> None:
+    """The key is the path, and both OSV-Scanner versions report the package as a registry one (F-266)."""
+    text = (
+        "lockfileVersion: '6.0'\n\ndependencies:\n  loc:\n    version: file:libs/loc\n\npackages:\n\n"
+        "  /both@1.0.0:\n    resolution: {integrity: sha512-x}\n\n"
+        "  file:libs/both:\n    name: both\n    version: 1.0.0\n\n"
+        "  file:libs/loc(ms@2.1.3):\n    resolution: {directory: libs/loc, type: directory}\n    name: loc\n"
+        "    version: 1.0.0\n\nsettings:\n  file:not/a/package: true\n"
+    )
+    loc = checks.PnpmLocal("loc", "1.0.0", "libs/loc", False)
+    both = checks.PnpmLocal("both", "1.0.0", "libs/both", True)
+    assert checks.pnpm_local(text) == [both, loc]
+    pkgs = [{"package": {"name": n, "version": "1.0.0", "ecosystem": "npm"}} for n in ("both", "loc")]
+    data = {"results": [{"source": {"path": "/ROOT/p/pnpm-lock.yaml"}, "packages": pkgs}]}
+    inv = osv_scanner.parse(data, "", 0, ROOT, lambda _: text)
+    assert [d.name for d in inv.dependencies] == ["both"]  # the registry copy is still checked
+    assert sorted((u.reason, u.name) for u in inv.unresolved) == [(Unchecked.LOCAL, "both"), (Unchecked.LOCAL, "loc")]
+
+
+def test_a_pnpm_5_registry_package_beside_a_local_one_is_still_checked() -> None:
+    text = (
+        "lockfileVersion: 5.4\n\npackages:\n\n  /both/1.0.0_react@17.0.2:\n    resolution: {integrity: sha512-x}\n\n"
+        "  file:libs/both:\n    name: both\n    version: 1.0.0\n"
+    )
+    assert checks.pnpm_local(text) == [checks.PnpmLocal("both", "1.0.0", "libs/both", True)]
+
+
+@pytest.mark.parametrize("code", [0, 128])
+def test_lockfiles_with_only_local_packages_are_reported(code: int) -> None:
+    """2.8.0 leaves such a file out of its results, and exits 128 when there's no other (F-266)."""
+    files = {
+        "/ROOT/c/Cargo.lock": '[[package]]\nname = "app"\nversion = "0.1.0"\n',
+        "/ROOT/p/pnpm-lock.yaml": "packages:\n\n  loc@file:libs/loc:\n    resolution: {directory: libs/loc}\n",
+        "/ROOT/n/package-lock.json": "{}",
+    }
+    stderr = "".join(f"Scanned {f} file and found 0 packages\n" for f in files)
+    inv = osv_scanner.parse({}, stderr, code, ROOT, lambda p: files[str(p)])
+    assert {(u.reason, u.source, u.name) for u in inv.unresolved} == {
+        (Unchecked.LOCAL, "c/Cargo.lock", "app"), (Unchecked.LOCAL, "p/pnpm-lock.yaml", "loc")
+    }  # fmt: skip
+    assert inv.sources == ("c/Cargo.lock", "p/pnpm-lock.yaml")
+
+
+def test_another_plugins_error_ends_a_group_of_unreadable_files() -> None:
+    stderr = (
+        "Error running javascript/pnpmlock extractor: \n\tROOT/a/pnpm-lock.yaml: could not extract: x\n"
+        "Error running some/thing enricher: \n\tROOT/b/pnpm-lock.yaml: lookup failed\n"
+    )
+    assert osv_scanner.extraction_errors(stderr) == [("ROOT/a/pnpm-lock.yaml", "could not extract: x")]
 
 
 MAVEN = INV / "maven"

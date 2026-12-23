@@ -1,4 +1,5 @@
 import pytest
+from limbowatch.models import AdvisoryPackage, Dependency
 from limbowatch.versions import (
     UPSTREAM,
     affected,
@@ -10,6 +11,7 @@ from limbowatch.versions import (
     names_commit,
     osv_ranges,
 )
+from limbowatch.watch import match
 
 # Ranges as maintainers actually wrote them (FINDINGS F-030, F-044)
 CASES = [
@@ -190,6 +192,68 @@ def test_commas_read_as_or_keep_each_interval_whole() -> None:
     assert affected("npm", "3.8.8", "> 3.8.8, <= 3.8.8") is None  # contradictory either way: can't be evaluated
     assert affected("go", "0.6.0", "< 0.6.2, >= 0.7.0 < 0.7.2") is True  # a leading upper bound stays alone
     assert affected("go", "0.6.5", "< 0.6.2, >= 0.7.0 < 0.7.2") is False
+
+
+@pytest.mark.parametrize(
+    "rng", ["<=2.3.8 and >=3.0.0.beta-1", "<= 2.3.8 && >= 3.0.0.beta-1", "<= 2.3.8 >= 3.0.0-beta.1"]
+)
+def test_a_contradiction_without_a_comma_is_read_as_or(rng: str) -> None:
+    """The first is GHSA-chcp-63fg-cmh2's text (boruta): no version matched, so all were clean. Hex's 3.x releases are
+    3.0.0-beta.1 to beta.4, and univers read "3.0.0.beta-1" as a build above them (F-267)."""
+    got = {v: affected("erlang", v, rng) for v in ("2.3.8", "2.3.9", "3.0.0-beta.1", "3.0.0-beta.4", "3.0.0")}
+    assert got == {"2.3.8": True, "2.3.9": False, "3.0.0-beta.1": True, "3.0.0-beta.4": True, "3.0.0": True}
+    # its only fix is 2.3.9, which the betas are above: a possible finding that says so, never "not affected"
+    dep = Dependency(ecosystem="erlang", name="boruta", version="3.0.0-beta.4", source="mix.lock")
+    pkg = AdvisoryPackage(ecosystem="erlang", name="boruta", vulnerable_version_range=rng, patched_versions="2.3.9")
+    hit, why = match._version(dep, pkg)
+    assert hit is None and "2.3.9" in why
+
+
+def test_a_dotted_pre_release_is_below_its_release() -> None:
+    """serverpod_auth_idp_server's range: ">= 3.5.0-beta.1, < 4.0.0.beta.0" (F-267)."""
+    rng = ">= 3.5.0-beta.1, < 4.0.0.beta.0"
+    assert affected("pub", "3.9.0", rng) is True
+    assert affected("pub", "4.0.0-beta.0", rng) is False and affected("pub", "4.0.0", rng) is False
+    ranges = osv_ranges("pub", rng)
+    assert ranges and ranges[0][0]["events"][1] == {"fixed": "4.0.0-beta.0"}
+    got = {v: affected("npm", v, "<= 3.0.0.rc2") for v in ("3.0.0-rc1", "3.0.0-rc2", "3.0.0-rc3", "3.0.0")}
+    assert got == {"3.0.0-rc1": True, "3.0.0-rc2": True, "3.0.0-rc3": False, "3.0.0": False}
+    assert osv_ranges("npm", "= 3.0.0.rc2") == ([], ["3.0.0-rc2"])
+    assert affected("npm", "1.2.3", "<= 1.2.3.Final") is True  # not a pre-release word: read as before
+
+
+@pytest.mark.parametrize(
+    ("eco", "rng", "want"),
+    [
+        ("npm", "<2.33.0 <1.34.17", {"1.34.0": True, "1.34.17": False, "2.10.0": True, "2.33.0": False}),
+        ("pip", "<0.11.14 and <1.12.3", {"0.11.13": True, "0.12.0": None, "1.12.0": True, "1.12.3": False}),
+        ("go", "< 2.46.4 < 2.40.5", {"2.40.4": True, "2.46.0": True, "2.46.4": False}),
+        (UPSTREAM, "< 6.4.3 and <4.2.13", {"4.2.12": True, "4.2.13": False, "6.4.2": True, "6.4.3": False}),
+        (UPSTREAM, "v2.45.0 <=v2.43.3 <=v2.42.1", {"2.45.0": True, "2.43.3": True, "2.45.1": False}),
+        ("maven", "3.6.0<5.15.0", {"3.5.0": False, "3.6.0": True, "5.0.0": True, "5.15.0": False}),
+        ("maven", "0.104.0 >= 1.67.0", {"0.104.0": None, "1.0.0": None, "1.67.0": None}),  # a span, or two?
+        ("npm", "< 1.0.0 and >= 1.0.0", {"1.0.0": None}),  # every version at once
+        ("npm", ">= 1.0.0 and < 2.0.0", {"0.9.0": False, "1.5.0": True, "2.0.0": False}),
+        (UPSTREAM, "3.0.x <= 3.0.19", {"2.9.0": False, "3.0.19": True, "3.0.20": False}),
+    ],
+)
+def test_bounds_without_commas_are_read_as_with_them(eco: str, rng: str, want: dict[str, bool | None]) -> None:
+    """Ranges from the live feed; most of them matched only the lowest bound, or nothing (F-267)."""
+    assert {v: affected(eco, v, rng) for v in want} == want
+
+
+def test_ranges_this_class_cant_read_stay_converted() -> None:
+    assert affected("composer", "4.93", "<= 4.94v") is None and alternatives("composer", "<= 4.94v")
+    assert osv_ranges("pub", "0.5.1 through 0.5.1+11") is not None  # they differ in build metadata only
+
+
+def test_a_span_of_wildcards_includes_the_lines_between() -> None:
+    """GHSA-mjp8-x484-pm3r (Contour) says "1.2.*-1.6.*" (F-267)."""
+    want = {"1.1.9": False, "1.2.0": True, "1.4.0": True, "1.6.9": True, "1.7.0": False}
+    for rng in ("1.2.*-1.6.*", "1.2.x - 1.6.x"):
+        assert {v: affected("upstream", v, rng) for v in want} == want
+    npm = osv_ranges("npm", "1.2.*-1.6.*")
+    assert npm and npm[0] == [{"type": "SEMVER", "events": [{"introduced": "1.2.0"}, {"fixed": "1.7.0"}]}]
 
 
 def test_wildcard_versions_are_intervals() -> None:

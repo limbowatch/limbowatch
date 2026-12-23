@@ -146,6 +146,43 @@ def npm_linked(text: str) -> set[tuple[str, str]]:
     return out
 
 
+@dataclass(frozen=True)
+class PnpmLocal:
+    name: str
+    version: str  # "" when the lockfile gives none (a directory in lockfile version 9)
+    path: str
+    registry_too: bool  # the same name and version is also installed from a registry
+
+
+def pnpm_local(text: str) -> list[PnpmLocal]:
+    """The `file:` packages (directories and tarballs) of a pnpm-lock.yaml.
+
+    In version 9 the key is `name@file:path`, which OSV-Scanner 2.8.0 leaves out; before that it's `file:path`, with
+    `name` and `version` inside, which every version reports as a registry package (F-266). Read line by line: only
+    the keys of `packages` and two fields matter, and a large lockfile takes a YAML parser seconds.
+    """
+    entries: list[tuple[str, dict[str, str]]] = []
+    inside = False
+    for ln in text.splitlines():
+        if ln[:1] not in ("", " ", "#"):
+            inside = ln.rstrip() == "packages:"
+        elif inside and (m := re.match(r"  (?! )(['\"]?)(.+?)\1:(?:\s|$)", ln)):
+            entries.append((m.group(2), {}))
+        elif inside and entries and (m := re.match(r"    (name|version):", ln)):
+            entries[-1][1][m.group(1)] = ln[m.end() :].strip().strip("'\"")
+    # without the peers after the version: "a@1.0.0(b@2.0.0)", in version 5 "/a/1.0.0_b@2.0.0"
+    registry = {re.sub(r"([@/]\d[^_(/]*)[_(].*", r"\1", key).lstrip("/") for key, _ in entries}
+    out: dict[tuple[str, str, str], PnpmLocal] = {}
+    for key, fields in entries:
+        if not (m := re.fullmatch(r"(?:(@?[^@]+)@)?file:(.+?)(?:\(.*)?", key)):
+            continue
+        path, version = m.group(2), fields.get("version", "")
+        name = m.group(1) or fields.get("name") or path
+        too = bool(version) and (f"{name}@{version}" in registry or f"{name}/{version}" in registry)
+        out[(name, version, path)] = PnpmLocal(name, version, path, too)
+    return list(out.values())
+
+
 _NPM_DEP_FIELDS = ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies")
 
 

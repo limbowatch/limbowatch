@@ -432,6 +432,27 @@ def test_own_feed_cli_pipelines_install_the_release_and_no_image() -> None:
         compile(py, "<.gitlab-ci.cli.yml>", "exec")
 
 
+def test_everything_that_installs_the_release_names_one_osv_scanner_version() -> None:
+    """These run or describe the released Limbowatch, so they name the OSV-Scanner it was tested with, not main's:
+    0.1.0a23 misreads 2.8.0's output (F-266). A release that supports a newer one moves them together."""
+    from limbowatch.publish import site
+
+    action = yaml.safe_load((ROOT / "integrations/action/action.yml").read_text())
+    want = action["inputs"]["osv-scanner-version"]["default"]
+    for name, pattern in {
+        "deploy/own-feed/github/limbo-feed-cli.yml": r"OSV_SCANNER_VERSION: ([\d.]+\d)",
+        "deploy/own-feed/gitlab/.gitlab-ci.cli.yml": r"OSV_SCANNER_VERSION: ([\d.]+\d)",
+        "docs/WATCHER.md": r"needs OSV-Scanner ([\d.]+\d)",
+        "integrations/action/README.md": r"`osv-scanner-version` \| `([\d.]+\d)`",
+        "packages/cli/README.md": r"osv-scanner/installation/\) ([\d.]+\d)",
+    }.items():
+        assert re.findall(pattern, (ROOT / name).read_text()) == [want], name
+    for text in (site.CLI_USE, site.NO_FEED_CLI):
+        assert re.findall(r"needs OSV-Scanner ([\d.]+\d)", text) == [want]
+    card = re.findall(r">OSV-Scanner</a>\s+([\d.]+\d)\.", Path(site.__file__).read_text())  # "Try it" on /scan/
+    assert card == [want]
+
+
 SEALED = ROOT / "deploy/sealed/github/limbowatch.yml"
 
 # Every file name OSV-Scanner reads in `scan source` (its lockfile and sbom presets: each extractor's FileRequired
