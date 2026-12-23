@@ -4323,6 +4323,18 @@ Answered:
 - **Implication:** 0.1.0a25 can be tagged once its image is built and pinned.
 - **Sources:** GitHub Actions runs 51264268077, 51410413997 and 51410354701; the audit report; PR #15.
 
+### F-272
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation)
+- **Question:** Does the published 0.1.0a25 work, and does an own feed now fit a private repository's runner?
+- **Method:** The release's companion pipelines on the published version: the action's self-test, the GitLab component's tag pipeline, limbo-poc's proof run, and the own-feed workflows in own-feed-test-private (CLI from PyPI) and own-feed-test (image).
+- **Result:**
+  - **Private own feed (CLI):** passed; the feed took 30 min to build and 195 advisories were published. The same workflow ran out of memory on 0.1.0a23 and 0.1.0a24 ([F-269](#f-269)).
+  - **Public own feed (image):** track, publish, save and attest passed, with the same 195 advisories.
+  - **Others:** the action's self-test, the component pipeline and the proof run passed.
+- **Caveats:** The public own feed ran from a temporary branch, so its Pages deployment was refused (only main may deploy) and isn't tested on 0.1.0a25. Two runs on main sat queued without a job; GitHub refused to cancel, force-cancel or delete the first, and its concurrency group appears to have held the second. The first private run failed at install because PyPI's index didn't list the new version yet; a rerun passed. The macOS self-test wasn't assigned a runner at first and passed later, after the action was already released.
+- **Implication:** The fix in [F-270](#f-270) holds in the published release. The action's Python install is tested on Linux from now on.
+- **Sources:** GitHub Actions runs 51433780821 (own-feed-test-private), 51452943141, 51436647279 and 51447119584 (own-feed-test), 51433672830 and 51446947622 (limbowatch-action), 51436633787 (limbo-poc); GitLab pipeline 3241020984.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
