@@ -432,25 +432,31 @@ def test_own_feed_cli_pipelines_install_the_release_and_no_image() -> None:
         compile(py, "<.gitlab-ci.cli.yml>", "exec")
 
 
-def test_everything_that_installs_the_release_names_one_osv_scanner_version() -> None:
-    """These run or describe the released Limbowatch, so they name the OSV-Scanner it was tested with, not main's:
-    0.1.0a23 misreads 2.8.0's output (F-266). A release that supports a newer one moves them together."""
+def test_what_installs_a_release_names_the_osv_scanner_it_was_tested_with() -> None:
+    """An older release can misread a newer OSV-Scanner's output, as 0.1.0a23 does 2.8.0's (F-266). The action moves
+    to a new release one commit after the rest, once its image is built, so each file goes by the release it names."""
+    from limbowatch import __version__
+    from limbowatch.inventory.osv_scanner import TESTED_VERSION
     from limbowatch.publish import site
 
-    action = yaml.safe_load((ROOT / "integrations/action/action.yml").read_text())
-    want = action["inputs"]["osv-scanner-version"]["default"]
-    for name, pattern in {
-        "deploy/own-feed/github/limbo-feed-cli.yml": r"OSV_SCANNER_VERSION: ([\d.]+\d)",
-        "deploy/own-feed/gitlab/.gitlab-ci.cli.yml": r"OSV_SCANNER_VERSION: ([\d.]+\d)",
-        "docs/WATCHER.md": r"needs OSV-Scanner ([\d.]+\d)",
-        "integrations/action/README.md": r"`osv-scanner-version` \| `([\d.]+\d)`",
-        "packages/cli/README.md": r"osv-scanner/installation/\) ([\d.]+\d)",
-    }.items():
-        assert re.findall(pattern, (ROOT / name).read_text()) == [want], name
+    tested = {"0.1.0a23": "2.7.1", __version__: TESTED_VERSION}
+    ver = r"([\d.]+\d)"
+    for name, release, scanner in [
+        ("deploy/own-feed/github/limbo-feed-cli.yml", r"LIMBOWATCH_VERSION: (\S+)", f"OSV_SCANNER_VERSION: {ver}"),
+        ("deploy/own-feed/gitlab/.gitlab-ci.cli.yml", r"LIMBOWATCH_VERSION: (\S+)", f"OSV_SCANNER_VERSION: {ver}"),
+        ("docs/WATCHER.md", r"pipx install limbowatch-cli==(\S+)", f"needs OSV-Scanner {ver}"),
+        ("packages/cli/README.md", r"pipx install limbowatch-cli==(\S+)", rf"osv-scanner/installation/\) {ver}"),
+        ("integrations/action/README.md", r"Release (\S+)\. ", rf"`osv-scanner-version` \| `{ver}`"),
+        ("integrations/action/action.yml", r"default: v(0\S+)", rf"SHA-256 sums\)\.\n    default: {ver}"),
+    ]:
+        text = (ROOT / name).read_text()
+        (which,) = set(re.findall(release, text))
+        assert re.findall(scanner, text) == [tested[which]], name
+    assert site.RELEASE == __version__
     for text in (site.CLI_USE, site.NO_FEED_CLI):
-        assert re.findall(r"needs OSV-Scanner ([\d.]+\d)", text) == [want]
-    card = re.findall(r">OSV-Scanner</a>\s+([\d.]+\d)\.", Path(site.__file__).read_text())  # "Try it" on /scan/
-    assert card == [want]
+        assert re.findall(f"needs OSV-Scanner {ver}", text) == [TESTED_VERSION]
+    card = re.findall(rf">OSV-Scanner</a>\s+{ver}\.", Path(site.__file__).read_text())  # "Try it" on /scan/
+    assert card == [TESTED_VERSION]
 
 
 SEALED = ROOT / "deploy/sealed/github/limbowatch.yml"

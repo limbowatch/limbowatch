@@ -33,8 +33,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  LIMBOWATCH_VERSION: 0.1.0a23
-  OSV_SCANNER_VERSION: 2.7.1
+  LIMBOWATCH_VERSION: 0.1.0a24
+  OSV_SCANNER_VERSION: 2.8.0
 
 jobs:
   build:

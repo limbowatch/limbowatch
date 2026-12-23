@@ -4272,6 +4272,18 @@ Answered:
 - **Implication:** releases up to 0.1.0a23 give these wrong verdicts; the fix needs a release for the watcher and a deploy for the feed. Compare the whole feed before and after any change to `versions.py`, look for ranges nothing can match, and test an advisory's exact text.
 - **Sources:** the audit report, the advisory and the comparisons above.
 
+### F-268
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation)
+- **Question:** Is main ready to release as 0.1.0a24?
+- **Method:** On 47c5b7c or its PR head ef37c24 (same tree): `scripts/audit.py` at 09:23 UTC against the site built 09:19 UTC; CI on Python 3.12 to 3.15; `e2e_upstream.py`, `e2e_gitea.py` and `check_integrations.py` on a GitHub runner with OSV-Scanner 2.8.0; an independent review of `v0.1.0a23..main` in three rounds.
+- **Result:**
+  - **Audit:** all 13 checks passed. 564 verdicts sampled live, 0 wrong; 24,841 converted ranges, 0 disagree; 0.1.0a1 and 0.1.0a23 read all 38,044 records of the rebuilt feed.
+  - **End to end:** all three scripts passed. `check_integrations.py` passes its 13 checks on Linux but then fails to delete files its containers leave as root, so it ran as root there.
+  - **Review:** round 1 found the OSV-Scanner 2.8.0 problems ([F-266](#f-266)), round 2 that the first range fix was incomplete ([F-267](#f-267)), round 3 one regression in a pre-release spelling (`3.0.0.rc2`), fixed, and nothing that blocks the release.
+- **Caveats:** the e2e scripts for GitHub and GitLab issues weren't run: nothing in the issue code changed. Known and left for later, with no such range in the feed: the browser checker (`publish/check.js`) doesn't read dotted pre-releases, and two upper bounds inside one `||` alternative are still an AND. Round 1 also found that ranges in files included with `-r` are checked as pins, and that Poetry and Yarn 1 local packages are checked as registry packages; both are older than this release.
+- **Implication:** 0.1.0a24 can be tagged once its image is built and pinned.
+- **Sources:** the audit report; GitHub Actions runs 51295259465, 51295532828 and 51296247801; PR #14.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

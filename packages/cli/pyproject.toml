@@ -1,6 +1,6 @@
 [project]
 name = "limbowatch-cli"
-version = "0.1.0a23"
+version = "0.1.0a24"
 description = "Find dependencies affected by security advisories not yet in GitHub's reviewed database or OSV"
 license = "Apache-2.0"
 requires-python = ">=3.12"
@@ -24,7 +24,7 @@ classifiers = [
     "Topic :: Software Development :: Quality Assurance",
     "Typing :: Typed",
 ]
-dependencies = ["limbowatch==0.1.0a23", "typer>=0.29.2"]
+dependencies = ["limbowatch==0.1.0a24", "typer>=0.29.2"]
 
 [project.scripts]
 limbowatch = "limbowatch_cli.main:main"
