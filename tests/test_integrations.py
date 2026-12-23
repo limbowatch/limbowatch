@@ -452,7 +452,7 @@ def test_what_installs_a_release_names_the_osv_scanner_it_was_tested_with() -> N
         text = (ROOT / name).read_text()
         (which,) = set(re.findall(release, text))
         assert re.findall(scanner, text) == [tested[which]], name
-    assert site.RELEASE == __version__
+    assert __version__ == site.RELEASE
     for text in (site.CLI_USE, site.NO_FEED_CLI):
         assert re.findall(f"needs OSV-Scanner {ver}", text) == [TESTED_VERSION]
     card = re.findall(rf">OSV-Scanner</a>\s+{ver}\.", Path(site.__file__).read_text())  # "Try it" on /scan/
