@@ -192,6 +192,27 @@ def test_commas_read_as_or_keep_each_interval_whole() -> None:
     assert affected("go", "0.6.5", "< 0.6.2, >= 0.7.0 < 0.7.2") is False
 
 
+@pytest.mark.parametrize(
+    "rng", ["<=2.3.8 and >=3.0.0-beta.1", "<= 2.3.8 && >= 3.0.0-beta.1", "<= 2.3.8 >= 3.0.0-beta.1"]
+)
+def test_a_contradiction_without_a_comma_is_read_as_or(rng: str) -> None:
+    """GHSA-chcp-63fg-cmh2 (boruta) joins its two ranges with "and": no version matched, so all were clean (F-267)."""
+    got = {v: affected("erlang", v, rng) for v in ("2.3.8", "2.3.9", "3.0.0-beta.1", "3.0.0")}
+    assert got == {"2.3.8": True, "2.3.9": False, "3.0.0-beta.1": True, "3.0.0": True}
+    assert affected("npm", "1.0.0", "< 1.0.0 and >= 1.0.0") is None  # every version at once: can't be evaluated
+    assert affected("composer", "4.93", "<= 4.94v") is None and alternatives("composer", "<= 4.94v")  # kept as text
+    assert osv_ranges("pub", "0.5.1 through 0.5.1+11") is not None  # differ in build metadata only
+    assert affected("npm", "1.5.0", ">= 1.0.0 and < 2.0.0") is True  # an ordinary interval is still one
+    assert affected("npm", "2.5.0", ">= 1.0.0 and < 2.0.0") is False
+
+
+def test_a_span_of_wildcards_includes_the_lines_between() -> None:
+    """GHSA-mjp8-x484-pm3r (Contour) says "1.2.*-1.6.*" (F-267)."""
+    want = {"1.1.9": False, "1.2.0": True, "1.4.0": True, "1.6.9": True, "1.7.0": False}
+    for rng in ("1.2.*-1.6.*", "1.2.x - 1.6.x"):
+        assert {v: affected("upstream", v, rng) for v in want} == want
+
+
 def test_wildcard_versions_are_intervals() -> None:
     """A wildcard such as "2.16.*" used to parse as "= 2.16." and match nothing (F-123)."""
     from limbowatch.versions import affected, alternatives

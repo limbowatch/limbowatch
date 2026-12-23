@@ -4256,6 +4256,19 @@ Answered:
 - **Implication:** Limbowatch reads `replace_path`, adds local Cargo and pnpm packages from the lockfile, and reads a group of errors to its end. The fixture is recorded with both versions and one test checks both. What installs 0.1.0a23 names 2.7.1 again, and a test keeps those pins equal; the next release moves them to 2.8.0. A new OSV-Scanner version needs the fixture recorded again, not only its error text checked.
 - **Sources:** the runs above; commit 3aa8153.
 
+### F-267
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation)
+- **Question:** Why did the audit before 0.1.0a24 fail its range check?
+- **Method:** `scripts/audit.py` at 08:25 UTC against the site built 06:39 UTC; `GET /repos/malach-it/boruta_auth/security-advisories/GHSA-chcp-63fg-cmh2`. Every range in the live `feed/all.zip` (51,993 entries, 24,495 distinct ranges) read by the parser before and after the fix.
+- **Result:**
+  - 12 of the audit's 13 checks passed (564 verdicts sampled live, 0 wrong). `ranges` failed for 1 of 24,837 converted ranges: boruta (Hex, high, published 2026-12-10), `<=2.3.8 and >=3.0.0.beta-1`.
+  - **A contradictory range was re-read as OR only when it had a comma.** Joined by "and", "&&" or a space, it stayed an AND that no version meets, so `limbowatch` called every version unaffected, 2.3.8 included. The feed's OSV range has the same flaw: it starts at 3.0.0.beta-1 and ends at 2.3.8.
+  - The fix changes 4 distinct ranges, in 4 advisories: boruta (now either range); `> 3.7.0 and < 3.6.0` (OP-TEE, now unknown instead of unaffected); `1.2.*-1.6.*` (Contour, matched nothing, now 1.2 to 1.6); `4.4.x - 5.0.x` (GeoNode, was unread).
+  - A first version of the fix also stopped converting 11 ranges whose bounds the version class can't read (`<= 4.94v`). The comparison over the whole feed showed it; the tests hadn't.
+- **Caveats:** a range the parser still misreads the same way in both the feed and the watcher wouldn't show in this check.
+- **Implication:** releases up to 0.1.0a23 call boruta clean; the fix needs a release for the watcher and a deploy for the feed. Compare the whole feed before and after any change to `versions.py`.
+- **Sources:** the audit report and the advisory above.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

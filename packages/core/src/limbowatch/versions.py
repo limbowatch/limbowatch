@@ -306,6 +306,10 @@ def _caret_tilde(op: str, ver: str) -> Alternative | None:
 _WILDCARD = re.compile(r"(?<![\w.])(>=|<=|=>|=<|==|>|<|=)?\s*(v?\d+(?:\.\d+)*)\.[*xX](?:\.[*xX])*(?![\w.])")
 
 
+# "1.2.*-1.6.*": from the first line to the end of the last, not those two lines alone (F-267)
+_WILDCARD_SPAN = re.compile(r"(?<![\w.])(v?\d+(?:\.\d+)*)\.[*xX]\s*-\s*(v?\d+(?:\.\d+)*\.[*xX])(?![\w.])")
+
+
 def _wildcard(m: re.Match[str]) -> str:
     """A wildcard: "2.16.*" is 2.16.0 up to 2.17.0; with an operator, the bound that operator means (F-123)."""
     op, base = m.group(1) or "=", m.group(2)
@@ -335,6 +339,7 @@ def parse_range(rng: str) -> list[Alternative] | None:
     if not s:
         return None
     s = re.sub(r"(?i)\bversions?\s*(?=[<>=≤≥v\d])", "", s)  # "Version > v9.1.0425 and Version < v9.1.0689"
+    s = _WILDCARD_SPAN.sub(r">= \1, <= \2", s)
     s = _WILDCARD.sub(_wildcard, s)
     if re.fullmatch(r"(?i)(?:all|any)(?: versions)?", s):
         s = "*"
@@ -395,6 +400,17 @@ def _satisfiable(cls: Any, cons: Alternative) -> bool:
     hi = min(v for v, _ in highs)
     strict = any(x for v, x in lows if v == lo) or any(x for v, x in highs if v == hi)
     return lo < hi or (lo == hi and not strict)
+
+
+def _contradicts(cls: Any, cons: Alternative) -> bool:
+    """True only if the bounds certainly exclude each other. A bound this class can't read ("4.94v") doesn't say, and
+    neither do versions that differ only in build metadata ("0.5.1" to "0.5.1+11")."""
+    try:
+        lows = [(_mk(cls, b), op == ">") for op, b in cons if op in (">", ">=")]
+        highs = [(_mk(cls, b), op == "<") for op, b in cons if op in ("<", "<=")]
+        return any(hi < lo or (hi == lo and (x or y)) for lo, x in lows for hi, y in highs)
+    except Exception:
+        return False
 
 
 def _pair_bounds(alts: list[Alternative]) -> list[Alternative]:
@@ -563,8 +579,8 @@ def line_gap(ghsa_ecosystem: str, version: str, bounds: list[LineBound]) -> bool
 
 
 def alternatives(ghsa_ecosystem: str, rng: str | None) -> list[Alternative] | None:
-    """Parsed alternatives, re-reading commas as OR when the AND reading is contradictory, or when it
-    joins an exact version to a bound (FINDINGS F-085)."""
+    """Parsed alternatives, re-reading an AND as OR when it's contradictory, or when commas join an exact
+    version to a bound (FINDINGS F-085)."""
     cls = VERSION_CLASS.get(ghsa_ecosystem)
     if not rng:
         return None
@@ -576,7 +592,11 @@ def alternatives(ghsa_ecosystem: str, rng: str | None) -> list[Alternative] | No
     try:
         mixed = alts is not None and any(len(c) > 1 and any(op == "=" for op, _ in c) for c in alts)
         # "<= 3.0.10, 4.0.0": an exact version listed beside a bound is another alternative, not an AND
-        if "," in rng and (alts is None or mixed or any(not _satisfiable(cls, c) for c in alts)):
+        if "," in rng:
+            reread = alts is None or mixed or any(not _satisfiable(cls, c) for c in alts)
+        else:  # "<=2.3.8 and >=3.0.0": left as an AND, no version matches and every one looks clean (F-267)
+            reread = any(_contradicts(cls, c) for c in alts or [])
+        if reread:
             segs = [parse_range(seg) for seg in re.split(r"\s*[,;]\s*(?=[<>=~^]|\d|v\d)", rng)]
             if any(sg is None for sg in segs):
                 return None
