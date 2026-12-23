@@ -51,9 +51,9 @@ HOST_CONCURRENCY = {
     "raw.githubusercontent.com": 8,
     "api.deps.dev": 16,
     "rubygems.org": 4,  # its API asks for at most about 10 requests a second
-    "packages.ecosyste.ms": 4,
+    "packages.ecosyste.ms": 4,  # anonymous: 5,000 an hour, 60 of them listings of more than 250 (F-273)
     "repo.packagist.org": 4,
-    "repo1.maven.org": 4,  # anonymous: 5,000 an hour; pages of 1,000 take seconds each
+    "repo1.maven.org": 4,
     "index.golang.org": 2,
     "proxy.golang.org": 8,  # Go module lookups (F-113)
     "packagist.org": 2,
@@ -383,6 +383,7 @@ class HttpClient:
         patient: bool = True,
         fields: Collection[str] | None = None,
     ) -> httpx.Response | None:
+        why = ""
         for attempt in range(6):
             self._check_deadline()
             try:
@@ -401,10 +402,13 @@ class HttpClient:
                 log.warning("http error", extra={"url": url, "error": type(e).__name__, "attempt": attempt})
                 if not patient or isinstance(e, InsecureRequest):
                     return None
+                why = type(e).__name__
                 await self._sleep(min(60, 2**attempt))
                 continue
             if not patient:
                 return r
+            if r.status_code in (403, 429, 500, 502, 503, 504):
+                why = f"HTTP {r.status_code}, retry-after {r.headers.get('retry-after')}: {r.text[:300]!r}"
             if is_gh and r.status_code in (403, 429):
                 if r.headers.get("x-ratelimit-remaining") == "0":
                     await self._wait_for_reset(r)
@@ -418,6 +422,8 @@ class HttpClient:
             if is_gh and int(r.headers.get("x-ratelimit-remaining", "1000")) < 20:
                 await self._wait_for_reset(r)
             return r
+        # in the message, not `extra`, which the command line doesn't show: a limit went unseen for weeks (F-273)
+        log.warning("gave up on %s after 6 attempts: %s", urlsplit(url).hostname, why)
         return None
 
     async def _get_capped(self, url: str, headers: dict[str, str], max_bytes: int) -> httpx.Response:

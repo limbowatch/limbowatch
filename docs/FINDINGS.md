@@ -143,10 +143,10 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
-- Q40. Why does ecosyste.ms's npm list stop answering partway, and can the tracker read it in full every day ([F-271](#f-271))?
 
 Answered:
 
+- ~~Q40. Why does ecosyste.ms's npm list stop answering partway, and can the tracker read it in full every day ([F-271](#f-271))?~~ **Answered 2026-12-23: an address may ask for only 60 pages of more than 250 packages an hour. Pages of 250 aren't limited that way, and read it in full ([F-273](#f-273)).**
 - ~~Q39. Which step of the tracker takes 7 GB when an own feed catches up after weeks, and how should it be bounded ([F-269](#f-269))?~~ **Answered 2026-12-23: the package registries' pages, held whole. They're read as a stream now ([F-270](#f-270)).**
 - ~~Q38. Should an advisory count as a duplicate only when its reviewed twin covers the same package?~~ **Answered 2026-12-09: yes. A shared CVE makes a duplicate only when the reviewed twins cover every package a scanner could match; otherwise the advisory stays in limbo with the twins named, and the packages they do cover are left out of the feed. 45 advisories rejoin the feed ([F-262](#f-262)).**
 - ~~Q34. Should the upstream check read a range or fix given as a commit by ancestry, in the clone it already makes of a pinned upstream?~~ **Answered 2026-12-03: yes. A fix commit in the pin's history clears it, a pin before a commit bound is affected, and other branches stay *possible*. Every one of 40 commits sampled was in its repository's history ([F-242](#f-242)).**
@@ -4334,6 +4334,23 @@ Answered:
 - **Caveats:** The public own feed ran from a temporary branch, so its Pages deployment was refused (only main may deploy) and isn't tested on 0.1.0a25. Two runs on main sat queued without a job; GitHub refused to cancel, force-cancel or delete the first, and its concurrency group appears to have held the second. The first private run failed at install because PyPI's index didn't list the new version yet; a rerun passed. The macOS self-test wasn't assigned a runner at first and passed later, after the action was already released.
 - **Implication:** The fix in [F-270](#f-270) holds in the published release. The action's Python install is tested on Linux from now on.
 - **Sources:** GitHub Actions runs 51433780821 (own-feed-test-private), 51452943141, 51436647279 and 51447119584 (own-feed-test), 51433672830 and 51446947622 (limbowatch-action), 51436633787 (limbo-poc); GitLab pipeline 3241020984.
+
+### F-273
+- **Date:** 2026-12-23 · **Status:** confirmed (the service's own answer, direct measurement)
+- **Question:** Q40: why does ecosyste.ms's npm list stop answering partway, and can the tracker read it in full every day?
+- **Method:**
+  - `releases` and `http` of the daily runs in `state/runs.jsonl` on `tracker-data`, to 2026-12-23.
+  - On GitHub runners, `GET https://packages.ecosyste.ms/api/v1/registries/{registry}/packages?sort=latest_release_published_at&order=desc&per_page=1000&page=N` for npm beside PyPI, NuGet and crates.io, recording each status, header and refusal: once with full pages, once with `compact=true`. The service's OpenAPI file for its options.
+  - The fixed reader on a runner, all six registries side by side from the live tracker's cursors.
+- **Result:**
+  - **Cause:** HTTP 429, `retry-after: 906`: "Hourly limit for large pages reached. Without an API key, each IP address may request 60 registry package listings an hour with per_page over 250. Use per_page=250 or lower, which is not subject to this limit". The tracker asked for 1,000 a page, and the six registries share the 60. The client retried six times, at most a minute apart, gave up, and didn't log the status.
+  - **Effect:** npm was last read in full on 2026-12-15. A refused feed keeps its cursor, so the next run had more to read; on 2026-12-21 it reached the 60-page cap and skipped ahead.
+  - **Cached answers appear not to count:** the run with full pages, mostly already cached for the others, read 83 pages without a refusal. The compact run was refused at npm's page 39.
+  - **`compact=true`** gives the same four fields the tracker reads: 550 of 550 packages found in both samples had equal values. A page of 1,000 was 109 KB instead of 7.3 MB (0.76 MB instead of 113 MB decoded).
+  - **Fixed reader:** all six feeds complete in 184 s, 403 requests, 0 failures, peak 95 MB. npm: 91,218 releases back to 2026-12-21 00:19 UTC.
+- **Caveats:** the earlier refusals' statuses weren't logged, so that they were this limit is inferred: four of six runs stopped at exactly 61 requests. When the limit began isn't known; failures before 2026-12-16 may have other causes. Pages are cached one by one: with full pages, page 10 ended 7 minutes before page 11 began, so releases between them were missed. In 160 pages of 250 the largest jump was 15 seconds, but a run soon after another could still meet it. Releases skipped on 2026-12-21 aren't recovered; those repos fall back to the routine schedule.
+- **Implication:** pages of 250 with `compact=true`, up to 480 a feed (3 to 4 days of npm). A request given up on is logged with its status and reason. Corrects [F-270](#f-270)'s caveat, which put the refusals down to the limit of 5,000 requests an hour.
+- **Sources:** GitHub Actions runs 51456031982, 51456147770 and 51457404547; https://packages.ecosyste.ms/docs/api/v1/openapi.yaml ; `tracker-data` state.
 
 ## Archive
 

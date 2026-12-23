@@ -38,9 +38,13 @@ MAVEN_INTERVAL = timedelta(hours=20)  # one pass a day: Maven Central asks tools
 _LAST_UPDATED = re.compile(rb"<lastUpdated>(\d{14})</lastUpdated>")
 # ecosyste.ms registries whose latest-release sort is current (F-101); Go and Packagist use their own feeds
 ECOSYSTEMS_REGISTRIES = ("npmjs.org", "pypi.org", "nuget.org", "crates.io", "repo1.maven.org", "rubygems.org")
-# all that's read of a package: 95% of a page, up to 235 MB, is `repo_metadata` (F-270)
+# all that's read of a package
 ECOSYSTEMS_FIELDS = ("name", "repository_url", "latest_release_published_at", "dependent_repos_count")
-ECOSYSTEMS_OVERLAP = timedelta(hours=6)  # about 6 extra npm pages a run (5 MB gzipped each, F-105)
+# Without an API key, an address may ask for 60 listings an hour of more than 250 packages, and each registry's pages
+# count together: npm was cut short every day (F-273). Pages of 250 aren't limited that way.
+ECOSYSTEMS_PAGE = 250
+ECOSYSTEMS_MAX_PAGES = 480  # 120,000 packages: 3 to 4 days of npm, so a run can catch up after missed ones
+ECOSYSTEMS_OVERLAP = timedelta(hours=6)
 _PSEUDO = re.compile(r"\d{14}-[0-9a-f]{12}")  # Go pseudo-version: a commit, not a release
 
 
@@ -79,10 +83,15 @@ def _ts(s: str | None) -> datetime | None:
 
 
 async def ecosystems(
-    http: HttpClient, registry: str, since: datetime, overlap: timedelta = timedelta(0), max_pages: int = 60
+    http: HttpClient,
+    registry: str,
+    since: datetime,
+    overlap: timedelta = timedelta(0),
+    max_pages: int = ECOSYSTEMS_MAX_PAGES,
 ) -> Feed:
     """Packages of one registry with a release after `since - overlap`, newest first. The cursor is the newest
-    release seen, never earlier than `since`, so a feed that lags behind isn't skipped past."""
+    release seen, never earlier than `since`, so a feed that lags behind isn't skipped past. `compact` leaves out
+    `repo_metadata` and more, 98% of a page's bytes and nothing that's read here (F-273)."""
     out: list[Release] = []
     floor = since - overlap
 
@@ -92,7 +101,7 @@ async def ecosystems(
 
     for page in range(1, max_pages + 1):
         url = (f"{ECOSYSTEMS_API}/{quote(registry)}/packages?sort=latest_release_published_at&order=desc"
-               f"&per_page=1000&page={page}")  # fmt: skip
+               f"&per_page={ECOSYSTEMS_PAGE}&page={page}&compact=true")  # fmt: skip
         r = await http.get(url, fields=ECOSYSTEMS_FIELDS)
         if not r.ok or not isinstance(r.body, list):
             return done(False)
@@ -104,7 +113,7 @@ async def ecosystems(
                 return done(True)
             out.append(Release(registry, str(p.get("name") or ""), github_repo(p.get("repository_url")), when,
                                p.get("dependent_repos_count")))  # fmt: skip
-        if len(r.body) < 1000:
+        if len(r.body) < ECOSYSTEMS_PAGE:
             return done(True)
     return done(False, gap=True)
 
