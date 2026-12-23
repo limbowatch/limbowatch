@@ -39,6 +39,9 @@ TESTED_VERSION = "2.8.0"
 _EXTRACT_ERROR = re.compile(
     r"^(?:Error running \S+ extractor:|Error during extraction: \(extracting as [^)]+\)) ?(.*)$"
 )
+_OTHER_ERROR = re.compile(r"^Error (?:running|during) ")  # another plugin's, such as an enricher's
+# A lockfile with nothing but local packages: 2.8.0 reads it, then leaves it out of its results (F-266)
+_READ_EMPTY = re.compile(r"^Scanned (.+) file and found 0 packages$", re.M)
 _PATH_ERROR = re.compile(r"^(.+?): (.+)$")
 # The resolver's errors appear one per pom.xml, with the first after the plugin header (F-132).
 _FAILED_RESOLUTION = re.compile(r"failed resolution for (.+?): (.+)$")
@@ -54,7 +57,7 @@ def extraction_errors(stderr: str) -> list[tuple[str, str]]:
     """(path, error) for every file OSV-Scanner couldn't read, as printed (paths may lack their leading "/").
 
     An error can span lines (a YAML error's second line is indented by spaces), and the group's next file comes after
-    it. So a group lasts until the next header: a file listed after any other line still counts (F-266)."""
+    it. So a group lasts until the next "Error" line: a file listed after any other line still counts (F-266)."""
     out: list[tuple[str, str]] = []
     listing = False
     for line in stderr.splitlines():
@@ -65,6 +68,8 @@ def extraction_errors(stderr: str) -> list[tuple[str, str]]:
                 out.append((pe.group(1), pe.group(2)))
         elif listing and line.startswith("\t") and (pe := _PATH_ERROR.match(line.strip())):
             out.append((pe.group(1), pe.group(2)))
+        elif _OTHER_ERROR.match(line):
+            listing = False
     return out
 
 
@@ -211,9 +216,17 @@ def parse(
     for path, err in sorted(failed.items()):
         unresolved.append(UnresolvedDependency(reason=Unchecked.LOCKFILE_UNREADABLE, source=path, detail=err))
     hint = "files a .gitignore excludes (also an enclosing repo's) are skipped; --scan-ignored includes them"
-    if code == 128:
+    local_only: dict[str, list[UnresolvedDependency]] = {}
+    listed = {_rel(str(r["source"]["path"]), root) for r in data.get("results") or []}
+    for path in _READ_EMPTY.findall(stderr):
+        rel = _rel(path, root)
+        if rel in listed or rel.rsplit("/", 1)[-1] not in ("Cargo.lock", "pnpm-lock.yaml"):
+            continue
+        if left_out := _from_source(rel, read(root / rel) or "", [])[1]:
+            local_only[rel] = left_out
+    if code == 128 and not local_only:
         unresolved.append(UnresolvedDependency(reason=Unchecked.NO_LOCKFILES, source=".", detail=hint))
-    elif code not in (0, 1) and not (code == 127 and failed):
+    elif code not in (0, 1, 128) and not (code == 127 and failed):
         tail = " ".join(stderr.strip().splitlines()[-3:])
         raise InventoryError(f"osv-scanner exited with {code}: {tail}")
     skipped: list[str] = []
@@ -228,6 +241,9 @@ def parse(
         d, u = _from_source(rel, text, result.get("packages") or [])
         deps += d
         unresolved += u
+    for rel, left_out in local_only.items():
+        sources.append(rel)
+        unresolved += left_out
     if code != 128 and sources and all(_workflow(s) for s in sources) and not failed:
         # only the actions plugin found anything: the project's own dependencies are still unaccounted for
         unresolved.append(UnresolvedDependency(reason=Unchecked.NO_LOCKFILES, source=".", detail=hint))

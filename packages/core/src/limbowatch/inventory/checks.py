@@ -168,9 +168,10 @@ def pnpm_local(text: str) -> list[PnpmLocal]:
             inside = ln.rstrip() == "packages:"
         elif inside and (m := re.match(r"  (?! )(['\"]?)(.+?)\1:(?:\s|$)", ln)):
             entries.append((m.group(2), {}))
-        elif inside and entries and (m := re.match(r"    (name|version): *(['\"]?)(.+?)\2\s*$", ln)):
-            entries[-1][1][m.group(1)] = m.group(3)
-    registry = {re.sub(r"\(.*", "", key).lstrip("/") for key, _ in entries}
+        elif inside and entries and (m := re.match(r"    (name|version):", ln)):
+            entries[-1][1][m.group(1)] = ln[m.end() :].strip().strip("'\"")
+    # without the peers after the version: "a@1.0.0(b@2.0.0)", in version 5 "/a/1.0.0_b@2.0.0"
+    registry = {re.sub(r"([@/]\d[^_(/]*)[_(].*", r"\1", key).lstrip("/") for key, _ in entries}
     out: dict[tuple[str, str, str], PnpmLocal] = {}
     for key, fields in entries:
         if not (m := re.fullmatch(r"(?:(@?[^@]+)@)?file:(.+?)(?:\(.*)?", key)):

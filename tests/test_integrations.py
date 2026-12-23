@@ -449,6 +449,8 @@ def test_everything_that_installs_the_release_names_one_osv_scanner_version() ->
         assert re.findall(pattern, (ROOT / name).read_text()) == [want], name
     for text in (site.CLI_USE, site.NO_FEED_CLI):
         assert re.findall(r"needs OSV-Scanner ([\d.]+\d)", text) == [want]
+    card = re.findall(r">OSV-Scanner</a>\s+([\d.]+\d)\.", Path(site.__file__).read_text())  # "Try it" on /scan/
+    assert card == [want]
 
 
 SEALED = ROOT / "deploy/sealed/github/limbowatch.yml"

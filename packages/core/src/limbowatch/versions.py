@@ -339,7 +339,7 @@ def parse_range(rng: str) -> list[Alternative] | None:
     if not s:
         return None
     s = re.sub(r"(?i)\bversions?\s*(?=[<>=≤≥v\d])", "", s)  # "Version > v9.1.0425 and Version < v9.1.0689"
-    s = _WILDCARD_SPAN.sub(r">= \1, <= \2", s)
+    s = _WILDCARD_SPAN.sub(r">= \1.*, <= \2", s)
     s = _WILDCARD.sub(_wildcard, s)
     if re.fullmatch(r"(?i)(?:all|any)(?: versions)?", s):
         s = "*"
@@ -354,7 +354,7 @@ def parse_range(rng: str) -> list[Alternative] | None:
         alt = re.sub(r"\s+and\s+", ",", raw_alt, flags=re.I).strip().rstrip(",")
         if not alt:
             continue
-        alt = re.sub(rf"^({_VER})\s+(<=?)\s*({_VER})$", r">= \1, \2 \3", alt)  # "7.0.0 < 7.29.0"
+        alt = re.sub(rf"^({_VER})\s*(<=?)\s*({_VER})$", r">= \1, \2 \3", alt)  # "7.0.0 < 7.29.0"
         hy = re.fullmatch(rf"({_VER})\s+-\s+({_VER})", alt)
         if hy:
             alts.append([(">=", hy.group(1)), ("<=", hy.group(2))])
@@ -384,7 +384,19 @@ def parse_range(rng: str) -> list[Alternative] | None:
     return alts
 
 
+# A pre-release written after a dot. univers reads "3.0.0.beta-1" as a build of 3.0.0, above every 3.0.0 beta (F-267)
+_DOTTED_PRE = re.compile(r"(v?\d+\.\d+\.\d+)\.(dev|pre|preview|alpha|beta|rc)(?:[.-]?(\d+))?", re.I)
+
+
+def _semver(ver: str) -> str:
+    """ "3.0.0.beta-1" and "4.0.0.beta.0" as the semantic versions they mean: 3.0.0-beta.1 and 4.0.0-beta.0."""
+    m = _DOTTED_PRE.fullmatch(ver)
+    return f"{m.group(1)}-{m.group(2)}" + (f".{m.group(3)}" if m.group(3) else "") if m else ver
+
+
 def _mk(cls: Any, ver: str) -> Any:
+    if cls is SemverVersion:
+        ver = _semver(ver)
     if cls is GolangVersion:
         return cls(ver if ver.startswith("v") else "v" + ver)
     return cls(ver.lstrip("v"))
@@ -399,16 +411,13 @@ def _satisfiable(cls: Any, cons: Alternative) -> bool:
     lo = max(v for v, _ in lows)
     hi = min(v for v, _ in highs)
     strict = any(x for v, x in lows if v == lo) or any(x for v, x in highs if v == hi)
-    return lo < hi or (lo == hi and not strict)
+    return lo < hi or (not hi < lo and not strict)  # not `==`: "0.5.1" and "0.5.1+11" differ but neither is lower
 
 
 def _contradicts(cls: Any, cons: Alternative) -> bool:
-    """True only if the bounds certainly exclude each other. A bound this class can't read ("4.94v") doesn't say, and
-    neither do versions that differ only in build metadata ("0.5.1" to "0.5.1+11")."""
+    """True only if the bounds certainly exclude each other: one this class can't read ("4.94v") doesn't say."""
     try:
-        lows = [(_mk(cls, b), op == ">") for op, b in cons if op in (">", ">=")]
-        highs = [(_mk(cls, b), op == "<") for op, b in cons if op in ("<", "<=")]
-        return any(hi < lo or (hi == lo and (x or y)) for lo, x in lows for hi, y in highs)
+        return not _satisfiable(cls, cons)
     except Exception:
         return False
 
@@ -558,6 +567,7 @@ def _per_line(cls: Any, cons: Alternative) -> list[Alternative] | None:
 def per_line_bounds(ghsa_ecosystem: str, rng: str | None) -> list[LineBound] | None:
     """The bounds of a range read one per release line (see _line_bounds), lowest first, or None."""
     cls = VERSION_CLASS.get(ghsa_ecosystem)
+    rng = _with_commas(rng) if rng else None
     alts = parse_range(rng) if rng and "," in rng else None
     if cls is None or not alts or len(alts) != 1:
         return None
@@ -578,6 +588,23 @@ def line_gap(ghsa_ecosystem: str, version: str, bounds: list[LineBound]) -> bool
     return False if own and v > _mk(cls, own[0].bound) else None
 
 
+def _with_commas(rng: str) -> str | None:
+    """A range whose bounds are joined by "and", "&&" or a space, with commas instead, so "<2.7.4 <3.0.0" is read the
+    way "<2.7.4, <3.0.0" is (F-267). Unchanged if it has a comma, one bound or alternatives.
+
+    None for an exact version beside a lower bound ("0.104.0 >= 1.67.0", fixed in 1.67.1): that could be a span or two
+    alternatives, and reading it wrong would call an affected version clean."""
+    if "," in rng:
+        return rng
+    alts = parse_range(rng)
+    if not alts or len(alts) != 1 or len(alts[0]) < 2:
+        return rng
+    ops = {op for op, _ in alts[0]}
+    if "=" in ops and ops & {">", ">="}:
+        return None
+    return ", ".join(f"{op} {v}" for op, v in alts[0])
+
+
 def alternatives(ghsa_ecosystem: str, rng: str | None) -> list[Alternative] | None:
     """Parsed alternatives, re-reading an AND as OR when it's contradictory, or when commas join an exact
     version to a bound (FINDINGS F-085)."""
@@ -587,6 +614,9 @@ def alternatives(ghsa_ecosystem: str, rng: str | None) -> list[Alternative] | No
     alts = parse_range(rng)
     if cls is None:
         return alts
+    rng = _with_commas(rng)
+    if rng is None:
+        return None
     if alts and len(alts) == 1 and "," in rng and (lines := _per_line(cls, alts[0])):
         return lines  # "<= 2.12.6, <= 2.11.15": one upper bound per release line (F-159)
     try:
@@ -594,7 +624,7 @@ def alternatives(ghsa_ecosystem: str, rng: str | None) -> list[Alternative] | No
         # "<= 3.0.10, 4.0.0": an exact version listed beside a bound is another alternative, not an AND
         if "," in rng:
             reread = alts is None or mixed or any(not _satisfiable(cls, c) for c in alts)
-        else:  # "<=2.3.8 and >=3.0.0": left as an AND, no version matches and every one looks clean (F-267)
+        else:  # one of several alternatives, e.g. "< 1.2 || <=2.3.8 and >=3.0.0"
             reread = any(_contradicts(cls, c) for c in alts or [])
         if reread:
             segs = [parse_range(seg) for seg in re.split(r"\s*[,;]\s*(?=[<>=~^]|\d|v\d)", rng)]
@@ -841,6 +871,7 @@ def osv_ranges(
     versions: list[str] = []
 
     def clean(v: str) -> str:
+        v = _semver(v) if VERSION_CLASS.get(ghsa_ecosystem) is SemverVersion else v
         return v.lstrip("v") if semver else v
 
     for cons in alts:

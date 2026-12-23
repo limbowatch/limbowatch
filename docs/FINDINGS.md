@@ -4247,6 +4247,7 @@ Answered:
     - **Go:** for `replace example.com/m => ../m`, 2.7.1 names the package `../m`, without a version. 2.8.0 keeps `example.com/m` and its required version, with the path only in the purl (`?replace_path=..%2Fm`). Limbowatch didn't read that, so it would have checked the published version of code the project doesn't use.
     - **Cargo:** 2.8.0 leaves out packages without a `source` (workspace members and path dependencies). 2.7.1 listed them.
     - **pnpm, lockfile version 9:** 2.8.0 leaves out `file:` directories and tarballs. 2.7.1 listed them, a directory at version `file:<path>`.
+    - **A lockfile with nothing but such packages** is left out of 2.8.0's results altogether, or gives exit code 128 when it's the only one. The log still says `found 0 packages`.
   - The other 12 formats gave identical lists, and the Maven fixture (`maven/proj`) resolved to the 10 packages recorded with 2.7.0.
   - **In both versions:** pnpm `file:` packages in lockfile version 6 are reported as registry packages.
   - **In both versions, unreadable lockfiles went unmentioned.** When several files of one kind fail, a YAML error's second line starts with spaces, and Limbowatch stopped reading the list there. Of two broken pnpm lockfiles, only the first was listed. 0.1.0a23 has this too.
@@ -4257,17 +4258,19 @@ Answered:
 - **Sources:** the runs above; commit 3aa8153.
 
 ### F-267
-- **Date:** 2026-12-23 · **Status:** confirmed (direct observation)
-- **Question:** Why did the audit before 0.1.0a24 fail its range check?
-- **Method:** `scripts/audit.py` at 08:25 UTC against the site built 06:39 UTC; `GET /repos/malach-it/boruta_auth/security-advisories/GHSA-chcp-63fg-cmh2`. Every range in the live `feed/all.zip` (51,993 entries, 24,495 distinct ranges) read by the parser before and after the fix.
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation; the audit and two rounds of independent review)
+- **Question:** Why did the audit before 0.1.0a24 fail its range check, and do other ranges have the same problem?
+- **Method:** `scripts/audit.py` at 08:25 UTC against the site built 06:39 UTC; `GET /repos/malach-it/boruta_auth/security-advisories/GHSA-chcp-63fg-cmh2`; boruta's releases on hex.pm. Every range in the live `feed/all.zip` (51,993 entries, 24,495 distinct ranges) read by the parser, and converted for the feed, before and after the fix; every changed range read by hand; a search for ranges no version can match.
 - **Result:**
   - 12 of the audit's 13 checks passed (564 verdicts sampled live, 0 wrong). `ranges` failed for 1 of 24,837 converted ranges: boruta (Hex, high, published 2026-12-10), `<=2.3.8 and >=3.0.0.beta-1`.
-  - **A contradictory range was re-read as OR only when it had a comma.** Joined by "and", "&&" or a space, it stayed an AND that no version meets, so `limbowatch` called every version unaffected, 2.3.8 included. The feed's OSV range has the same flaw: it starts at 3.0.0.beta-1 and ends at 2.3.8.
-  - The fix changes 4 distinct ranges, in 4 advisories: boruta (now either range); `> 3.7.0 and < 3.6.0` (OP-TEE, now unknown instead of unaffected); `1.2.*-1.6.*` (Contour, matched nothing, now 1.2 to 1.6); `4.4.x - 5.0.x` (GeoNode, was unread).
-  - A first version of the fix also stopped converting 11 ranges whose bounds the version class can't read (`<= 4.94v`). The comparison over the whole feed showed it; the tests hadn't.
-- **Caveats:** a range the parser still misreads the same way in both the feed and the watcher wouldn't show in this check.
-- **Implication:** releases up to 0.1.0a23 call boruta clean; the fix needs a release for the watcher and a deploy for the feed. Compare the whole feed before and after any change to `versions.py`.
-- **Sources:** the audit report and the advisory above.
+  - **Bounds were re-read as alternatives, or as one per release line (F-159), only when a comma joined them.** Joined by "and", "&&" or a space they stayed an AND: boruta's matched no version, and `<2.33.0 <1.34.17` (`@redocly/respect-core`, high) nothing from 1.34.17 up. `limbowatch` called those versions unaffected.
+  - **univers reads `3.0.0.beta-1` as a build of 3.0.0**, above 3.0.0-beta.1 to beta.4, the only boruta 3.x releases. The first fix still called them clean; its test had used `3.0.0-beta.1` instead of the advisory's text.
+  - The fix changes 25 distinct ranges: 17 lists of upper bounds or bounds with an exact version (Collabora Online, dbt-core, Git, iTop, Juju, Reva, Stroom, ZStack and others), boruta, `3.6.0<5.15.0` (a MongoDB driver, a span read as 3.6.0 alone), two spans of wildcards (Contour, GeoNode), and one feed event (serverpod's `4.0.0.beta.0`). Three can't be read safely and are now unknown instead of unaffected: OP-TEE's `> 3.7.0 and < 3.6.0`, and `0.104.0 >= 1.67.0` and `0.76.0 >= 1.25.1` (Datadog), which could each be a span or two alternatives. No range in the feed is impossible to match any more.
+  - boruta's betas are reported as *possible*: they're in the range, but above the only fixed version, 2.3.9.
+  - A first version also stopped converting 11 ranges whose bounds the version class can't read (`<= 4.94v`). The comparison over the whole feed showed it; the tests hadn't.
+- **Caveats:** `< 0.20.0 < 0.17.0` (Novu) is still read as `< 0.17.0`, as it is with a comma (F-159). The audit compares the feed with the parser, so a range both misread the same way doesn't show there.
+- **Implication:** releases up to 0.1.0a23 give these wrong verdicts; the fix needs a release for the watcher and a deploy for the feed. Compare the whole feed before and after any change to `versions.py`, look for ranges nothing can match, and test an advisory's exact text.
+- **Sources:** the audit report, the advisory and the comparisons above.
 
 ## Archive
 

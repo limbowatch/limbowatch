@@ -161,6 +161,38 @@ def test_pnpm_local_packages_before_version_9() -> None:
     assert sorted((u.reason, u.name) for u in inv.unresolved) == [(Unchecked.LOCAL, "both"), (Unchecked.LOCAL, "loc")]
 
 
+def test_a_pnpm_5_registry_package_beside_a_local_one_is_still_checked() -> None:
+    text = (
+        "lockfileVersion: 5.4\n\npackages:\n\n  /both/1.0.0_react@17.0.2:\n    resolution: {integrity: sha512-x}\n\n"
+        "  file:libs/both:\n    name: both\n    version: 1.0.0\n"
+    )
+    assert checks.pnpm_local(text) == [checks.PnpmLocal("both", "1.0.0", "libs/both", True)]
+
+
+@pytest.mark.parametrize("code", [0, 128])
+def test_lockfiles_with_only_local_packages_are_reported(code: int) -> None:
+    """2.8.0 leaves such a file out of its results, and exits 128 when there's no other (F-266)."""
+    files = {
+        "/ROOT/c/Cargo.lock": '[[package]]\nname = "app"\nversion = "0.1.0"\n',
+        "/ROOT/p/pnpm-lock.yaml": "packages:\n\n  loc@file:libs/loc:\n    resolution: {directory: libs/loc}\n",
+        "/ROOT/n/package-lock.json": "{}",
+    }
+    stderr = "".join(f"Scanned {f} file and found 0 packages\n" for f in files)
+    inv = osv_scanner.parse({}, stderr, code, ROOT, lambda p: files[str(p)])
+    assert {(u.reason, u.source, u.name) for u in inv.unresolved} == {
+        (Unchecked.LOCAL, "c/Cargo.lock", "app"), (Unchecked.LOCAL, "p/pnpm-lock.yaml", "loc")
+    }  # fmt: skip
+    assert inv.sources == ("c/Cargo.lock", "p/pnpm-lock.yaml")
+
+
+def test_another_plugins_error_ends_a_group_of_unreadable_files() -> None:
+    stderr = (
+        "Error running javascript/pnpmlock extractor: \n\tROOT/a/pnpm-lock.yaml: could not extract: x\n"
+        "Error running some/thing enricher: \n\tROOT/b/pnpm-lock.yaml: lookup failed\n"
+    )
+    assert osv_scanner.extraction_errors(stderr) == [("ROOT/a/pnpm-lock.yaml", "could not extract: x")]
+
+
 MAVEN = INV / "maven"
 
 
