@@ -143,6 +143,7 @@ Open:
 - Q35. Should an old finding stay unchanged, issue open, when the file it was found in can't be read this run? Today it closes as "no longer affected" ([F-247](#f-247)).
 - Q36. How should an action whose tags aren't semantic versions be checked (PEP 440 tags like Limbowatch's own `v0.1.0a23`, two-part tags)? 0.1.0a23 lists it as not checked, with a wrong reason ([F-248](#f-248)). For Limbowatch's own action, a semantic-version tag beside each release works ([F-249](#f-249)); every action-repo release has one since 2026-12-03 ([F-250](#f-250)).
 - Q37. Should a scan say in the CI log when it starts waiting for GitHub's rate-limit reset, and for how long? A demo run waited about 15 minutes without a word ([F-251](#f-251)).
+- Q40. Why does ecosyste.ms's npm list stop answering partway, and can the tracker read it in full every day ([F-271](#f-271))?
 
 Answered:
 
@@ -4309,6 +4310,18 @@ Answered:
 - **Caveats:** one day's pages; their size varies between days (npm's was 116 MB, then 40 MB an hour later). One object is still held whole, however large. On the private runner four registries stopped early, each after six refused requests (no connection error or cut page was logged): ecosyste.ms limits anonymous use to 5,000 requests an hour. Three did in the 20-day run before the fix. Such a feed is reported as incomplete and keeps its place.
 - **Implication:** a daily run was already near an 8 GB runner's limit, not only one catching up. Pages are read as a stream, one package at a time, keeping four fields (`HttpClient.get(fields=…)`).
 - **Sources:** GitHub Actions runs 51315260645 and 51317842361; own-feed-test-private run 51319052507.
+
+### F-271
+- **Date:** 2026-12-23 · **Status:** confirmed (direct observation)
+- **Question:** Is main ready to release as 0.1.0a25?
+- **Method:** On a6cae27: a full tracker run started by hand on the new reader ([F-270](#f-270)), compared with that morning's daily run on the old one; `scripts/audit.py` at 20:12 UTC against the site built from it at 19:01 UTC; CI on Python 3.12 to 3.15; the upstream, Gitea and integration end-to-end scripts on a GitHub runner.
+- **Result:**
+  - **Tracker:** passed. Every feed but npm's was complete in both runs, with counts that fit the 12 hours between them.
+  - **Audit:** all 13 checks passed. 564 verdicts sampled live, 0 wrong; 24,899 converted ranges, 0 disagree; 0.1.0a1 and 0.1.0a24 read all 38,101 records.
+  - **End to end:** all three scripts passed.
+- **Caveats:** npm's feed was incomplete in both runs, after about 710 s: 36 pages with the old reader, 58 with the new. It keeps its place, so each run starts from the same point until it reaches the page cap and skips ahead, and npm releases can be noticed late (Q40). No independent review: the change is confined to how pages are read.
+- **Implication:** 0.1.0a25 can be tagged once its image is built and pinned.
+- **Sources:** GitHub Actions runs 51264268077, 51410413997 and 51410354701; the audit report; PR #15.
 
 ## Archive
 

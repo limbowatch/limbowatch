@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org). The PyPI packages `li
 
 ## Unreleased
 
+## 0.1.0a25 (2026-12-23)
+
+Still an **alpha**. On PyPI it's `0.1.0a25`; the GitHub tag and the action's ref are `v0.1.0a25`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a25`; the GitLab CI/CD component is `0.1.0-alpha.25`. **Upgrade if you build your own feed.** Scans work as in 0.1.0a24. No breaking changes.
+
 - **The tracker needs far less memory** (your own feed; F-269, F-270). It held whole pages of package registry data, up to 235 MB each, so a daily run peaked at about 6 GB and one catching up after weeks at 13 GB. In a private GitHub repository, whose runner has 8 GB, the job could be cancelled with no error. Pages are now read as a stream, and the same reads peak at 125 and 204 MB.
 
 ## 0.1.0a24 (2026-12-23)
