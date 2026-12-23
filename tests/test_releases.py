@@ -56,11 +56,11 @@ async def test_ecosystems_feed_stops_at_since(no_sleep: Any) -> None:
 
 async def test_a_feed_at_its_page_cap_moves_its_cursor_on(no_sleep: Any) -> None:
     """Newest first, a feed that stops at its page cap can never get back to an older cursor: kept, it made every
-    npm run read all 60 pages for three weeks (F-234). A capped feed moves on and reports the gap; one whose page
+    npm run read up to the cap for three weeks (F-234). A capped feed moves on and reports the gap; one whose page
     failed keeps its place."""
     old = NOW - timedelta(days=20)
     full = [{"name": f"p{i}", "latest_release_published_at": iso(NOW - timedelta(minutes=i)), "repository_url": None}
-            for i in range(1000)]  # fmt: skip
+            for i in range(releases.ECOSYSTEMS_PAGE)]  # fmt: skip
     store = Store()
     store.set_cursor("releases:npmjs.org", iso(old))
     store.set_cursor("releases:pypi.org", iso(old))
@@ -77,12 +77,47 @@ async def test_a_feed_at_its_page_cap_moves_its_cursor_on(no_sleep: Any) -> None
             feed = await releases.ecosystems(http, "npmjs.org", old, max_pages=2)
             report = RunReport(started_at=iso(NOW))
             await Tracker(store, http, TrackerConfig(releases=True)).collect_releases(report)
-    assert (feed.complete, feed.gap, len(feed.releases)) == (False, True, 2000)
+    assert (feed.complete, feed.gap, len(feed.releases)) == (False, True, 500)
     npm = report.releases["npmjs.org"]
-    assert (npm["complete"], npm["gap"], npm["releases"]) == (False, True, 60_000)
+    assert (npm["complete"], npm["gap"], npm["releases"]) == (False, True, 120_000)
     assert store.cursor("releases:npmjs.org") == iso(NOW)  # the newest release seen
     assert (report.releases["pypi.org"]["gap"], store.cursor("releases:pypi.org")) == (False, iso(old))
     assert all(isinstance(f["seconds"], int) for f in report.releases.values() if "seconds" in f)
+
+
+async def test_ecosystems_pages_stay_under_the_large_page_limit(
+    no_sleep: Any, caplog: pytest.LogCaptureFixture
+) -> None:
+    """ecosyste.ms refuses the 61st listing of more than 250 packages in an hour (F-273). The mock does the same: a
+    day of npm is read whole, and a refusal that lasts is logged with its reason."""
+    day = [{"name": f"p{i}", "latest_release_published_at": iso(NOW - timedelta(seconds=2 * i)), "repository_url": None}
+           for i in range(40_000)]  # fmt: skip
+    large = 0
+    refusal = {"error_msg": "Hourly limit for large pages reached."}
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        nonlocal large
+        q = request.url.params
+        size, page = int(q["per_page"]), int(q["page"])
+        assert q["compact"] == "true"
+        large += size > 250
+        if large > 60:
+            return httpx.Response(429, json=refusal, headers={"retry-after": "906"})
+        return httpx.Response(200, json=day[(page - 1) * size : page * size])
+
+    with respx.mock() as router:
+        router.get(url__startswith=releases.ECOSYSTEMS_API + "/npmjs.org").mock(side_effect=answer)
+        router.get(url__startswith=releases.ECOSYSTEMS_API).mock(
+            return_value=httpx.Response(429, json=refusal, headers={"retry-after": "906"})
+        )
+        async with HttpClient(sleep=no_sleep) as http:
+            feed = await releases.ecosystems(http, "npmjs.org", NOW - timedelta(hours=20))
+            assert feed.complete and len({r.package for r in feed.releases}) == 36_000
+            assert not caplog.messages
+            refused = await releases.ecosystems(http, "pypi.org", NOW - timedelta(hours=20))
+    assert not refused.complete and not refused.gap
+    assert "packages.ecosyste.ms after 6 attempts: HTTP 429, retry-after 906" in caplog.text
+    assert "Hourly limit for large pages" in caplog.text
 
 
 async def test_a_lagging_ecosystems_feed_is_not_skipped_past(no_sleep: Any) -> None:

@@ -11,7 +11,7 @@ Advisories follow releases. Of 282 recent advisories with release data, **71% ha
 ## What changes
 
 1. **Collect releases each run.** Since the previous run:
-   - npm, PyPI, NuGet, crates.io, Maven, RubyGems: ecosyste.ms packages sorted by `latest_release_published_at`, paged until older than the last run (about 40 requests a day at 1,000 a page);
+   - npm, PyPI, NuGet, crates.io, Maven, RubyGems: ecosyste.ms packages sorted by `latest_release_published_at`, paged until older than the last run (about 240 requests a day at 250 a page; larger pages are limited to 60 an hour, F-273);
    - Go: `index.golang.org/index?since=…`, ignoring pseudo-versions;
    - Packagist: `packagist.org/metadata/changes.json?since=…`, `update` actions, ignoring `~dev` branches.
 2. **Map each release to a repository**, using the registry's repository URL (as the seed already does), and keep only releases of packages we care about: every watched repository, plus, optionally, any package above a usage threshold (see the decisions below).
