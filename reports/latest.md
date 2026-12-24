@@ -1,99 +1,99 @@
-# Limbo Tracker daily report — 2026-12-23
+# Limbo Tracker daily report — 2026-12-24
 
-Generated 2026-12-23 06:37:34 UTC; changes since 2026-12-22 06:37:00 UTC.
+Generated 2026-12-24 06:31:36 UTC; changes since 2026-12-23 06:37:34 UTC.
 
 ## Now
 
-- **18,114 advisories in limbo** (+209 since the last report: 220 newly published, 41 older ones found for the first time, 52 left limbo): published by maintainers on GitHub, in ecosystems GitHub reviews, but not yet in GitHub's reviewed database or OSV.
-  - 11,528 with no CVE anywhere · 594 citing a CVE that's still only reserved · 2,283 with a CVE from another CNA they don't cite
-  - severity: 1,397 critical, 6,660 high, 8,048 medium, 2,009 low · median wait so far 51.6 days
-- **19,930 more are likely permanent** (+228 since the last report: 177 newly published, 55 older ones found for the first time, 4 left limbo): in ecosystems GitHub doesn't review, so GitHub-based scanners will probably never see them.
+- **18,407 advisories in limbo** (+293 since the last report: 244 newly published, 50 older ones found for the first time, 1 left limbo): published by maintainers on GitHub, in ecosystems GitHub reviews, but not yet in GitHub's reviewed database or OSV.
+  - 11,777 with no CVE anywhere · 557 citing a CVE that's still only reserved · 2,213 with a CVE from another CNA they don't cite
+  - severity: 1,410 critical, 6,766 high, 8,189 medium, 2,042 low · median wait so far 50.9 days
+- **20,057 more are likely permanent** (+127 since the last report: 116 newly published, 12 older ones found for the first time, 1 left limbo): in ecosystems GitHub doesn't review, so GitHub-based scanners will probably never see them.
 
 ## Since the last report
 
-- **220 newly published** advisories entered limbo.
-- 41 older advisories were found for the first time (33 in newly watched repos).
-- **Left limbo** (likely permanent included): 56 reviewed by GitHub, 0 found to duplicate a reviewed advisory, 0 withdrawn or unpublished. GitHub reviewed 56 advisories in all in this period, from any repository.
-- **CVE changes:** 132 (6 reserved CVEs published, 36 new CVEs from other CNAs).
+- **244 newly published** advisories entered limbo.
+- 50 older advisories were found for the first time (47 in newly watched repos).
+- **Left limbo** (likely permanent included): 2 reviewed by GitHub, 0 found to duplicate a reviewed advisory, 0 withdrawn or unpublished. GitHub reviewed 3 advisories in all in this period, from any repository.
+- **CVE changes:** 270 (52 reserved CVEs published, 41 new CVEs from other CNAs).
 
 ## Newly published, in limbo
 
 | Advisory | Package | Severity | CVE | Days | Fixed in |
 |---|---|---|---|---:|---|
-| [GHSA-jr2p-9px8-3rhq](https://github.com/pydantic/logfire/security/advisories/GHSA-jr2p-9px8-3rhq) | `pip:logfire` | critical | CVE published, cited (`CVE-2026-156488`) | 1 | `6.0.1` |
-| [GHSA-rgqf-mf77-7rcf](https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf) | `pip:logfire` | critical | CVE published, cited (`CVE-2026-156489`) | 1 | `6.0.1` |
-| [GHSA-qx69-p4r7-h2q7](https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-qx69-p4r7-h2q7) | `go:github.com/bank-vaults/vault-secrets-webhook` | critical | no CVE anywhere | 1 | `1.24.0` |
-| [GHSA-j86q-rx77-v3rh](https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-j86q-rx77-v3rh) | `go:github.com/bank-vaults/vault-secrets-webhook` | critical | no CVE anywhere | 1 | `1.24.0` |
-| [GHSA-m994-ff6m-g7mc](https://github.com/J-F-Liu/lopdf/security/advisories/GHSA-m994-ff6m-g7mc) | `rust:lopdf` | critical | no CVE anywhere | 0 | `–` |
-| [GHSA-j8wj-j538-pqvm](https://github.com/J-F-Liu/lopdf/security/advisories/GHSA-j8wj-j538-pqvm) | `rust:lopdf` | critical | no CVE anywhere | 0 | `–` |
-| [GHSA-8vv4-5gpm-x2m7](https://github.com/J-F-Liu/lopdf/security/advisories/GHSA-8vv4-5gpm-x2m7) | `rust:lopdf` | critical | no CVE anywhere | 0 | `–` |
-| [GHSA-944c-c5wh-fv53](https://github.com/J-F-Liu/lopdf/security/advisories/GHSA-944c-c5wh-fv53) | `rust:lopdf` | critical | no CVE anywhere | 0 | `–` |
-| [GHSA-4pg5-m96g-xppc](https://github.com/eXist-db/exist/security/advisories/GHSA-4pg5-m96g-xppc) | `maven:org.exist-db:exist-core` | critical | no CVE anywhere | 0 | `6.4.2` |
-| [GHSA-jx5x-7m6x-mcgj](https://github.com/eXist-db/exist/security/advisories/GHSA-jx5x-7m6x-mcgj) | `maven:org.exist-db:exist-core` | critical | no CVE anywhere | 0 | `6.4.2` |
-| [GHSA-m5mx-r6vf-843p](https://github.com/avitorio/outstatic/security/advisories/GHSA-m5mx-r6vf-843p) | `npm:outstatic` | critical | CVE published by another CNA, not cited (`CVE-2026-158278`) | 0 | `2.2.6` |
-| [GHSA-22vv-96cp-pw5j](https://github.com/deepjavalibrary/djl/security/advisories/GHSA-22vv-96cp-pw5j) | `maven:ai.djl:api` | critical | CVE published, cited (`CVE-2026-158040`) | 0 | `0.39.0` |
-| [GHSA-qmxc-pf92-g5q8](https://github.com/openhab/openhab-addons/security/advisories/GHSA-qmxc-pf92-g5q8) | `maven:org.openhab.addons.bundles:org.openhab.binding.shelly` | critical | no CVE anywhere | 0 | `5.3.0` |
-| [GHSA-5gjp-pvwp-m2j4](https://github.com/carrierwaveuploader/carrierwave/security/advisories/GHSA-5gjp-pvwp-m2j4) | `rubygems:carrierwave` | high | no CVE anywhere | 1 | `3.1.5, 4.0.0.rc2` |
-| [GHSA-jhqg-hwv8-pgxm](https://github.com/carrierwaveuploader/carrierwave/security/advisories/GHSA-jhqg-hwv8-pgxm) | `rubygems:carrierwave` | high | no CVE anywhere | 1 | `3.1.5, 4.0.0.rc2` |
-| [GHSA-xw5h-xx3f-9xc7](https://github.com/boazsegev/iodine/security/advisories/GHSA-xw5h-xx3f-9xc7) | `rubygems:iodine` | high | no CVE anywhere | 1 | `0.8.8` |
-| [GHSA-868j-79m3-42r8](https://github.com/mcollina/msgpack5/security/advisories/GHSA-868j-79m3-42r8) | `npm:msgpack5` | high | no CVE anywhere | 1 | `7.0.2` |
-| [GHSA-7jmg-fvww-4h79](https://github.com/mnemosyne-oss/mnemosyne/security/advisories/GHSA-7jmg-fvww-4h79) | `pip:mnemosyne-memory` | high | no CVE anywhere | 1 | `4.2.5` |
-| [GHSA-mx84-5v77-c55g](https://github.com/brianmario/yajl-ruby/security/advisories/GHSA-mx84-5v77-c55g) | `rubygems:yajl-ruby` | high | no CVE anywhere | 1 | `1.4.5` |
-| [GHSA-hxjc-hx8f-26x3](https://github.com/libp2p/js-libp2p/security/advisories/GHSA-hxjc-hx8f-26x3) | `npm:@libp2p/yamux` | high | no CVE anywhere | 0 | `8.0.9` |
-| [GHSA-x5h9-gjch-p4pc](https://github.com/LaWebcapsule/d9/security/advisories/GHSA-x5h9-gjch-p4pc) | `npm:@wbce-d9/api, npm:@wbce-d9/directus9` | high | no CVE anywhere | 0 | `12.10.1, 12.0.35` |
-| [GHSA-hf54-gfqq-c65c](https://github.com/fedify-dev/fedify/security/advisories/GHSA-hf54-gfqq-c65c) | `jsr:@fedify/fedify, npm:@fedify/fedify` | high | no CVE anywhere | 0 | `2.0.37, 2.1.33, 2.2.22, 2.3.17, 2.4.7` |
-| [GHSA-x44x-cfph-22qc](https://github.com/thymeleaf/thymeleaf/security/advisories/GHSA-x44x-cfph-22qc) | `maven:org.thymeleaf:thymeleaf, maven:org.thymeleaf:thymel…` | high | no CVE anywhere | 0 | `3.1.8.RELEASE` |
-| [GHSA-hqm7-fm64-hrp8](https://github.com/thymeleaf/thymeleaf/security/advisories/GHSA-hqm7-fm64-hrp8) | `maven:org.thymeleaf:thymeleaf-spring5, maven:org.thymelea…` | high | no CVE anywhere | 0 | `3.1.8.RELEASE` |
-| [GHSA-72mg-r9f7-3xq2](https://github.com/thymeleaf/thymeleaf/security/advisories/GHSA-72mg-r9f7-3xq2) | `maven:org.thymeleaf:thymeleaf` | high | no CVE anywhere | 0 | `3.1.8.RELEASE` |
+| [GHSA-h42g-x9f9-rgvr](https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr) | `maven:nu.validator:validator, npm:vnu-jar` | critical | no CVE anywhere | 1 | `26.12.22` |
+| [GHSA-9x8w-xc4r-m9w3](https://github.com/smallstep/certificates/security/advisories/GHSA-9x8w-xc4r-m9w3) | `go:github.com/smallstep/certificates` | critical | no CVE anywhere | 1 | `v0.31.0` |
+| [GHSA-7hr8-6hv6-mvhw](https://github.com/smallstep/certificates/security/advisories/GHSA-7hr8-6hv6-mvhw) | `go:github.com/smallstep/certificates` | critical | no CVE anywhere | 1 | `v0.31.0` |
+| [GHSA-r78r-8vgf-5gvc](https://github.com/J-F-Liu/lopdf/security/advisories/GHSA-r78r-8vgf-5gvc) | `rust:lopdf` | critical | no CVE anywhere | 0 | `–` |
+| [GHSA-jqph-4jvg-qh9r](https://github.com/zhenorzz/goploy/security/advisories/GHSA-jqph-4jvg-qh9r) | `go:github.com/zhenorzz/goploy` | critical | no CVE anywhere | 0 | `1.20.1` |
+| [GHSA-x4jw-r9rx-mjqh](https://github.com/getsentry/sentry/security/advisories/GHSA-x4jw-r9rx-mjqh) | `pip:sentry` | critical | no CVE anywhere | 0 | `26.12.2` |
+| [GHSA-mh9h-v2h2-xr8x](https://github.com/zarr-developers/numcodecs/security/advisories/GHSA-mh9h-v2h2-xr8x) | `pip:numcodecs` | critical | no CVE anywhere | 0 | `0.18.0` |
+| [GHSA-gxfm-xm57-rggc](https://github.com/zarr-developers/numcodecs/security/advisories/GHSA-gxfm-xm57-rggc) | `pip:numcodecs` | critical | no CVE anywhere | 0 | `0.18.0` |
+| [GHSA-89cq-vh4r-f6j7](https://github.com/ontola/atomic-server/security/advisories/GHSA-89cq-vh4r-f6j7) | `rust:atomic-server` | critical | no CVE anywhere | 0 | `0.42.1` |
+| [GHSA-rqcv-5q3h-rchq](https://github.com/bear/parsedatetime/security/advisories/GHSA-rqcv-5q3h-rchq) | `pip:parsedatetime` | high | no CVE anywhere | 1 | `2.6.1` |
+| [GHSA-hcfq-rmj8-5w74](https://github.com/bear/parsedatetime/security/advisories/GHSA-hcfq-rmj8-5w74) | `pip:parsedatetime` | high | no CVE anywhere | 1 | `2.6.1` |
+| [GHSA-wpgp-r9j3-rqqg](https://github.com/remarkablemark/inline-style-parser/security/advisories/GHSA-wpgp-r9j3-rqqg) | `npm:inline-style-parser` | high | no CVE anywhere | 1 | `0.2.11` |
+| [GHSA-w789-wj6h-rww4](https://github.com/smallstep/certificates/security/advisories/GHSA-w789-wj6h-rww4) | `go:github.com/smallstep/certificates` | high | no CVE anywhere | 1 | `v0.31.0` |
+| [GHSA-pm39-r4p8-3pq4](https://github.com/dolthub/go-mysql-server/security/advisories/GHSA-pm39-r4p8-3pq4) | `go:github.com/dolthub/go-mysql-server` | high | no CVE anywhere | 1 | `0.22.0` |
+| [GHSA-967v-gpv3-2ccp](https://github.com/ldapts/ldapts/security/advisories/GHSA-967v-gpv3-2ccp) | `npm:ldapts` | high | no CVE anywhere | 1 | `9.3.7` |
+| [GHSA-56m3-jvhj-q9g7](https://github.com/ldapts/ldapts/security/advisories/GHSA-56m3-jvhj-q9g7) | `npm:ldapts` | high | no CVE anywhere | 1 | `9.3.8` |
+| [GHSA-jgf4-rm8q-25hj](https://github.com/chrisbottin/xml-parser/security/advisories/GHSA-jgf4-rm8q-25hj) | `npm:xml-parser-xo` | high | no CVE anywhere | 1 | `4.1.8` |
+| [GHSA-wqfj-w7w8-c4x5](https://github.com/socketry/protocol-http2/security/advisories/GHSA-wqfj-w7w8-c4x5) | `rubygems:protocol-http2` | high | no CVE anywhere | 1 | `0.29.3` |
+| [GHSA-7ghv-968m-7c34](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-7ghv-968m-7c34) | `maven:org.msgpack:jackson-dataformat-msgpack` | high | no CVE anywhere | 1 | `0.9.14` |
+| [GHSA-v22g-359c-qrq8](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-v22g-359c-qrq8) | `maven:org.msgpack:jackson-dataformat-msgpack` | high | no CVE anywhere | 1 | `0.9.14` |
+| [GHSA-j9c4-fqq4-h6h2](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-j9c4-fqq4-h6h2) | `maven:org.msgpack:msgpack-core` | high | no CVE anywhere | 1 | `0.9.13` |
+| [GHSA-fppq-m55h-c9hc](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-fppq-m55h-c9hc) | `maven:org.msgpack:msgpack-core` | high | no CVE anywhere | 1 | `0.9.13` |
+| [GHSA-w82m-cv3v-mg4j](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-w82m-cv3v-mg4j) | `maven:org.msgpack:msgpack-core` | high | no CVE anywhere | 1 | `0.9.13` |
+| [GHSA-ffqr-3x4g-rmwj](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-ffqr-3x4g-rmwj) | `maven:org.msgpack:msgpack-core` | high | no CVE anywhere | 1 | `0.9.13` |
+| [GHSA-qw7r-j275-9mhx](https://github.com/msgpack/msgpack-java/security/advisories/GHSA-qw7r-j275-9mhx) | `maven:org.msgpack:msgpack-core` | high | no CVE anywhere | 1 | `0.9.13` |
 
-…and 195 more: [the tracker](https://limbo.watch/tracker/) lists them all, newest first.
+…and 219 more: [the tracker](https://limbo.watch/tracker/) lists them all, newest first.
 
 ## CVE changes
 
 | Advisory | Change |
 |---|---|
-| [GHSA-2783-9jcw-7973](https://github.com/phaag/nfdump/security/advisories/GHSA-2783-9jcw-7973) | CVE-2026-102691 RESERVED -> PUBLISHED |
-| [GHSA-592f-cqf5-25gj](https://github.com/phaag/nfdump/security/advisories/GHSA-592f-cqf5-25gj) | CVE-2026-102733 RESERVED -> PUBLISHED |
-| [GHSA-f4h6-ggp5-gfm4](https://github.com/Sylius/SyliusGridBundle/security/advisories/GHSA-f4h6-ggp5-gfm4) | CVE-2026-151215 RESERVED -> PUBLISHED |
-| [GHSA-hrq2-gcm6-vcqg](https://github.com/phaag/nfdump/security/advisories/GHSA-hrq2-gcm6-vcqg) | CVE-2026-102694 RESERVED -> PUBLISHED |
-| [GHSA-9vgp-37p6-4x9q](https://github.com/Sylius/MolliePlugin/security/advisories/GHSA-9vgp-37p6-4x9q) | CVE-2026-151214 RESERVED -> PUBLISHED |
-| [GHSA-rqvj-fxpc-7jc4](https://github.com/Sylius/Sylius/security/advisories/GHSA-rqvj-fxpc-7jc4) | CVE-2026-144751 RESERVED -> PUBLISHED |
-| [GHSA-8gg8-vfvj-39xj](https://github.com/pheditor/pheditor/security/advisories/GHSA-8gg8-vfvj-39xj) | cites CVE-2026-158053 (was none) |
-| [GHSA-hmq9-xw4w-7ppc](https://github.com/flytohub/flyto-core/security/advisories/GHSA-hmq9-xw4w-7ppc) | cites CVE-2026-158015 (was none) |
-| [GHSA-xchh-cp84-9838](https://github.com/flytohub/flyto-core/security/advisories/GHSA-xchh-cp84-9838) | cites CVE-2026-158014 (was none) |
-| [GHSA-2gwx-67mg-hfr3](https://github.com/adminneo-org/adminneo/security/advisories/GHSA-2gwx-67mg-hfr3) | cites CVE-2026-130375 (was none) |
-| [GHSA-2mpg-6wp5-435p](https://github.com/openwrt/uhttpd/security/advisories/GHSA-2mpg-6wp5-435p) | cites CVE-2026-158308 (was none) |
-| [GHSA-34vq-766q-gc73](https://github.com/libp2p/py-libp2p/security/advisories/GHSA-34vq-766q-gc73) | cites CVE-2026-158016 (was none) |
-| [GHSA-4685-2jw3-3x6c](https://github.com/chrome-php/chrome/security/advisories/GHSA-4685-2jw3-3x6c) | cites CVE-2026-155156 (was none) |
-| [GHSA-4m6g-h9mv-wqjc](https://github.com/vllm-project/vllm/security/advisories/GHSA-4m6g-h9mv-wqjc) | cites CVE-2026-116179 (was none) |
-| [GHSA-57g7-w24v-x6g3](https://github.com/vbpf/prevail/security/advisories/GHSA-57g7-w24v-x6g3) | cites CVE-2026-158050 (was none) |
-| [GHSA-5r3c-5x4v-8gjh](https://github.com/vllm-project/vllm/security/advisories/GHSA-5r3c-5x4v-8gjh) | cites CVE-2026-130686 (was none) |
-| [GHSA-6whm-vq2p-8m93](https://github.com/flytohub/flyto-core/security/advisories/GHSA-6whm-vq2p-8m93) | cites CVE-2026-158001 (was none) |
-| [GHSA-83vv-qrc6-h3hx](https://github.com/openwrt/uhttpd/security/advisories/GHSA-83vv-qrc6-h3hx) | cites CVE-2026-158309 (was none) |
-| [GHSA-99jq-33q7-4w7q](https://github.com/cesanta/mongoose/security/advisories/GHSA-99jq-33q7-4w7q) | cites CVE-2026-134171 (was none) |
-| [GHSA-9jfh-v443-w3fj](https://github.com/contao/contao/security/advisories/GHSA-9jfh-v443-w3fj) | cites CVE-2026-126662 (was none) |
-| [GHSA-9q28-xj2j-qpv8](https://github.com/dadrus/heimdall/security/advisories/GHSA-9q28-xj2j-qpv8) | cites CVE-2026-158307 (was none) |
-| [GHSA-cfx6-94gc-h774](https://github.com/cube-js/cube/security/advisories/GHSA-cfx6-94gc-h774) | cites CVE-2026-158315 (was none) |
-| [GHSA-cjg2-qmrg-6h4h](https://github.com/flytohub/flyto-core/security/advisories/GHSA-cjg2-qmrg-6h4h) | cites CVE-2026-158000 (was none) |
-| [GHSA-g6q3-mf7c-27jh](https://github.com/getkirby/kirby/security/advisories/GHSA-g6q3-mf7c-27jh) | cites CVE-2026-134765 (was none) |
-| [GHSA-gj7f-g8j2-wxxr](https://github.com/adminneo-org/adminneo/security/advisories/GHSA-gj7f-g8j2-wxxr) | cites CVE-2026-130361 (was none) |
+| [GHSA-p369-m483-pcw7](https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7) | CVE-2026-154786 RESERVED -> PUBLISHED |
+| [GHSA-qcj6-wfc2-w359](https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359) | CVE-2026-102883 RESERVED -> PUBLISHED |
+| [GHSA-2wmf-4p77-784q](https://github.com/appneta/tcpreplay/security/advisories/GHSA-2wmf-4p77-784q) | CVE-2026-102749 RESERVED -> PUBLISHED |
+| [GHSA-3w5w-pp6p-wwjh](https://github.com/pluginsGLPI/order/security/advisories/GHSA-3w5w-pp6p-wwjh) | CVE-2026-50535 RESERVED -> PUBLISHED |
+| [GHSA-67rj-44q7-wxp2](https://github.com/open-webui/open-webui/security/advisories/GHSA-67rj-44q7-wxp2) | CVE-2026-154691 RESERVED -> PUBLISHED |
+| [GHSA-97vv-hxvv-9rw8](https://github.com/glpi-project/glpi-inventory-plugin/security/advisories/GHSA-97vv-hxvv-9rw8) | CVE-2026-48730 RESERVED -> PUBLISHED |
+| [GHSA-9h7x-pggj-f6mq](https://github.com/esm-dev/esm.sh/security/advisories/GHSA-9h7x-pggj-f6mq) | CVE-2026-102545 RESERVED -> PUBLISHED |
+| [GHSA-ch6m-68q4-4q4g](https://github.com/MontFerret/ferret/security/advisories/GHSA-ch6m-68q4-4q4g) | CVE-2026-102889 RESERVED -> PUBLISHED |
+| [GHSA-jhm4-v227-4375](https://github.com/versatica/mediasoup/security/advisories/GHSA-jhm4-v227-4375) | CVE-2026-102838 RESERVED -> PUBLISHED |
+| [GHSA-mr2p-7qj4-wg92](https://github.com/open-webui/open-webui/security/advisories/GHSA-mr2p-7qj4-wg92) | CVE-2026-154784 RESERVED -> PUBLISHED |
+| [GHSA-p3pf-5cr4-wrmr](https://github.com/pluginsGLPI/fields/security/advisories/GHSA-p3pf-5cr4-wrmr) | CVE-2026-50537 RESERVED -> PUBLISHED |
+| [GHSA-p9cq-fqxc-987w](https://github.com/versatica/mediasoup/security/advisories/GHSA-p9cq-fqxc-987w) | CVE-2026-102840 RESERVED -> PUBLISHED |
+| [GHSA-pfqg-243f-8q25](https://github.com/appneta/tcpreplay/security/advisories/GHSA-pfqg-243f-8q25) | CVE-2026-102614 RESERVED -> PUBLISHED |
+| [GHSA-vcvr-2r7j-p76h](https://github.com/pluginsGLPI/formcreator/security/advisories/GHSA-vcvr-2r7j-p76h) | CVE-2026-46422 RESERVED -> PUBLISHED |
+| [GHSA-wm65-64rq-rh8r](https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r) | CVE-2026-55560 RESERVED -> PUBLISHED |
+| [GHSA-wmvj-p56r-vqfv](https://github.com/pluginsGLPI/escalade/security/advisories/GHSA-wmvj-p56r-vqfv) | CVE-2026-50531 RESERVED -> PUBLISHED |
+| [GHSA-xjjv-qfjr-95c3](https://github.com/3breadt/dd-plist/security/advisories/GHSA-xjjv-qfjr-95c3) | CVE-2026-108393 RESERVED -> PUBLISHED |
+| [GHSA-2f84-pc75-783h](https://github.com/open-webui/open-webui/security/advisories/GHSA-2f84-pc75-783h) | CVE-2026-154672 RESERVED -> PUBLISHED |
+| [GHSA-2r6p-wf9r-6px4](https://github.com/open-webui/open-webui/security/advisories/GHSA-2r6p-wf9r-6px4) | CVE-2026-154673 RESERVED -> PUBLISHED |
+| [GHSA-2vmf-h3vc-w64c](https://github.com/open-webui/open-webui/security/advisories/GHSA-2vmf-h3vc-w64c) | CVE-2026-154674 RESERVED -> PUBLISHED |
+| [GHSA-3vvh-g22g-jq6r](https://github.com/open-webui/open-webui/security/advisories/GHSA-3vvh-g22g-jq6r) | CVE-2026-154676 RESERVED -> PUBLISHED |
+| [GHSA-5j82-qcv2-26x8](https://github.com/open-webui/open-webui/security/advisories/GHSA-5j82-qcv2-26x8) | CVE-2026-154690 RESERVED -> PUBLISHED |
+| [GHSA-79v5-rfcw-rq43](https://github.com/open-webui/open-webui/security/advisories/GHSA-79v5-rfcw-rq43) | CVE-2026-154693 RESERVED -> PUBLISHED |
+| [GHSA-7f97-6wqf-6hqp](https://github.com/open-webui/open-webui/security/advisories/GHSA-7f97-6wqf-6hqp) | CVE-2026-154694 RESERVED -> PUBLISHED |
+| [GHSA-84m2-j8c5-mhm8](https://github.com/open-webui/open-webui/security/advisories/GHSA-84m2-j8c5-mhm8) | CVE-2026-154697 RESERVED -> PUBLISHED |
 
-…and 107 more.
+…and 245 more.
 
 ## Longest waiting, published in the last 90 days
 
 | Advisory | Package | Severity | CVE | Days | Fixed in |
 |---|---|---|---|---:|---|
-| [GHSA-wmjm-65q2-7f5c](https://github.com/daptin/daptin/security/advisories/GHSA-wmjm-65q2-7f5c) | `go:github.com/daptin/daptin` | high | no CVE anywhere | 89 | `0.13.27` |
-| [GHSA-mhxc-hfx2-7w79](https://github.com/goshs-labs/goshs/security/advisories/GHSA-mhxc-hfx2-7w79) | `go:goshs.de/goshs/v2` | medium | no CVE anywhere | 89 | `v2.1.7` |
-| [GHSA-q8gg-q2wc-w52g](https://github.com/goshs-labs/goshs/security/advisories/GHSA-q8gg-q2wc-w52g) | `go:goshs.de/goshs/v2` | medium | no CVE anywhere | 89 | `v2.1.7` |
-| [GHSA-5xmj-q75g-593f](https://github.com/daptin/daptin/security/advisories/GHSA-5xmj-q75g-593f) | `go:github.com/daptin/daptin` | high | no CVE anywhere | 89 | `0.13.24` |
-| [GHSA-87rv-2gv4-j4v8](https://github.com/getfider/fider/security/advisories/GHSA-87rv-2gv4-j4v8) | `go:github.com/getfider/fider` | medium | no CVE anywhere | 89 | `0.37.0` |
+| [GHSA-7qr8-wrvq-566q](https://github.com/ash-project/ash/security/advisories/GHSA-7qr8-wrvq-566q) | `erlang:ash` | medium | CVE published, cited (`CVE-2026-86338`) | 89 | `3.33.4` |
+| [GHSA-c2p4-p7q6-hr2j](https://github.com/ash-project/ash/security/advisories/GHSA-c2p4-p7q6-hr2j) | `erlang:ash` | medium | CVE published, cited (`CVE-2026-93477`) | 89 | `3.33.11` |
+| [GHSA-6xg7-3f46-g3g5](https://github.com/ZenHive/mpp/security/advisories/GHSA-6xg7-3f46-g3g5) | `erlang:mpp` | high | no CVE anywhere | 89 | `0.19.0` |
+| [GHSA-2g9q-rg79-676x](https://github.com/ZenHive/mpp/security/advisories/GHSA-2g9q-rg79-676x) | `erlang:mpp` | medium | no CVE anywhere | 89 | `0.19.0` |
+| [GHSA-25v8-3q3q-3m7j](https://github.com/ZenHive/mpp/security/advisories/GHSA-25v8-3q3q-3m7j) | `erlang:mpp` | medium | no CVE anywhere | 89 | `0.19.0` |
 
-660 advisories in limbo have waited more than a year.
+661 advisories in limbo have waited more than a year.
 
 ## Coverage
 
-Watchlist 69,244 repositories; 69,243 up to date on their schedule (daily for repos with an advisory in limbo, every 3 days for other repos with advisories, every 30 days and after each release for the rest); 7,158 checked in the last 24 hours; 38,633 reviewed advisories known. Every number is a floor: the tracker only sees repositories on its watchlist. Version ranges are as entered by maintainers and unreviewed.
+Watchlist 69,619 repositories; 69,619 up to date on their schedule (daily for repos with an advisory in limbo, every 3 days for other repos with advisories, every 30 days and after each release for the rest); 8,707 checked in the last 24 hours; 38,636 reviewed advisories known. Every number is a floor: the tracker only sees repositories on its watchlist. Version ranges are as entered by maintainers and unreviewed.
 
 _Advisory metadata from published GitHub repository security advisories and the GitHub Advisory Database (https://github.com/advisories, CC BY 4.0); CVE state from CVE Services; OSV.dev; NVD API (this product uses the NVD API but is not endorsed or certified by the NVD). Compiled by Limbowatch (https://limbo.watch), CC BY 4.0._

@@ -17675,6 +17675,7 @@
 {"cve_id":null,"ghsa_id":"GHSA-f366-4rvv-95x2","origin_repo":"microchiptech/cryptoauthlib","packages":null,"reviewed_at":"2020-10-02T16:27:28Z"}
 {"cve_id":null,"ghsa_id":"GHSA-f36p-42jv-8rh2","origin_repo":"wireapp/lithium","packages":null,"reviewed_at":"2022-09-30T04:53:37Z"}
 {"cve_id":"CVE-2025-43810","ghsa_id":"GHSA-f372-9rcj-8w2c","origin_repo":null,"packages":null,"reviewed_at":"2025-09-23T15:10:51Z"}
+{"cve_id":null,"ghsa_id":"GHSA-f37j-mqhm-fvh9","origin_repo":"novuhq/novu","packages":[["npm","@novu/application-generic"]],"reviewed_at":"2026-12-23T19:16:05Z"}
 {"cve_id":"CVE-2026-144392","ghsa_id":"GHSA-f37p-fqrx-f498","origin_repo":"tox-dev/filelock","packages":null,"reviewed_at":"2026-12-04T22:22:02Z"}
 {"cve_id":"CVE-2022-1337","ghsa_id":"GHSA-f37q-q7p2-ccfc","origin_repo":null,"packages":null,"reviewed_at":"2022-04-26T13:05:37Z"}
 {"cve_id":"CVE-2026-34781","ghsa_id":"GHSA-f37v-82c4-4x64","origin_repo":"electron/electron","packages":null,"reviewed_at":"2026-04-07T15:52:28Z"}
@@ -36058,6 +36059,7 @@
 {"cve_id":"CVE-2023-35840","ghsa_id":"GHSA-wm5g-p99q-66g4","origin_repo":"studio-42/elfinder","packages":null,"reviewed_at":"2023-06-14T16:37:01Z"}
 {"cve_id":"CVE-2026-47670","ghsa_id":"GHSA-wm5r-5qp3-5vxf","origin_repo":"dbgate/dbgate","packages":null,"reviewed_at":"2026-06-05T16:30:59Z"}
 {"cve_id":null,"ghsa_id":"GHSA-wm63-7627-ch33","origin_repo":"vendurehq/vendure","packages":null,"reviewed_at":"2023-11-17T21:50:31Z"}
+{"cve_id":"CVE-2026-55560","ghsa_id":"GHSA-wm65-64rq-rh8r","origin_repo":"mar10/wsgidav","packages":[["pip","wsgidav"]],"reviewed_at":"2026-12-23T22:00:01Z"}
 {"cve_id":"CVE-2025-43954","ghsa_id":"GHSA-wm65-ph3w-587c","origin_repo":null,"packages":null,"reviewed_at":"2025-04-21T16:18:45Z"}
 {"cve_id":null,"ghsa_id":"GHSA-wm69-2pc3-rmmf","origin_repo":"unclecode/crawl4ai","packages":null,"reviewed_at":"2026-06-18T17:25:50Z"}
 {"cve_id":null,"ghsa_id":"GHSA-wm77-q74p-5763","origin_repo":null,"packages":null,"reviewed_at":"2020-06-16T22:00:48Z"}
