@@ -6,7 +6,7 @@ Trivy reports advisories from its database, which takes GitHub's from the **revi
 
 On the [proof repository](https://github.com/limbowatch/limbo-poc), Trivy reports one of the six advisories still in limbo there, rubyntlm's, which the community ruby-advisory-db already has. With this plugin, all six are reported (FINDINGS [F-258](https://github.com/limbowatch/limbowatch/blob/main/docs/FINDINGS.md#f-258), [F-259](https://github.com/limbowatch/limbowatch/blob/main/docs/FINDINGS.md#f-259)).
 
-> **Alpha.** Release 0.1.0a25. Trivy marks output plugins experimental, and Limbowatch's options may change before 0.1.0.
+> **Alpha.** Release 0.1.0a26. Trivy marks output plugins experimental, and Limbowatch's options may change before 0.1.0.
 
 ## Install
 
@@ -14,7 +14,7 @@ On the [proof repository](https://github.com/limbowatch/limbo-poc), Trivy report
 trivy plugin install github.com/limbowatch/trivy-plugin-limbowatch
 ```
 
-The plugin runs `limbowatch` if it's on PATH (`pipx install limbowatch-cli==0.1.0a25`); otherwise it runs limbowatch-cli 0.1.0a25 with `uvx` or `pipx run`. Set `LIMBOWATCH_BIN` to use another. Linux and macOS.
+The plugin runs `limbowatch` if it's on PATH (`pipx install limbowatch-cli==0.1.0a26`); otherwise it runs limbowatch-cli 0.1.0a26 with `uvx` or `pipx run`. Set `LIMBOWATCH_BIN` to use another. Linux and macOS.
 
 ## Use
 

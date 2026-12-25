@@ -4352,6 +4352,18 @@ Answered:
 - **Implication:** pages of 250 with `compact=true`, up to 480 a feed (3 to 4 days of npm). A request given up on is logged with its status and reason. Corrects [F-270](#f-270)'s caveat, which put the refusals down to the limit of 5,000 requests an hour.
 - **Sources:** GitHub Actions runs 51456031982, 51456147770 and 51457404547; https://packages.ecosyste.ms/docs/api/v1/openapi.yaml ; `tracker-data` state.
 
+### F-274
+- **Date:** 2026-12-25 · **Status:** confirmed (direct observation)
+- **Question:** Does the fix of [F-273](#f-273) hold in the daily tracker run, and is main ready to release as 0.1.0a26?
+- **Method:** On 69643cb: the daily tracker run of 2026-12-24 06:17 UTC; `scripts/audit.py` at 2026-12-25 04:48 UTC against the site built from it; CI on Python 3.12 to 3.15; the upstream, Gitea and integration end-to-end scripts on a GitHub runner.
+- **Result:**
+  - **Tracker:** every feed complete, 0 failed requests. npm: 97,018 releases in 300 s, 1,094 watched repos marked as released (36,000, cut short, and 299 the day before). The backlog since 2026-12-21 is cleared.
+  - **Audit:** all 13 checks passed. 564 verdicts sampled live, 0 wrong; 25,207 converted ranges, 0 disagree; 0.1.0a1 and 0.1.0a25 read all 38,464 records.
+  - **End to end:** all three scripts passed.
+- **Caveats:** one daily run, and one with a backlog; an ordinary day reads less. No independent review: the change is confined to how the release lists are asked for and to a log message.
+- **Implication:** 0.1.0a26 can be tagged once its image is built and pinned.
+- **Sources:** GitHub Actions runs 51525159661 and 51727131920; the audit report; PR #16.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

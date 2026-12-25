@@ -4,6 +4,10 @@ Versions follow [semantic versioning](https://semver.org). The PyPI packages `li
 
 ## Unreleased
 
+## 0.1.0a26 (2026-12-25)
+
+Still an **alpha**. On PyPI it's `0.1.0a26`; the GitHub tag and the action's ref are `v0.1.0a26`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a26`; the GitLab CI/CD component is `0.1.0-alpha.26`. **Upgrade if you build your own feed.** Scans work as in 0.1.0a25. No breaking changes.
+
 - **npm releases are read in full again** (the tracker and your own feed; F-273). ecosyste.ms allows an address 60 large pages an hour, and the tracker asked for more, so npm's list was cut short every day from 2026-12-16 and some releases were noticed late or missed. It now asks for pages of 250, which aren't limited that way, without the data it doesn't use: nearly three days of npm took 3 minutes. When a service keeps refusing a request, the log now says why.
 
 ## 0.1.0a25 (2026-12-23)

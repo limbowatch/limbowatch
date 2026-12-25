@@ -439,7 +439,7 @@ def test_what_installs_a_release_names_the_osv_scanner_it_was_tested_with() -> N
     from limbowatch.inventory.osv_scanner import TESTED_VERSION
     from limbowatch.publish import site
 
-    tested = {"0.1.0a24": "2.8.0", __version__: TESTED_VERSION}
+    tested = {"0.1.0a25": "2.8.0", __version__: TESTED_VERSION}
     ver = r"([\d.]+\d)"
     for name, release, scanner in [
         ("deploy/own-feed/github/limbo-feed-cli.yml", r"LIMBOWATCH_VERSION: (\S+)", f"OSV_SCANNER_VERSION: {ver}"),

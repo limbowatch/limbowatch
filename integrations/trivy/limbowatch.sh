@@ -9,7 +9,7 @@
 # it. It reports and exits 0, as Trivy does by default, unless the scan options include --fail-on.
 # Limbowatch is LIMBOWATCH_BIN if set, else `limbowatch` on PATH, else limbowatch-cli at VERSION, run by uvx or pipx.
 set -eu
-VERSION=0.1.0a25
+VERSION=0.1.0a26
 
 lw() {
   if [ -n "${LIMBOWATCH_BIN:-}" ]; then
