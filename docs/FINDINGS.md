@@ -4364,6 +4364,18 @@ Answered:
 - **Implication:** 0.1.0a26 can be tagged once its image is built and pinned.
 - **Sources:** GitHub Actions runs 51525159661 and 51727131920; the audit report; PR #16.
 
+### F-275
+- **Date:** 2026-12-25 · **Status:** confirmed (direct observation)
+- **Question:** Does the published 0.1.0a26 work, and does an own feed read npm in full with it?
+- **Method:** The companion pipelines on the published version: the action's self-test, the GitLab component's tag pipeline, limbo-poc's proof run, and the own-feed pipelines in own-feed-test-private (GitHub, CLI; run twice), own-feed-test (GitHub, image) and GitLab's own-feed-test (CLI, with a scan of the result).
+- **Result:**
+  - **Own feeds:** all three built, with 0 failed requests: 210 advisories on both GitHub projects, 42 on GitLab.
+  - **npm:** the first runs were weeks behind, reached the cap of 120,000 releases and skipped ahead, as designed (`gap: true`). The second private run was complete: 6,458 releases in 4 s.
+  - **Others:** the action's self-test, the component pipeline and the proof run passed.
+- **Caveats:** the public GitHub feed ran from a temporary branch, so its Pages deployment was refused (F-272's two stuck runs still hold main's concurrency group). After weeks without a run the Go index needs several runs to catch up: it's read oldest first, and the two private runs reached 2026-11-29 and 2026-12-02. Nothing is skipped, but the report calls it a gap. GitLab's own-feed-test was missed in the 0.1.0a25 release and went from 0.1.0a24 to 0.1.0a26.
+- **Implication:** [F-273](#f-273)'s fix holds in the published release.
+- **Sources:** GitHub Actions runs 51730686135 and 51731446959 (own-feed-test-private), 51730697047 (own-feed-test), 51730216707 (limbowatch-action), 51730636525 (limbo-poc); GitLab pipelines 3246010187 and 3246013098.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
