@@ -4376,6 +4376,17 @@ Answered:
 - **Implication:** [F-273](#f-273)'s fix holds in the published release.
 - **Sources:** GitHub Actions runs 51730686135 and 51731446959 (own-feed-test-private), 51730697047 (own-feed-test), 51730216707 (limbowatch-action), 51730636525 (limbo-poc); GitLab pipelines 3246010187 and 3246013098.
 
+### F-276
+- **Date:** 2026-12-25 · **Status:** confirmed (direct observation)
+- **Question:** Can own-feed-test run on main again despite its two stuck runs ([F-272](#f-272)), and does its Pages deployment work with 0.1.0a26?
+- **Method:** The two runs' state, cancel and force-cancel through the REST API; then the workflow on main with its concurrency group renamed from `limbo-feed` to `limbo-feed-2`, in that project only.
+- **Result:**
+  - **Stuck runs:** still `queued` with 0 jobs after 32 hours. GitHub answers 409, "Cannot cancel a workflow run that has not been queued yet".
+  - **On main with the new group:** started within seconds; build and Pages deployment passed, 210 advisories, npm complete, 0 failed requests. The published feed is dated 2026-12-25T05:45:25Z.
+- **Caveats:** why GitHub never started the first run isn't known; its status page lists no incident that day. The two runs stay in the list.
+- **Implication:** closes [F-275](#f-275)'s caveat: the Pages deployment works on 0.1.0a26. An own feed blocked by a stuck run can be freed by renaming its concurrency group.
+- **Sources:** GitHub Actions runs 51436647279, 51447119584 and 51733719022 (own-feed-test).
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
