@@ -43,6 +43,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DataDog/dd-trace-go","path":"github.com/DataDog/dd-trace-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DataDog/dd-trace-go/v2","path":"github.com/DataDog/dd-trace-go/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/DatanoiseTV/tinyice","path":"github.com/DatanoiseTV/tinyice"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/Goldziher/html-to-markdown/packages/go/v2","path":"github.com/Goldziher/html-to-markdown/packages/go/v2"}
 {"checked_at":"2026-12-11T06:50:18Z","module":"github.com/GoogleCloudPlatform/functions-framework-go","path":"github.com/GoogleCloudPlatform/functions-framework-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/IceWhaleTech/CasaOS","path":"github.com/IceWhaleTech/CasaOS"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/IceWhaleTech/CasaOS-Gateway","path":"github.com/IceWhaleTech/CasaOS-Gateway"}
@@ -903,6 +904,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/grafana/grafana-operator","path":"github.com/grafana/grafana-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/grafana/synthetic-monitoring-agent","path":"github.com/grafana/synthetic-monitoring-agent/cmd/synthetic-monitoring-agent"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/graph-gophers/graphql-go","path":"github.com/graph-gophers/graphql-go"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/grpc-ecosystem/grpc-gateway","path":"github.com/grpc-ecosystem/grpc-gateway"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/grpc-ecosystem/grpc-gateway/v2","path":"github.com/grpc-ecosystem/grpc-gateway/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/gruntwork-io/terragrunt","path":"github.com/gruntwork-io/terragrunt"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/gtsteffaniak/filebrowser","path":"github.com/gtsteffaniak/filebrowser"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/gtsteffaniak/filebrowser/backend","path":"github.com/gtsteffaniak/filebrowser/backend"}
@@ -999,6 +1002,8 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kong/kubernetes-ingress-controller","path":"github.com/kong/kubernetes-ingress-controller"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kopia/kopia","path":"github.com/kopia/kopia"}
 {"checked_at":"2026-11-10T01:23:11Z","module":"github.com/kptdev/kpt","path":"github.com/kptdev/kpt"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/kreuzberg-dev/html-to-markdown/packages/go/v2","path":"github.com/kreuzberg-dev/html-to-markdown/packages/go/v2"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/kreuzberg-dev/html-to-markdown/packages/go/v3","path":"github.com/kreuzberg-dev/html-to-markdown/packages/go/v3"}
 {"checked_at":"2026-11-10T02:46:18Z","module":"github.com/kserve/kserve","path":"github.com/kserve/kserve"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kube-logging/logging-operator","path":"github.com/kube-logging/logging-operator"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/kubeai-project/kubeai","path":"github.com/kubeai-project/kubeai"}
@@ -1358,6 +1363,12 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/updatecli/updatecli","path":"github.com/updatecli/updatecli"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/urfave/negroni","path":"github.com/urfave/negroni"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/velero-io/velero","path":"github.com/velero-io/velero"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services/kvstore"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services/management"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services/provisioning"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services/scheme/riot"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/veraison/services","path":"github.com/veraison/services/scheme/tpm-enacttrust"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/versity/versitygw","path":"github.com/versity/versitygw"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/vitessio/vitess","path":"github.com/vitessio/vitess"}
 {"checked_at":"2026-12-07T06:36:49Z","module":"github.com/vjeantet/ldapserver","path":"github.com/vjeantet/ldapserver"}
@@ -1376,6 +1387,9 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/woodpecker-ci/woodpecker","path":"github.com/woodpecker-ci/woodpecker"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/woven-planet/go-zserio","path":"github.com/woven-planet/go-zserio"}
 {"checked_at":"2026-11-19T16:11:12Z","module":"github.com/x402-foundation/x402/go/v2","path":"github.com/x402-foundation/x402/go/v2"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/xberg-io/html-to-markdown/packages/go/v2","path":"github.com/xberg-io/html-to-markdown/packages/go/v2"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/xberg-io/html-to-markdown/packages/go/v3","path":"github.com/xberg-io/html-to-markdown/packages/go/v3"}
+{"checked_at":"2026-12-26T06:28:00Z","module":"github.com/xberg-io/html-to-markdown/packages/go/v4","path":"github.com/xberg-io/html-to-markdown/packages/go/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xddxdd/bird-lg-go","path":"github.com/xddxdd/bird-lg-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xtls/xray-core","path":"github.com/xtls/xray-core"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xuri/excelize","path":"github.com/xuri/excelize"}

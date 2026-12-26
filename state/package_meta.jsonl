@@ -1281,7 +1281,7 @@
 {"etag":"W/\"60a29eb12cb8dd50986891afb833109c\"","key":"maven:com.googlecode.matrix-toolkits-java:mtj","updated":"2015-07-05T18:21:34Z"}
 {"etag":"W/\"466363e5160918cf1b219038df93adc4\"","key":"maven:com.googlecode.mp4parser:isoparser","updated":"2017-03-23T12:34:41Z"}
 {"etag":"W/\"5f551268b65d3a8ca9e68b42be0d8628\"","key":"maven:com.googlecode.objectify:objectify","updated":"2026-07-12T20:03:15Z"}
-{"etag":"W/\"26ddf0f2fbf4321ad83bcfd8993582c7\"","key":"maven:com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer","updated":"2026-12-22T23:55:20Z"}
+{"etag":"W/\"b098b1426c9f82d73f844b6273e848fe\"","key":"maven:com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer","updated":"2026-12-26T04:43:58Z"}
 {"etag":"W/\"bc6796e3ed5977d5e5a359f4e40a9639\"","key":"maven:com.googlecode.playn:playn-android","updated":"2018-01-09T22:39:59Z"}
 {"etag":"W/\"69ba083d1034a35784c0a3f7a8834b5f\"","key":"maven:com.googlecode.playn:playn-core","updated":"2018-01-09T22:39:59Z"}
 {"etag":"W/\"c04479c3ea859dad3742580d132278f3\"","key":"maven:com.googlecode.playn:playn-html","updated":"2018-01-09T22:40:01Z"}
@@ -1564,10 +1564,10 @@
 {"etag":"W/\"63ae59a68dfc2e55fd4aff2efa4e745f\"","key":"maven:com.mobidevelop.robovm:robovm-cocoatouch","updated":"2026-12-07T09:51:33Z"}
 {"etag":"W/\"3fb04f4a6a5579e51330f2cfa2092e4f\"","key":"maven:com.mobidevelop.robovm:robovm-rt","updated":"2026-12-07T09:51:30Z"}
 {"etag":"W/\"5e14987223d205c4bad9dc5f84b50ae6\"","key":"maven:com.mobsandgeeks:android-saripaar","updated":"2015-09-18T04:07:15Z"}
-{"etag":"W/\"713b651f76890e15968e202837e630c8\"","key":"maven:com.mockrunner:mockrunner","updated":"2026-12-23T16:12:59Z"}
-{"etag":"W/\"af970c58b55f0e613defd8767a6223f5\"","key":"maven:com.mockrunner:mockrunner-core","updated":"2026-12-23T16:13:02Z"}
-{"etag":"W/\"b15b8912e975636116dbfd0d205d8b25\"","key":"maven:com.mockrunner:mockrunner-jdbc","updated":"2026-12-23T16:13:07Z"}
-{"etag":"W/\"5d580ae2812e61470f8811817170a57d\"","key":"maven:com.mockrunner:mockrunner-servlet","updated":"2026-12-23T16:13:02Z"}
+{"etag":"W/\"12d756c431e59b7da4b9715af3c538ef\"","key":"maven:com.mockrunner:mockrunner","updated":"2026-12-25T18:32:56Z"}
+{"etag":"W/\"ec16bd297f0a1a6c06354687a801432f\"","key":"maven:com.mockrunner:mockrunner-core","updated":"2026-12-25T18:33:03Z"}
+{"etag":"W/\"e9bc587a8d395acf4a16d5842a7c1e0d\"","key":"maven:com.mockrunner:mockrunner-jdbc","updated":"2026-12-25T18:33:03Z"}
+{"etag":"W/\"b53bc5ff74e42688dbd2e7b9ce5fd59e\"","key":"maven:com.mockrunner:mockrunner-servlet","updated":"2026-12-25T18:32:59Z"}
 {"etag":"W/\"1a1ad37eac20a7316dacb8016aa254e1\"","key":"maven:com.monitorjbl:xlsx-streamer","updated":"2021-03-24T01:06:29Z"}
 {"etag":"W/\"d2a927b1cc678b23864701bdcf4c34cc\"","key":"maven:com.monkeylearn:monkeylearn-java","updated":"2018-05-03T21:49:37Z"}
 {"etag":"W/\"a9b68e875a57152a3deca4a63b668ac7\"","key":"maven:com.mpatric:mp3agic","updated":"2017-10-14T10:28:30Z"}
@@ -1719,7 +1719,7 @@
 {"etag":"W/\"4753dd01455be0946bc5f7f35a00ded4\"","key":"maven:com.pusher:pusher-java-client","updated":"2026-10-20T14:54:53Z"}
 {"etag":"W/\"2ffa4f58afc4a6be848394188c7e9542\"","key":"maven:com.qaprosoft:carina-core","updated":"2023-04-14T13:03:46Z"}
 {"etag":"W/\"ab384e858c6d713a5cea013f8b1ceb26\"","key":"maven:com.qcloud.cos:hadoop-cos","updated":"2026-12-01T12:34:18Z"}
-{"etag":"W/\"71b300dd5ab222cb9b69d8fdbe4f18f3\"","key":"maven:com.qcloud:cos_api","updated":"2026-12-16T11:47:48Z"}
+{"etag":"W/\"e7945b40f0f088562a60dfc5089811cd\"","key":"maven:com.qcloud:cos_api","updated":"2026-12-25T06:27:52Z"}
 {"etag":"W/\"a0fabb4e8ce0587128a93fc7cf91a53d\"","key":"maven:com.qcloud:cos_api-bundle","updated":"2026-04-21T03:29:12Z"}
 {"etag":"W/\"3cd19b3312266821f6ceff345dc9d532\"","key":"maven:com.qiniu:happy-dns-java","updated":"2017-07-04T12:43:00Z"}
 {"etag":"W/\"7f15fa7dc6b93ccfcb411217c74518ad\"","key":"maven:com.qiniu:qiniu-java-sdk","updated":"2025-06-20T01:52:50Z"}
@@ -1906,7 +1906,7 @@
 {"etag":"W/\"21d101b3083b28a9ca5b8f5ee0d49316\"","key":"maven:com.tencent.tinker:tinker-android-lib","updated":"2026-11-18T12:17:32Z"}
 {"etag":"W/\"96ef56af552bf5009d0347b400f5e172\"","key":"maven:com.tencent:mmkv","updated":"2026-12-17T07:48:05Z"}
 {"etag":"W/\"e9fab08d0715585f3ca00880230db5e9\"","key":"maven:com.tencent:mmkv-static","updated":"2026-12-17T07:48:05Z"}
-{"etag":"W/\"56f7ad8d769f55331bccce626510d667\"","key":"maven:com.tencentcloudapi:tencentcloud-sdk-java","updated":"2026-12-24T09:08:19Z"}
+{"etag":"W/\"50748c3f5b74cba072866b6a035cfedd\"","key":"maven:com.tencentcloudapi:tencentcloud-sdk-java","updated":"2026-12-25T06:24:15Z"}
 {"etag":"W/\"f544abc738d1e20f1b5435417cd6c6f3\"","key":"maven:com.tencentcloudapi:tencentcloud-sdk-java-sms","updated":"2026-12-13T20:03:18Z"}
 {"etag":"W/\"d6da4dcd071d59374d31551560279129\"","key":"maven:com.teradata.benchto:benchto-driver","updated":"2017-08-16T15:02:43Z"}
 {"etag":"W/\"d78a9954c059c539ddcb128e79a269aa\"","key":"maven:com.teradata.tpcds:tpcds","updated":"2017-07-05T20:46:56Z"}
@@ -5184,7 +5184,7 @@
 {"etag":"W/\"8eb2d579ea5b9e8f9636ccacf162c543\"","key":"maven:org.glassfish.jersey.test-framework.providers:jersey-test-framework-provider-simple","updated":"2026-06-11T15:59:21Z"}
 {"etag":"W/\"3054434be95005ee0b89b0b28227bf9e\"","key":"maven:org.glassfish.jersey.test-framework:jersey-test-framework-core","updated":"2026-12-22T14:46:15Z"}
 {"etag":"W/\"28e48a9c89c11919c200dd7b816ff5ca\"","key":"maven:org.glassfish.jersey:jersey-bom","updated":"2026-12-22T14:46:18Z"}
-{"etag":"W/\"348d6fce2637ea64d0ae80f126c81ea2\"","key":"maven:org.glassfish.main.extras:glassfish-embedded-all","updated":"2026-11-08T20:39:51Z"}
+{"etag":"W/\"c9a590ead1c543f8d8e835a96381133b\"","key":"maven:org.glassfish.main.extras:glassfish-embedded-all","updated":"2026-12-25T19:05:17Z"}
 {"etag":"W/\"9cc5f8abe7e78752bf6b52bff21afe07\"","key":"maven:org.glassfish.metro:webservices-rt","updated":"2026-06-05T17:33:07Z"}
 {"etag":"W/\"0593f4845f39e1d76377e54341cddeb2\"","key":"maven:org.glassfish.tyrus.bundles:tyrus-standalone-client","updated":"2026-12-19T22:13:55Z"}
 {"etag":"W/\"21307c68f0731dce785e17675b6a2250\"","key":"maven:org.glassfish.tyrus.bundles:tyrus-standalone-client-jdk","updated":"2026-12-19T22:13:54Z"}
@@ -5426,8 +5426,8 @@
 {"etag":"W/\"b076b7bafd6f75c94a7d0a608f1b9885\"","key":"maven:org.javasimon:javasimon-spring","updated":"2019-10-26T12:51:14Z"}
 {"etag":"W/\"ac51607a5404b2d2d21f040bc0633e16\"","key":"maven:org.javassist:javassist","updated":"2026-08-23T14:49:13Z"}
 {"etag":"W/\"e21bad3d91886890b2a1082563fa051b\"","key":"maven:org.javaswift:joss","updated":"2020-02-25T13:33:28Z"}
-{"etag":"W/\"609fbc460ff2f7c78ad96025f9a7cc3b\"","key":"maven:org.javers:javers-core","updated":"2026-12-24T11:43:17Z"}
-{"etag":"W/\"bb75b7acdf1c452ac90aa100fdfb19c6\"","key":"maven:org.javers:javers-spring-boot-starter-sql","updated":"2026-12-24T11:43:23Z"}
+{"etag":"W/\"ff2f31b1463e4304a3482749483c8d83\"","key":"maven:org.javers:javers-core","updated":"2026-12-25T10:43:00Z"}
+{"etag":"W/\"57456320d2ccd621981af53d25d83754\"","key":"maven:org.javers:javers-spring-boot-starter-sql","updated":"2026-12-25T10:43:01Z"}
 {"etag":"W/\"66db6982975c46616e48673366e3d8d4\"","key":"maven:org.jbehave.web:jbehave-web-selenium","updated":"2017-05-09T17:03:55Z"}
 {"etag":"W/\"781f50acd120ac259c6ad915935f1a6b\"","key":"maven:org.jberet:jberet-core","updated":"2026-07-07T20:25:42Z"}
 {"etag":"W/\"123eeb1386931e591d3907aad0b8eb7c\"","key":"maven:org.jberet:jberet-se","updated":"2026-07-07T20:25:44Z"}
@@ -5898,8 +5898,8 @@
 {"etag":"W/\"7cf561909585d81336186a8ab795e87f\"","key":"maven:org.jxls:jxls","updated":"2026-08-16T15:01:18Z"}
 {"etag":"W/\"26e1658745db8eef8c26de9a94a169fe\"","key":"maven:org.jxls:jxls-poi","updated":"2026-08-16T15:01:18Z"}
 {"etag":"W/\"598a829d6adbb9fa11b6cf95d4327e34\"","key":"maven:org.jxls:jxls-reader","updated":"2022-10-11T19:45:41Z"}
-{"etag":"W/\"c0ebca4c289c748047554cb2fd5804dd\"","key":"maven:org.jxmpp:jxmpp-core","updated":"2024-10-24T16:46:49Z"}
-{"etag":"W/\"efe4f9b76b8288cf39a844d4abd31d39\"","key":"maven:org.jxmpp:jxmpp-util-cache","updated":"2024-10-24T16:47:07Z"}
+{"etag":"W/\"c9a1b70777b93c58439474c17d2cea4f\"","key":"maven:org.jxmpp:jxmpp-core","updated":"2026-12-25T10:15:50Z"}
+{"etag":"W/\"210e68026af3ae576e43544968cdc2f3\"","key":"maven:org.jxmpp:jxmpp-util-cache","updated":"2026-12-25T10:15:56Z"}
 {"etag":"W/\"e75747a4edc65576dfc85ecb79413b7a\"","key":"maven:org.keycloak.bom:keycloak-adapter-bom","updated":"2024-09-19T17:43:08Z"}
 {"etag":"W/\"5327a60f887f5d0f991e0431b8337994\"","key":"maven:org.keycloak:keycloak-adapter-core","updated":"2024-08-19T07:48:51Z"}
 {"etag":"W/\"c07bf393e6d421843abe9dce2cb5fd22\"","key":"maven:org.keycloak:keycloak-adapter-spi","updated":"2026-12-21T08:30:56Z"}
@@ -5996,9 +5996,9 @@
 {"etag":"W/\"6f83982a97074a470e3664c99626ee7e\"","key":"maven:org.mapdb:mapdb","updated":"2024-01-10T07:50:53Z"}
 {"etag":"W/\"dc71f3b99bf52c0ca37352b15c362b2c\"","key":"maven:org.mapsforge:mapsforge-map","updated":"2025-04-04T06:56:21Z"}
 {"etag":"W/\"3f4ffa99893f3e56aa507f14fec5bc2e\"","key":"maven:org.mapsforge:mapsforge-map-android","updated":"2025-04-04T06:56:23Z"}
-{"etag":"W/\"2eb224da3d6004a45e842cee611dfb9a\"","key":"maven:org.mapstruct:mapstruct","updated":"2026-12-18T00:25:29Z"}
-{"etag":"W/\"08a7b7d96733418c250a22615294bf96\"","key":"maven:org.mapstruct:mapstruct-jdk8","updated":"2026-12-18T00:25:28Z"}
-{"etag":"W/\"b90fb3e8a9f3ba0656eb046386a15d10\"","key":"maven:org.mapstruct:mapstruct-processor","updated":"2026-12-18T00:25:30Z"}
+{"etag":"W/\"6fe95ba01846a661c8d2d3717e9ea808\"","key":"maven:org.mapstruct:mapstruct","updated":"2026-12-25T20:07:45Z"}
+{"etag":"W/\"417adde4f4ff21b2cecbe2fc3acdc52a\"","key":"maven:org.mapstruct:mapstruct-jdk8","updated":"2026-12-25T20:07:44Z"}
+{"etag":"W/\"4616c5e8d302c4040b56d9e735ac1570\"","key":"maven:org.mapstruct:mapstruct-processor","updated":"2026-12-25T20:07:48Z"}
 {"etag":"W/\"2f44bce789350f537485b817c2f11185\"","key":"maven:org.marc4j:marc4j","updated":"2026-09-11T21:17:48Z"}
 {"etag":"W/\"713ad7f8775a28a75ed2565aa7a47819\"","key":"maven:org.mariadb.jdbc:mariadb-java-client","updated":"2026-10-21T18:08:14Z"}
 {"etag":"W/\"46d2c7850f3fc7966a55ab662280f89a\"","key":"maven:org.mariadb:r2dbc-mariadb","updated":"2026-09-23T17:28:27Z"}
@@ -7302,7 +7302,7 @@
 {"etag":"W/\"b66be745c0990932496469114d8373d0\"","key":"maven:org.zeromq:jeromq","updated":"2024-02-06T15:36:31Z"}
 {"etag":"W/\"5cb9e62ef5d5a1fec145dfed8e164cb7\"","key":"maven:org.zeromq:jzmq","updated":"2014-07-11T17:20:36Z"}
 {"etag":"W/\"c467ce3368454c7e84a1a0b942a4e72b\"","key":"maven:org.zeroturnaround:zt-exec","updated":"2026-07-10T08:43:39Z"}
-{"etag":"W/\"f80bd633d4efeb9b563ab075681ab443\"","key":"maven:org.zeroturnaround:zt-zip","updated":"2026-10-19T19:50:20Z"}
+{"etag":"W/\"cd0226aa02fa4c63996018f2de24c514\"","key":"maven:org.zeroturnaround:zt-zip","updated":"2026-12-25T12:03:30Z"}
 {"etag":"W/\"fa903897b2fecd7b298ced08a7c41dc5\"","key":"maven:org.zkoss.zk:zk","updated":"2026-07-22T06:54:05Z"}
 {"etag":"W/\"44958347e1cbab789c357e3ec531d2ef\"","key":"maven:p6spy:p6spy","updated":"2020-07-26T19:55:52Z"}
 {"etag":"W/\"26659202902c0148f3309fd183da47d9\"","key":"maven:pl.allegro.finance:tradukisto","updated":"2026-03-17T23:55:12Z"}
