@@ -4387,6 +4387,17 @@ Answered:
 - **Implication:** closes [F-275](#f-275)'s caveat: the Pages deployment works on 0.1.0a26. An own feed blocked by a stuck run can be freed by renaming its concurrency group.
 - **Sources:** GitHub Actions runs 51436647279, 51447119584 and 51733719022 (own-feed-test).
 
+### F-277
+- **Date:** 2026-12-25 · **Status:** confirmed (direct observation)
+- **Question:** Does the tracker skip Go releases when the module index stops at its page cap, as its `gap: true` says ([F-275](#f-275))?
+- **Method:** Read `index.golang.org/index` live from 2026-12-05T01:47Z: 6 pages of 2,000 in one read, then 3 pages, then 3 more from the cursor the first 3 left. Compared the releases.
+- **Result:**
+  - **Nothing is skipped.** The two short reads returned 2,644 and 2,962 releases, together every release of the single read up to the same point (0 missing, 0 repeated). The index is read oldest first, so the cursor stands at the last entry read. That differs from ecosyste.ms, read newest first, where the cap does skip releases ([F-234](#f-234)).
+  - **Fixed:** the Go feed at its cap is now `behind: true`, `gap: false`. `complete` stays false, and the cursor moves on as before. `gap` now always means releases that can't be read any more.
+- **Caveats:** one short window. A feed that is behind still notices releases late until it has caught up; `newest` shows how far it got. The number of runs that takes is unchanged.
+- **Implication:** corrects the wrong report noted in [F-275](#f-275)'s caveats. Each feed in the run report has a new key, `behind`.
+- **Sources:** index.golang.org; `sources/releases.py`, `tracker.py`.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)

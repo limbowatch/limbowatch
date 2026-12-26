@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import bisect
 import json
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -156,6 +157,39 @@ async def test_go_index_skips_pseudo_versions_and_packagist_skips_branches(no_sl
     assert [r.package for r in pk.releases] == ["vendor/pkg"] and pk.releases[0].repo is None
 
 
+async def test_go_index_catching_up_is_behind_not_a_gap(no_sleep: Any) -> None:
+    """The Go index is read oldest first, so a run that stops at the page cap has skipped nothing: the next one goes
+    on from there. It was reported as a gap (F-277)."""
+    old = NOW - timedelta(days=20)
+    total = 100 * 2000 + 500  # one run's cap, and a bit
+    stamps = [iso(old + timedelta(seconds=i + 1)) for i in range(total)]
+    read: set[int] = set()
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        first = bisect.bisect_left(stamps, request.url.params["since"])  # `since` is inclusive, as on the real index
+        read.update(range(first, min(first + 2000, total)))
+        lines = [{"Path": f"example.com/m{i}", "Version": "v1.0.0", "Timestamp": stamps[i]}
+                 for i in range(first, min(first + 2000, total))]  # fmt: skip
+        return httpx.Response(200, text="\n".join(json.dumps(x) for x in lines))
+
+    store = Store()
+    store.set_cursor("releases:proxy.golang.org", iso(old))
+    runs = []
+    with respx.mock() as router:
+        router.get(url__startswith=releases.ECOSYSTEMS_API).mock(return_value=httpx.Response(200, json=[]))
+        router.get(url__startswith=releases.GO_INDEX).mock(side_effect=answer)
+        no_changes = httpx.Response(200, json={"actions": []})
+        router.get(url__startswith=releases.PACKAGIST_CHANGES).mock(return_value=no_changes)
+        async with HttpClient(sleep=no_sleep) as http:
+            for _ in range(2):
+                report = RunReport(started_at=iso(NOW))
+                await Tracker(store, http, TrackerConfig(releases=True)).collect_releases(report)
+                runs.append(report.releases["proxy.golang.org"])
+    assert [(r["complete"], r["gap"], r["behind"]) for r in runs] == [(False, False, True), (True, False, False)]
+    assert len(read) == total  # nothing skipped between the two runs
+    assert store.cursor("releases:proxy.golang.org") == stamps[-1]
+
+
 async def test_packagist_resync_is_a_gap_not_a_quiet_day(no_sleep: Any) -> None:
     """Packagist keeps about 24 hours of changes; from further back it answers one `resync` action. That was read
     as a complete feed with no releases on 5 runs (F-235). Now it's a gap, and the cursor moves to Packagist's clock."""
@@ -206,7 +240,7 @@ async def test_tracker_marks_released_repos_and_adds_popular_ones(no_sleep: Any,
     assert "me/toy" not in rows  # 3 dependents: not added
     assert report.releases["npmjs.org"] == {
         "releases": 3, "watched": 1, "added": 0 if only_seeds else 1, "complete": True,
-        "newest": iso(rel.replace(microsecond=0)), "gap": False, "seconds": 0,
+        "newest": iso(rel.replace(microsecond=0)), "gap": False, "behind": False, "seconds": 0,
     }  # fmt: skip
     assert report.releases["proxy.golang.org"]["complete"] is False  # a failing feed is reported, not silent
     assert store.cursor("releases:npmjs.org") and store.cursor("releases:proxy.golang.org") is None
