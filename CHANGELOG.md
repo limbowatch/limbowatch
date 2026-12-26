@@ -4,6 +4,8 @@ Versions follow [semantic versioning](https://semver.org). The PyPI packages `li
 
 ## Unreleased
 
+- **A Go release list that is catching up is no longer reported as a gap** (the tracker and your own feed; F-277). After weeks without a run, the Go module index takes several runs to read. Nothing is skipped, but the run report said `gap: true`. It now says `behind: true`, and `gap` only means releases that can't be read any more.
+
 ## 0.1.0a26 (2026-12-25)
 
 Still an **alpha**. On PyPI it's `0.1.0a26`; the GitHub tag and the action's ref are `v0.1.0a26`; the image is `ghcr.io/limbowatch/limbowatch:0.1.0a26`; the GitLab CI/CD component is `0.1.0-alpha.26`. **Upgrade if you build your own feed.** Scans work as in 0.1.0a25. No breaking changes.

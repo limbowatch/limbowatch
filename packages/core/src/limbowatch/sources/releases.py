@@ -67,6 +67,9 @@ class Feed:
     # 2026-11-11 to 12-01 re-reading 60 pages a run, F-234), or Packagist answered `resync` because `since` was more
     # than 24 hours ago (F-235). Not complete, but the cursor moves on: keeping it would only repeat the gap.
     gap: bool = False
+    # An oldest-first feed (Go's) stopped at its page cap: everything up to `cursor` was read and the next run goes on
+    # from there. Not complete, but nothing is skipped, so it isn't a gap (F-277).
+    behind: bool = False
 
     @property
     def newest(self) -> datetime | None:
@@ -119,7 +122,8 @@ async def ecosystems(
 
 
 async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> Feed:
-    """Go module versions published after `since`, without pseudo-versions."""
+    """Go module versions published after `since`, oldest first, without pseudo-versions. At the page cap the feed is
+    `behind`: the next run reads on from the cursor (F-277)."""
     out: list[Release] = []
     cursor = since
     for _ in range(max_pages):
@@ -140,7 +144,7 @@ async def go_index(http: HttpClient, since: datetime, max_pages: int = 100) -> F
             out.append(Release("proxy.golang.org", path, go_repo(path), when))
         if len(lines) < 2000:
             return Feed("proxy.golang.org", out, True, cursor.isoformat().replace("+00:00", "Z"))
-    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"), gap=True)
+    return Feed("proxy.golang.org", out, False, cursor.isoformat().replace("+00:00", "Z"), behind=True)
 
 
 async def packagist(http: HttpClient, since: datetime) -> Feed:
