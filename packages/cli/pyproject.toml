@@ -24,7 +24,7 @@ classifiers = [
     "Topic :: Software Development :: Quality Assurance",
     "Typing :: Typed",
 ]
-dependencies = ["limbowatch==0.1.0a26", "typer>=0.29.2"]
+dependencies = ["limbowatch==0.1.0a26", "typer>=0.29.5"]
 
 [project.scripts]
 limbowatch = "limbowatch_cli.main:main"
