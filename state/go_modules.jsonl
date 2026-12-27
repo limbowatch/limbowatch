@@ -552,6 +552,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/biscuit-auth/biscuit-go","path":"github.com/biscuit-auth/biscuit-go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bishopfox/sliver","path":"github.com/bishopfox/sliver"}
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/bluekeyes/go-gitdiff","path":"github.com/bluekeyes/go-gitdiff"}
+{"checked_at":"2026-12-27T06:27:40Z","module":"github.com/bluenviron/gortmplib","path":"github.com/bluenviron/gortmplib"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bluenviron/mediamtx","path":"github.com/bluenviron/mediamtx"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/boxlite-ai/boxlite/sdks/go","path":"github.com/boxlite-ai/boxlite/sdks/go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bpg/terraform-provider-proxmox","path":"github.com/bpg/terraform-provider-proxmox"}
@@ -1259,6 +1260,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/rclone/rclone","path":"github.com/rclone/rclone"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/refraction-networking/utls","path":"github.com/refraction-networking/utls"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/regclient/regclient","path":"github.com/regclient/regclient"}
+{"checked_at":"2026-12-27T06:27:40Z","module":"github.com/regclient/regclient","path":"github.com/regclient/regclient/cmd/regctl"}
 {"checked_at":"2026-11-19T16:11:12Z","module":"github.com/reza-gholizade/k8s-mcp-server","path":"github.com/reza-gholizade/k8s-mcp-server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rezmoss/axios4go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"github.com/rmyndharis/OpenWA/sdk/go"}
