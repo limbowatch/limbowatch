@@ -600,7 +600,7 @@
 {"etag":"W/\"eed0735e707fa2d4d528de58723d5ae6\"","key":"maven:com.drakeet.drawer:drawer","updated":"2021-01-23T06:17:26Z"}
 {"etag":"W/\"98ed34e5465e4cd2ac4e7a8ba12f8fb5\"","key":"maven:com.drewnoakes:metadata-extractor","updated":"2026-10-21T00:12:53Z"}
 {"etag":"W/\"b65418eed161029865ca8e556eb2100c\"","key":"maven:com.dropbox.core:dropbox-core-sdk","updated":"2026-07-15T20:17:21Z"}
-{"etag":"W/\"e7fd12bfcbb3a6ca56a4e10ac8030743\"","key":"maven:com.dslplatform:dsl-json","updated":"2026-11-11T20:38:01Z"}
+{"etag":"W/\"f877b19431f1ec26d5ad9bec45729569\"","key":"maven:com.dslplatform:dsl-json","updated":"2026-12-27T16:03:03Z"}
 {"etag":"W/\"31729a00ea087879e3e820af0f74941e\"","key":"maven:com.dtflys.forest:forest-spring-boot-starter","updated":"2026-05-25T16:01:40Z"}
 {"etag":"W/\"8af65399f51acbb68d4afe6b48d5532c\"","key":"maven:com.ea.async:ea-async","updated":"2019-05-28T17:28:54Z"}
 {"etag":"W/\"5171213957d33ff2d1ea7d185c458a2a\"","key":"maven:com.eclipsesource.minimal-json:minimal-json","updated":"2017-12-09T20:35:30Z"}
@@ -880,7 +880,7 @@
 {"etag":"W/\"94a6eeb27cb8bd99e310de92eded9ac8\"","key":"maven:com.github.drtrang:druid-spring-boot2-starter","updated":"2018-07-31T10:35:49Z"}
 {"etag":"W/\"ea63781954de26c22bc682955147e8be\"","key":"maven:com.github.eirslett:frontend-maven-plugin","updated":"2026-07-28T18:43:20Z"}
 {"etag":"W/\"b5643f58601586ccdbbdf1699633168b\"","key":"maven:com.github.eluleci:flatui","updated":"2014-09-25T14:57:34Z"}
-{"etag":"W/\"e8a647b88c96fbdc36c76224e9c1c486\"","key":"maven:com.github.erosb:everit-json-schema","updated":"2025-05-15T02:51:55Z"}
+{"etag":"W/\"140092363cb0e1fbe0875eaf3d2f0485\"","key":"maven:com.github.erosb:everit-json-schema","updated":"2026-12-27T10:04:00Z"}
 {"etag":"W/\"4e652f6a18470b9c3b7d6a22baf75f5b\"","key":"maven:com.github.f0ris.sweetalert:library","updated":"2019-06-25T14:26:55Z"}
 {"etag":"W/\"709f0a770462a8ab1369ba33d6acf26b\"","key":"maven:com.github.fakemongo:fongo","updated":"2018-05-09T21:51:16Z"}
 {"etag":"W/\"538b1d9c6188442c6ad13bd2b0bcc8e3\"","key":"maven:com.github.fernandospr:javapns-jdk16","updated":"2016-09-05T12:34:13Z"}
@@ -1059,7 +1059,7 @@
 {"etag":"W/\"dc7e28be160d9c5e218b26d9d08b5ac2\"","key":"maven:com.github.vlsi.mxgraph:jgraphx","updated":"2021-02-11T22:09:04Z"}
 {"etag":"W/\"7719d67476bbfcb7fcfa6fc47f81d3ab\"","key":"maven:com.github.wendykierp:JTransforms","updated":"2025-11-29T20:21:13Z"}
 {"etag":"W/\"22172572b11818ef37c51ea1bec3280a\"","key":"maven:com.github.whvcse:easy-captcha","updated":"2019-08-26T16:51:24Z"}
-{"etag":"W/\"b45b3edcd14e7fd25673f88e5691a95b\"","key":"maven:com.github.wnameless.json:json-flattener","updated":"2026-12-22T06:58:56Z"}
+{"etag":"W/\"dc7c8a27a78d6d69db778eb5688fd81c\"","key":"maven:com.github.wnameless.json:json-flattener","updated":"2026-12-27T15:27:59Z"}
 {"etag":"W/\"1d8b185a5ae58035eb73fef6848f9dfc\"","key":"maven:com.github.wnameless:json-flattener","updated":"2019-10-05T00:23:36Z"}
 {"etag":"W/\"aa54a9ae70ad9b4cbe9e02c9219ac723\"","key":"maven:com.github.wooyme:vertx-openapi-router","updated":"2019-08-11T12:39:04Z"}
 {"etag":"W/\"40a4931f58f5d53b314f5e783d101e14\"","key":"maven:com.github.wxpay:wxpay-sdk","updated":"2017-03-16T06:20:48Z"}
@@ -1281,7 +1281,7 @@
 {"etag":"W/\"60a29eb12cb8dd50986891afb833109c\"","key":"maven:com.googlecode.matrix-toolkits-java:mtj","updated":"2015-07-05T18:21:34Z"}
 {"etag":"W/\"466363e5160918cf1b219038df93adc4\"","key":"maven:com.googlecode.mp4parser:isoparser","updated":"2017-03-23T12:34:41Z"}
 {"etag":"W/\"5f551268b65d3a8ca9e68b42be0d8628\"","key":"maven:com.googlecode.objectify:objectify","updated":"2026-07-12T20:03:15Z"}
-{"etag":"W/\"4b7d3c70f39da82116a9a93fa86871c7\"","key":"maven:com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer","updated":"2026-12-27T03:54:22Z"}
+{"etag":"W/\"7f1008a3b68407221223198debb9e035\"","key":"maven:com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer","updated":"2026-12-28T03:23:30Z"}
 {"etag":"W/\"bc6796e3ed5977d5e5a359f4e40a9639\"","key":"maven:com.googlecode.playn:playn-android","updated":"2018-01-09T22:39:59Z"}
 {"etag":"W/\"69ba083d1034a35784c0a3f7a8834b5f\"","key":"maven:com.googlecode.playn:playn-core","updated":"2018-01-09T22:39:59Z"}
 {"etag":"W/\"c04479c3ea859dad3742580d132278f3\"","key":"maven:com.googlecode.playn:playn-html","updated":"2018-01-09T22:40:01Z"}
@@ -1618,7 +1618,7 @@
 {"etag":"W/\"15bbfaea5c5b253837997a7e579855a7\"","key":"maven:com.netflix.rxjava:rxjava-core","updated":"2014-11-12T00:04:15Z"}
 {"etag":"W/\"6f8993bc57ccdb1878485a15260417b2\"","key":"maven:com.netflix.rxjava:rxjava-scala","updated":"2014-11-12T00:04:24Z"}
 {"etag":"W/\"f37222c69c5595f1f8bc112284f9d7c7\"","key":"maven:com.netflix.servo:servo-core","updated":"2021-03-03T16:58:41Z"}
-{"etag":"W/\"6aa1a456215d500adc003259b90e5f17\"","key":"maven:com.netflix.spectator:spectator-api","updated":"2026-12-04T01:52:47Z"}
+{"etag":"W/\"035d7963676bd7825164081c6cabba59\"","key":"maven:com.netflix.spectator:spectator-api","updated":"2026-12-28T02:56:20Z"}
 {"etag":"W/\"bb3dc36bb3d35f6a0daab4a0e77958cb\"","key":"maven:com.netflix.zuul:zuul-core","updated":"2026-09-23T23:18:45Z"}
 {"etag":"W/\"bba6e09d7772f0adeeec5d317e268d7c\"","key":"maven:com.networknt:audit","updated":"2026-12-11T18:29:10Z"}
 {"etag":"W/\"3c692ec152940c9f9c14d0037c719005\"","key":"maven:com.networknt:client","updated":"2026-12-11T18:29:10Z"}
@@ -1714,7 +1714,7 @@
 {"etag":"W/\"646a1cb70fa429ac7e2a247c250af29a\"","key":"maven:com.pszymczyk.consul:embedded-consul","updated":"2021-04-06T07:01:44Z"}
 {"etag":"W/\"f834bc512a88822dfc525f7b47f134a1\"","key":"maven:com.pubnub:pubnub-gson","updated":"2026-12-16T11:53:12Z"}
 {"etag":"W/\"160d58cfe0f688371d3b98c8527fcbe9\"","key":"maven:com.pulumi:pulumi","updated":"2026-12-21T09:36:35Z"}
-{"etag":"W/\"bf1323be8037e39d0206701f387fd305\"","key":"maven:com.puppycrawl.tools:checkstyle","updated":"2026-11-29T17:01:33Z"}
+{"etag":"W/\"7a70b010472b4c67a2aac8d2926db02c\"","key":"maven:com.puppycrawl.tools:checkstyle","updated":"2026-12-28T02:08:05Z"}
 {"etag":"W/\"91ea377b606ecad20da2786879267c7d\"","key":"maven:com.pusher:pusher-http-java","updated":"2026-10-20T14:04:07Z"}
 {"etag":"W/\"4753dd01455be0946bc5f7f35a00ded4\"","key":"maven:com.pusher:pusher-java-client","updated":"2026-10-20T14:54:53Z"}
 {"etag":"W/\"2ffa4f58afc4a6be848394188c7e9542\"","key":"maven:com.qaprosoft:carina-core","updated":"2023-04-14T13:03:46Z"}
@@ -4613,7 +4613,7 @@
 {"etag":"W/\"0635982a66c95c133b4282f019d7c624\"","key":"maven:org.asteriskjava:asterisk-java","updated":"2026-07-08T19:19:16Z"}
 {"etag":"W/\"18fe8c53626bb3598cf7c6a3aaaeef1a\"","key":"maven:org.asynchttpclient:async-http-client","updated":"2026-11-25T21:05:25Z"}
 {"etag":"W/\"c3a2f5bf8288521113de4058b6c8bfe3\"","key":"maven:org.atmosphere:atmosphere-jersey","updated":"2026-01-12T20:57:07Z"}
-{"etag":"W/\"abe3b348387561cc20494ca766891688\"","key":"maven:org.atmosphere:atmosphere-runtime","updated":"2026-12-19T09:28:43Z"}
+{"etag":"W/\"7cb3f492a90f69fe24fcc2b8b980968b\"","key":"maven:org.atmosphere:atmosphere-runtime","updated":"2026-12-27T22:28:25Z"}
 {"etag":"W/\"512ffd06d76118f1da4ed4667612e259\"","key":"maven:org.atteo.classindex:classindex","updated":"2022-11-25T22:02:51Z"}
 {"etag":"W/\"d68c5f4607b2a14eaa283e39b674a5cd\"","key":"maven:org.atteo:evo-inflector","updated":"2026-03-11T01:47:12Z"}
 {"etag":"W/\"fdaa9f5f13da982e06ee5c243c98540c\"","key":"maven:org.attoparser:attoparser","updated":"2026-11-04T22:53:47Z"}
@@ -5317,14 +5317,14 @@
 {"etag":"W/\"afd6daa22d1032f9789bc35dfbfa4841\"","key":"maven:org.hyperledger.fabric-sdk-java:fabric-sdk-java","updated":"2024-02-23T15:10:15Z"}
 {"etag":"W/\"effdf009414f7444deddf679215ed801\"","key":"maven:org.hyperledger.fabric:fabric-gateway-java","updated":"2023-12-10T23:18:42Z"}
 {"etag":"W/\"533fa95e9df9a0844fe1ffd09524bea2\"","key":"maven:org.iban4j:iban4j","updated":"2026-07-29T11:07:18Z"}
-{"etag":"W/\"09146e2a618e213a4d2e9289129d88bf\"","key":"maven:org.igniterealtime.smack:smack-android","updated":"2026-09-15T14:58:42Z"}
-{"etag":"W/\"9671b2168989f1faa192ed8445d36f93\"","key":"maven:org.igniterealtime.smack:smack-android-extensions","updated":"2026-09-15T14:58:40Z"}
-{"etag":"W/\"c8f5e442936ffbfeb93c08976c864bf2\"","key":"maven:org.igniterealtime.smack:smack-core","updated":"2026-09-15T14:58:46Z"}
-{"etag":"W/\"8a827ab8b1c023ee6842b3aa6b42d0fe\"","key":"maven:org.igniterealtime.smack:smack-experimental","updated":"2026-09-15T14:58:39Z"}
-{"etag":"W/\"d82ce1d4d9ac90b15f9d2f25d5537bcf\"","key":"maven:org.igniterealtime.smack:smack-extensions","updated":"2026-09-15T14:58:41Z"}
-{"etag":"W/\"10084041cf3c8f90397f057e7dc7b0c3\"","key":"maven:org.igniterealtime.smack:smack-im","updated":"2026-09-15T14:58:39Z"}
+{"etag":"W/\"02872fa981b8e03292a03cefad7e544f\"","key":"maven:org.igniterealtime.smack:smack-android","updated":"2026-12-27T18:58:07Z"}
+{"etag":"W/\"744355e3ecc53a84e224bc38e1b3c2de\"","key":"maven:org.igniterealtime.smack:smack-android-extensions","updated":"2026-12-27T18:58:07Z"}
+{"etag":"W/\"c93ec485e3716da7faf60aff47f1145c\"","key":"maven:org.igniterealtime.smack:smack-core","updated":"2026-12-27T18:58:12Z"}
+{"etag":"W/\"57cde66c7989e0b470b37a018a3d1a76\"","key":"maven:org.igniterealtime.smack:smack-experimental","updated":"2026-12-27T18:58:07Z"}
+{"etag":"W/\"815c88e59d74320c4182858fc8106b4b\"","key":"maven:org.igniterealtime.smack:smack-extensions","updated":"2026-12-27T18:58:12Z"}
+{"etag":"W/\"f7570810125d5901293c6ad72ec1152e\"","key":"maven:org.igniterealtime.smack:smack-im","updated":"2026-12-27T18:58:07Z"}
 {"etag":"W/\"532b6ab87fb3429bc2a4e48577a905ed\"","key":"maven:org.igniterealtime.smack:smack-java7","updated":"2020-09-20T12:12:16Z"}
-{"etag":"W/\"f5e5f92b4e91b9e2a9aed32ab65f4994\"","key":"maven:org.igniterealtime.smack:smack-tcp","updated":"2026-09-15T14:58:46Z"}
+{"etag":"W/\"e8927c26f7bdab3f0695c0abbb722e9c\"","key":"maven:org.igniterealtime.smack:smack-tcp","updated":"2026-12-27T18:58:07Z"}
 {"etag":"W/\"78755cbad9597d11350e7c0c2a74c54e\"","key":"maven:org.imgscalr:imgscalr-lib","updated":"2012-01-11T20:00:51Z"}
 {"etag":"W/\"dc487e7949b2e2a2c8079560de497dc2\"","key":"maven:org.immutables:gson","updated":"2026-10-11T00:43:16Z"}
 {"etag":"W/\"f40f54aa3419cf03fed1d0c54188b933\"","key":"maven:org.immutables:value","updated":"2026-10-11T00:43:10Z"}
@@ -5789,7 +5789,7 @@
 {"etag":"W/\"fa589dd04bf6ccddc2a98d3f6206e202\"","key":"maven:org.jgrapht:jgrapht-ext","updated":"2026-04-11T04:49:15Z"}
 {"etag":"W/\"40cd87916fd86f4e9d2e86fc47384c5d\"","key":"maven:org.jgrapht:jgrapht-io","updated":"2026-04-11T04:49:16Z"}
 {"etag":"W/\"93003196a9b2fbbf0993024c5e5edba6\"","key":"maven:org.jgroups.kubernetes:jgroups-kubernetes","updated":"2026-06-17T07:19:29Z"}
-{"etag":"W/\"6a84ed704a24f8ec8510078100a72e70\"","key":"maven:org.jgroups:jgroups","updated":"2026-10-15T07:23:49Z"}
+{"etag":"W/\"a05855917074692c42d96c537599324f\"","key":"maven:org.jgroups:jgroups","updated":"2026-12-27T07:24:23Z"}
 {"etag":"W/\"d45c48de8811b24c754d0cce46de17c3\"","key":"maven:org.jheaps:jheaps","updated":"2026-12-22T18:08:59Z"}
 {"etag":"W/\"2b4d336f4d11f6963d02651b75b5b4b5\"","key":"maven:org.jibx:jibx-bind","updated":"2025-09-30T16:41:37Z"}
 {"etag":"W/\"5113656700ca99f2cf6003173ece5a37\"","key":"maven:org.jibx:jibx-extras","updated":"2025-09-30T16:41:37Z"}
@@ -6151,7 +6151,7 @@
 {"etag":"W/\"aff1abc1440c4f5eb417c9ab822ca751\"","key":"maven:org.odftoolkit:odfdom-java","updated":"2026-01-23T17:55:18Z"}
 {"etag":"W/\"0887613dc1cc6e4ab107c2f4a60a7948\"","key":"maven:org.ojalgo:ojalgo","updated":"2026-12-17T17:50:26Z"}
 {"etag":"W/\"2ab2fa0a653b19c152b3b64d40a6feea\"","key":"maven:org.olap4j:olap4j","updated":"2016-03-23T01:41:52Z"}
-{"etag":"W/\"4c30eacb00f1d9d6b13fca9ddbbce863\"","key":"maven:org.omnifaces:omnifaces","updated":"2026-12-23T15:17:39Z"}
+{"etag":"W/\"f87c665c27ba0a5517a19531d8058b7c\"","key":"maven:org.omnifaces:omnifaces","updated":"2026-12-27T13:38:25Z"}
 {"etag":"W/\"766b99d1ab3d895ec4cd98baf0f088ba\"","key":"maven:org.onebusaway:onebusaway-gtfs","updated":"2026-10-12T11:23:44Z"}
 {"etag":"W/\"20a855e0c26ce8bd6b14f0d7aee6c649\"","key":"maven:org.openapitools:jackson-databind-nullable","updated":"2026-10-25T05:14:10Z"}
 {"etag":"W/\"7d8a23a3442df110e809b9cdd5f5ff09\"","key":"maven:org.openapitools:openapi-generator","updated":"2026-12-24T07:19:51Z"}
@@ -6325,7 +6325,7 @@
 {"etag":"W/\"063ba6061b6d0a36367a4f8d13589c86\"","key":"maven:org.richfaces:richfaces-bom","updated":"2014-05-23T17:35:01Z"}
 {"etag":"W/\"4bfed67f747fabb2c2d9b6a1cd6ee74f\"","key":"maven:org.rnorth.duct-tape:duct-tape","updated":"2019-04-28T10:03:51Z"}
 {"etag":"W/\"552a0a5f1020e7d00c5308160ac55d4a\"","key":"maven:org.rnorth.visible-assertions:visible-assertions","updated":"2018-12-24T08:41:06Z"}
-{"etag":"W/\"5c0278a74ad616a1b50ecd2dac178f39\"","key":"maven:org.roaringbitmap:RoaringBitmap","updated":"2026-12-21T17:38:57Z"}
+{"etag":"W/\"d35655d4c14a1d73795cd55b84415aef\"","key":"maven:org.roaringbitmap:RoaringBitmap","updated":"2026-12-27T07:02:57Z"}
 {"etag":"W/\"1808ba09f094c89c1d01a8a2996887b9\"","key":"maven:org.roboguice:roboguice","updated":"2016-03-08T22:55:44Z"}
 {"etag":"W/\"0edc984583a3adaf4a39cd540f2ada02\"","key":"maven:org.robolectric:robolectric","updated":"2026-11-29T07:33:01Z"}
 {"etag":"W/\"08e498691c11fd26d9a584670e1cd4fa\"","key":"maven:org.robolectric:shadows-httpclient","updated":"2026-09-10T20:43:16Z"}
@@ -7034,7 +7034,7 @@
 {"etag":"W/\"dbdef27597f166d3aac4e68884823e0e\"","key":"maven:org.testfx:testfx-core","updated":"2024-02-11T04:37:24Z"}
 {"etag":"W/\"93f0109eaa393f86660056e926471348\"","key":"maven:org.testfx:testfx-junit","updated":"2024-02-11T04:38:12Z"}
 {"etag":"W/\"a279ab511873477ecce18f666652c623\"","key":"maven:org.testfx:testfx-junit5","updated":"2024-02-11T04:37:48Z"}
-{"etag":"W/\"758e7edd804d44312514597e53596740\"","key":"maven:org.testng:testng","updated":"2026-12-22T05:28:30Z"}
+{"etag":"W/\"f80acb55e557bac76a48cf8444041b9b\"","key":"maven:org.testng:testng","updated":"2026-12-27T14:02:56Z"}
 {"etag":"W/\"4c572add6df40c21b4004208971a9e6a\"","key":"maven:org.threadly:threadly","updated":"2022-01-29T19:51:51Z"}
 {"etag":"W/\"e7bd056ef5c615999ba8b07645ea509d\"","key":"maven:org.threeten:threeten-extra","updated":"2026-10-15T07:23:54Z"}
 {"etag":"W/\"f2fcf664cbb6b71d6a4571396a4fb934\"","key":"maven:org.threeten:threetenbp","updated":"2026-10-03T12:07:44Z"}

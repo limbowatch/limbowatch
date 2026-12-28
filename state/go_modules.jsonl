@@ -554,6 +554,7 @@
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/bluekeyes/go-gitdiff","path":"github.com/bluekeyes/go-gitdiff"}
 {"checked_at":"2026-12-27T06:27:40Z","module":"github.com/bluenviron/gortmplib","path":"github.com/bluenviron/gortmplib"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bluenviron/mediamtx","path":"github.com/bluenviron/mediamtx"}
+{"checked_at":"2026-12-28T06:27:34Z","module":"github.com/bodgit/sevenzip","path":"github.com/bodgit/sevenzip"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/boxlite-ai/boxlite/sdks/go","path":"github.com/boxlite-ai/boxlite/sdks/go"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bpg/terraform-provider-proxmox","path":"github.com/bpg/terraform-provider-proxmox"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/brokercap/Bifrost","path":"github.com/brokercap/Bifrost/tree/master/admin/controller"}

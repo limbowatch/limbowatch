@@ -41465,40 +41465,351 @@
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-mp2j-xm59-qfgw","id":4731}
 {"at":"2026-12-27T06:27:36Z","event":"first seen","ghsa_id":"GHSA-wmq3-qcp5-6wrg","id":47320}
 {"at":"2026-12-27T06:27:36Z","event":"first seen","ghsa_id":"GHSA-3hfg-7jjg-93f8","id":47321}
+{"at":"2026-12-28T06:27:31Z","event":"new CVE from another CNA: CVE-2026-160637","ghsa_id":"GHSA-2fvh-962j-79qf","id":47322}
+{"at":"2026-12-28T06:27:31Z","event":"cites CVE-2026-151656 (was none)","ghsa_id":"GHSA-2vfx-pj53-8x2c","id":47323}
+{"at":"2026-12-28T06:27:31Z","event":"cites CVE-2026-158904 (was none)","ghsa_id":"GHSA-35qq-c6rv-vjmp","id":47324}
+{"at":"2026-12-28T06:27:31Z","event":"new CVE from another CNA: CVE-2026-160651","ghsa_id":"GHSA-37w2-qqmw-fjcw","id":47325}
+{"at":"2026-12-28T06:27:31Z","event":"new CVE from another CNA: CVE-2026-160700","ghsa_id":"GHSA-3hxh-4mph-pwcc","id":47326}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160653","ghsa_id":"GHSA-3w36-v2mx-qw5j","id":47327}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-158907 (was none)","ghsa_id":"GHSA-4r6j-94jf-j2j3","id":47328}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-116884 (was none)","ghsa_id":"GHSA-4wj6-wmjp-pmhh","id":47329}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-5fc8-gg7w-3g5c","id":4732}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-137521 (was none)","ghsa_id":"GHSA-4wr6-43pg-rq78","id":47330}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160184","ghsa_id":"GHSA-54r9-vp89-25w2","id":47331}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-130764 (was none)","ghsa_id":"GHSA-57qx-69p6-3w3g","id":47332}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-151657 (was none)","ghsa_id":"GHSA-5ffx-w6g8-6wqj","id":47333}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-145667 (was none)","ghsa_id":"GHSA-5jwq-cx34-fx6v","id":47334}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160626","ghsa_id":"GHSA-66j7-cqp9-q65m","id":47335}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160582","ghsa_id":"GHSA-7333-xqvw-cvgg","id":47336}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-149490 (was none)","ghsa_id":"GHSA-7f23-p76f-cx74","id":47337}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-137503 (was none)","ghsa_id":"GHSA-7h79-cmq7-455p","id":47338}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160662","ghsa_id":"GHSA-7v86-958w-j7hj","id":47339}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-989w-4xr2-ww9m","id":4733}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160563","ghsa_id":"GHSA-89j4-v2gp-27r5","id":47340}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160565","ghsa_id":"GHSA-8cjf-3xj6-r89c","id":47341}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160571","ghsa_id":"GHSA-8w97-hj9p-vqhf","id":47342}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160564","ghsa_id":"GHSA-9j72-cc7f-5wxw","id":47343}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-160028 (was none)","ghsa_id":"GHSA-c7qr-8rm7-6ch6","id":47344}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-151658 (was none)","ghsa_id":"GHSA-cc95-63cx-9c9v","id":47345}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-158962 (was none)","ghsa_id":"GHSA-cgw2-vc9c-p4g9","id":47346}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160635","ghsa_id":"GHSA-cm3m-8j4x-5r23","id":47347}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-122313 (was none)","ghsa_id":"GHSA-f96w-622v-rqpq","id":47348}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-123519 (was none)","ghsa_id":"GHSA-g2xc-jv9q-46wq","id":47349}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-w92x-gx4w-j5f2","id":4734}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-137520 (was none)","ghsa_id":"GHSA-g69g-2vhg-x75g","id":47350}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160568","ghsa_id":"GHSA-g75c-9rjg-8cvj","id":47351}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-137500 (was none)","ghsa_id":"GHSA-j3jq-gq5m-gv3v","id":47352}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160185","ghsa_id":"GHSA-jhgf-cvhh-vr4x","id":47353}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-137499 (was none)","ghsa_id":"GHSA-jm85-crv2-88px","id":47354}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-158905 (was none)","ghsa_id":"GHSA-mmhq-m3r7-g5fm","id":47355}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160661","ghsa_id":"GHSA-mvrg-q9p8-whp4","id":47356}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160562","ghsa_id":"GHSA-mx46-293j-pfpm","id":47357}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160566","ghsa_id":"GHSA-q5p9-f4x3-j7rr","id":47358}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160660","ghsa_id":"GHSA-q62j-wr4j-w9m8","id":47359}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-pmxj-6wv5-jvrg","id":4735}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-141323 (was none)","ghsa_id":"GHSA-q747-mqgr-4gh7","id":47360}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160659","ghsa_id":"GHSA-qfcc-546r-4946","id":47361}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160624","ghsa_id":"GHSA-qfch-6w85-wxqj","id":47362}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160623","ghsa_id":"GHSA-rq8p-wfrv-3m72","id":47363}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160569","ghsa_id":"GHSA-rvjf-ppg9-9rwg","id":47364}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160650","ghsa_id":"GHSA-rvjm-7hvp-f868","id":47365}
+{"at":"2026-12-28T06:27:32Z","event":"new CVE from another CNA: CVE-2026-160574","ghsa_id":"GHSA-v7hr-4gv3-67h6","id":47366}
+{"at":"2026-12-28T06:27:32Z","event":"cites CVE-2026-158906 (was none)","ghsa_id":"GHSA-w4vm-9m2m-m27j","id":47367}
+{"at":"2026-12-28T06:27:33Z","event":"cites CVE-2026-116211 (was none)","ghsa_id":"GHSA-wjf7-hrf3-9gcx","id":47368}
+{"at":"2026-12-28T06:27:33Z","event":"cites CVE-2026-123525 (was none)","ghsa_id":"GHSA-wqjr-22r7-5437","id":47369}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-f9q4-h45w-jrrq","id":4736}
+{"at":"2026-12-28T06:27:33Z","event":"new CVE from another CNA: CVE-2026-159333","ghsa_id":"GHSA-wv8p-6xv9-f9c8","id":47370}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-f9pr-wf4j-5ccq","id":47371}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gfxx-hvp2-cvh8","id":47372}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-vxhr-g4gg-mj68","id":47373}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c4w6-jf64-5ghj","id":47374}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fxxf-9hv3-rpxr","id":47375}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5xr8-2x47-7vmj","id":47376}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-72w2-pxqp-6q93","id":47377}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6wg2-9868-jhrw","id":47378}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rvcp-xmfw-449r","id":47379}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-6frv-jcwm-xqcj","id":4737}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5x8r-4ppf-j3v7","id":47380}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9v6f-cgxm-656v","id":47381}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-j7cp-v8ch-9f9w","id":47382}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-72vf-rmq9-frqx","id":47383}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jc9m-8pww-rhff","id":47384}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-48wh-rfv8-m6cr","id":47385}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-v686-6w7x-q9xf","id":47386}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5r38-vc2v-59w2","id":47387}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-j623-h995-g9fc","id":47388}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7pm9-gj45-h75f","id":47389}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-3cr7-rgx8-76c3","id":4738}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-65j6-fjfm-p2qm","id":47390}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-747h-x3rc-x394","id":47391}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8cgp-fwq5-34cq","id":47392}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gp6h-54pm-3hjp","id":47393}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-p689-m2wq-j2qw","id":47394}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qphx-f7g2-532h","id":47395}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-v2r2-qpx2-rmx9","id":47396}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-g25j-r64q-255c","id":47397}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-r5fj-g5jm-h644","id":47398}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rffh-2qh9-g6m6","id":47399}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-wcqc-p9mh-prvm","id":4739}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-vrfp-mg3q-3959","id":473}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-r4j5-jr67-57wp","id":47400}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-337q-8945-h4vq","id":47401}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xfg3-8wcf-j7w3","id":47402}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m4p4-4ff5-7w76","id":47403}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q2rf-q568-vw59","id":47404}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hccp-p4jh-xqp3","id":47405}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-p86r-jv69-g8wp","id":47406}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pvj6-666g-vrj8","id":47407}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-72xp-j247-m856","id":47408}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-ph2w-prjf-95p9","id":47409}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-35qr-vx94-m5x3","id":4740}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pcm6-95r6-wg8g","id":47410}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-965v-qm8r-37w3","id":47411}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wfg6-753w-wpvq","id":47412}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2x5w-724c-prfh","id":47413}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-g5ph-6r2m-mqm3","id":47414}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jrpv-4h3r-67pf","id":47415}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2m7w-vjxh-3jpw","id":47416}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gj36-9c54-rxr7","id":47417}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xj2w-hgmw-33h3","id":47418}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jmwr-h4ph-x825","id":47419}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-86q4-r5j3-ff5c","id":4741}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3xm9-25fc-7m57","id":47420}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-73fj-v2mp-v7cv","id":47421}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6qjh-x2q3-gxx3","id":47422}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wpm8-795q-vxjr","id":47423}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jfvh-7mgc-g5v5","id":47424}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jprx-wv66-gx2m","id":47425}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-v8c4-vch9-f4c3","id":47426}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-95hp-j78c-hvqp","id":47427}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q984-wqgh-8cj8","id":47428}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-x8qh-hwx9-qjfg","id":47429}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-mjcg-x5mr-27ww","id":4742}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9chr-p9rw-f6j4","id":47430}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fvqj-57gv-35g3","id":47431}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8rx2-q5mm-83f6","id":47432}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qw9h-5m2g-rgjx","id":47433}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5v53-fvqf-3gq2","id":47434}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-43qc-cf67-gr85","id":47435}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-f3f6-r6qh-6v4h","id":47436}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xpwf-gw8j-j36j","id":47437}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-36m7-j8rv-6vm4","id":47438}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jh33-3qc8-wx7g","id":47439}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-jqh4-m4qc-6f23","id":4743}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q39v-qpgh-689h","id":47440}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-w693-f383-mjqv","id":47441}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9qfw-m3j9-8545","id":47442}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-753w-q5gp-9h4r","id":47443}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9xw7-rf29-fwjf","id":47444}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2q97-wv66-5rjg","id":47445}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7ph3-c4q6-wxv6","id":47446}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-77m3-r52c-953c","id":47447}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rpv5-42q4-6j5j","id":47448}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c3fw-f5pj-gxx8","id":47449}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-qg93-c7p6-gg7f","id":4744}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wjm7-cw24-9gr5","id":47450}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xjmj-m4gv-p4w6","id":47451}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-f342-wcmw-m2ww","id":47452}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c976-m9j2-9qrq","id":47453}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jffg-pp8h-952r","id":47454}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2w4w-2g9w-rw34","id":47455}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pq3q-fqqg-72v9","id":47456}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rpv7-5fjj-wvm9","id":47457}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9cj3-3rqf-79m3","id":47458}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-36c6-q6wh-ph3x","id":47459}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-f5h6-rg96-px74","id":4745}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c465-m289-4gff","id":47460}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c3cc-g4xg-2hq2","id":47461}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3wqq-xm69-5xc8","id":47462}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-985x-wh67-3fvq","id":47463}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-74rf-26xg-cm4c","id":47464}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rw88-rpcq-6vg3","id":47465}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-p235-qvvv-fwqm","id":47466}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6jp5-wpxx-g65c","id":47467}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8vcw-c7rf-mfwq","id":47468}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-4f24-j528-49r3","id":47469}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-xh2h-59mw-8qr2","id":4746}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2c5r-wgj8-9fr5","id":47470}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9qhm-wq3j-j774","id":47471}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-j9p8-jr9h-jf4f","id":47472}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-h279-w4f6-fw5v","id":47473}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fj6c-fjxh-c45p","id":47474}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wpj6-vwxm-pfjq","id":47475}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hc9r-cfgp-8fg8","id":47476}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m6cc-87hc-2ppp","id":47477}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-224x-h37v-v237","id":47478}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m6r6-g46w-87q5","id":47479}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-hrr4-xg8h-5p6f","id":4747}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wxrh-wg7r-3cf6","id":47480}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2hfr-c98v-82qc","id":47481}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-733j-8g5r-c9vf","id":47482}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5536-rvrx-fwfh","id":47483}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pwch-rxm4-cq9h","id":47484}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fvgq-g2rv-jjmw","id":47485}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pvh4-4r4v-xwmc","id":47486}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q5hm-v5vj-7cjj","id":47487}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qf5q-h98x-8vqw","id":47488}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rhqf-pj7j-vhpp","id":47489}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-wvqw-j4rf-jhf8","id":4748}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-76v9-555f-fpfh","id":47490}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5jrf-2crg-c329","id":47491}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-969q-g46x-vj89","id":47492}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-cfhh-9fg4-4frv","id":47493}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hmwm-4wqg-9x72","id":47494}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jhc4-x6jc-fhw3","id":47495}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c2qp-q62q-4xp5","id":47496}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-73w8-m588-j98w","id":47497}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6gv3-7qjj-r5w3","id":47498}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5pqj-5hrx-2hgh","id":47499}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-g769-pv29-qhff","id":4749}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-f948-v379-526c","id":474}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hh48-3ccr-j453","id":47500}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3534-4j6w-pjx2","id":47501}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-cmjw-x749-g6w7","id":47502}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xvv4-wgfp-vx3q","id":47503}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2f9q-mh67-x89j","id":47504}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mjh2-9229-qpcp","id":47505}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m5p6-68c5-pm92","id":47506}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2x5h-9f82-m2gf","id":47507}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8wx6-63gw-cqm4","id":47508}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hj6r-xggv-xjwj","id":47509}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-9gp7-896w-m3r7","id":4750}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m8ch-cf2j-fcqf","id":47510}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gcf9-gjrm-6ghv","id":47511}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6v4c-79cp-x8hm","id":47512}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-69jv-mr9g-qw97","id":47513}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rx59-7q9w-rg2r","id":47514}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rf97-fw67-2j69","id":47515}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-459f-5p2m-5fv5","id":47516}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qpc4-4j9q-wc9g","id":47517}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-48xp-xgr7-c792","id":47518}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-37cc-846g-hr73","id":47519}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-wq8c-j948-fxjx","id":4751}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xj9x-q9fp-j2j2","id":47520}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-v3v8-mmpf-h5mx","id":47521}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-ggp6-rpgq-87h8","id":47522}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pxfp-98hr-25vg","id":47523}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-x6qc-mg4p-j53m","id":47524}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-g5q5-hv53-m8mw","id":47525}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hjmv-5mj6-vw5q","id":47526}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-f93p-23v7-46fg","id":47527}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-p6xf-fvjg-8hj2","id":47528}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-cffw-j4pc-xqvw","id":47529}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-52wv-cgfg-4j6x","id":4752}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-r5v4-vpm3-whfj","id":47530}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-r7qc-2359-q2mh","id":47531}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-p597-qx86-mcjg","id":47532}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8gc2-gxv8-xx5p","id":47533}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-ff9c-8qv4-85rc","id":47534}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8gpm-m5xv-3928","id":47535}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8xxr-m623-wmcv","id":47536}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mc3r-c7gf-xp42","id":47537}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3h44-4hpq-q96v","id":47538}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-wrv6-6ffx-cmwq","id":47539}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-6wcq-4vx6-rx53","id":4753}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mfrj-7r88-rcxc","id":47540}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8rvp-wc6p-5p93","id":47541}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qcqr-f268-3jrc","id":47542}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c887-w34w-r2hc","id":47543}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7qm8-3ggf-xcr6","id":47544}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-4q2c-h53g-r3fp","id":47545}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m7h9-48qf-35rm","id":47546}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xvq8-vcq8-mhcj","id":47547}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qm96-58wf-cc8f","id":47548}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mww6-5v9g-f56q","id":47549}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-rjhm-qm6w-m7x9","id":4754}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mm64-4gxf-p8vp","id":47550}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2x8r-wx2v-295g","id":47551}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8fv3-2w49-v5ff","id":47552}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c37v-fpqm-4x5j","id":47553}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-64q8-hqv2-f84v","id":47554}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8899-4qgc-qww6","id":47555}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7v8c-4c8x-2cxw","id":47556}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pv5c-vq7g-xw75","id":47557}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-whmx-gr7p-v8jv","id":47558}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-59xx-v9m9-3w23","id":47559}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-hxgr-m653-65pw","id":4755}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-423w-chh4-39fj","id":47560}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-x878-x289-m2j2","id":47561}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q4w4-56xc-mm43","id":47562}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c94g-7rgp-77qv","id":47563}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gx7q-p39j-h6r2","id":47564}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-vjfq-4hgq-3pv8","id":47565}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rf6f-xrv2-9p7h","id":47566}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jmvp-64cm-2phq","id":47567}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-j6wq-x637-jv22","id":47568}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-vhph-5496-pm7x","id":47569}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-8468-cj9j-hg26","id":4756}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5pf5-jww2-c3ch","id":47570}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gpj3-h633-6q7w","id":47571}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-x9x3-9jx9-q4f3","id":47572}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fp8g-9gp2-6qqh","id":47573}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-45gj-23rm-vgh9","id":47574}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xgg5-29c2-ch26","id":47575}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-j696-jx29-mqv4","id":47576}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9v53-7gh3-2vr3","id":47577}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2qph-m4jf-965g","id":47578}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-g4vg-gr6p-6jv8","id":47579}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-j5cv-8rw9-vv2p","id":4757}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-cx6j-mpj4-jpf5","id":47580}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mh5c-hcm8-65cx","id":47581}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3rqc-vc53-rpv6","id":47582}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-x7gw-cjvm-7h53","id":47583}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-887w-6cpp-ggvw","id":47584}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3jxg-6355-fvgp","id":47585}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gqvh-4r5f-pr4q","id":47586}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qmqf-6fxq-2rw3","id":47587}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-668x-73gm-fv47","id":47588}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-47x2-vc9h-ww3f","id":47589}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-gxqx-8c54-274x","id":4758}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7m47-2rhg-mfxf","id":47590}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pcw6-36wx-m72g","id":47591}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-qp4h-883f-fg63","id":47592}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xqmg-2vfm-qfxr","id":47593}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6x2w-743m-36xr","id":47594}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-w6fq-2gf9-jp37","id":47595}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rjx3-x487-9928","id":47596}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8q37-89x9-7q2v","id":47597}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-799w-3xrx-xg9p","id":47598}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-444c-f2wc-77cp","id":47599}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-crq7-3xg2-hjch","id":4759}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-x2f3-ccvh-2rr2","id":475}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-mh5r-3v24-g8fv","id":47600}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hm65-7g2v-fx3v","id":47601}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xqpw-pgqf-w5hw","id":47602}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7jr5-9qgr-mmrh","id":47603}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8wh5-f2f4-qjfv","id":47604}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fwmg-6r4w-q239","id":47605}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pfx7-87jp-jjfh","id":47606}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-2gg7-cx9p-gw2p","id":47607}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-9785-95f9-m7mc","id":47608}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-6jmp-3rwx-w5qv","id":47609}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-j26h-55cv-c7pm","id":4760}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-gxcc-72qw-7f3x","id":47610}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-q872-c9v8-45jr","id":47611}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-prvr-f9wq-7c79","id":47612}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-8gwj-f5pr-wp69","id":47613}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pw4q-q967-7wwj","id":47614}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-7xr8-23mp-36rv","id":47615}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5q3g-mrj2-w34q","id":47616}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jjw7-3x6c-rj82","id":47617}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-f7c2-f595-5frh","id":47618}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-jph8-cmhh-37fc","id":47619}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-38rc-2jxj-2h75","id":4761}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-fp5m-83jm-j4j8","id":47620}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-hrwr-r398-346g","id":47621}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-83h4-xjph-75qj","id":47622}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-78pq-cvgm-hxp8","id":47623}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-rxpq-mcxh-pp6g","id":47624}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-3q32-87f6-5w56","id":47625}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-xx9x-q85q-6fx6","id":47626}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-55r7-jr4p-w6f4","id":47627}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-pfjq-h54m-fvfr","id":47628}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-c795-jjp4-3frg","id":47629}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-94pv-f379-3gp3","id":4762}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-5gq7-p789-vj77","id":47630}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-m8f6-22p8-w6q9","id":47631}
+{"at":"2026-12-28T06:27:33Z","event":"first seen","ghsa_id":"GHSA-phq9-5wv4-pmxh","id":47632}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-m65f-q5gj-hg46","id":4763}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-74gc-ph6h-px92","id":4764}
 {"at":"2026-10-28T07:27:03Z","event":"first seen","ghsa_id":"GHSA-2q47-568g-9h4f","id":4765}
