@@ -672,6 +672,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/diskfs/go-diskfs","path":"github.com/diskfs/go-diskfs"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/distribution/distribution/v3","path":"github.com/distribution/distribution/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/dlclark/regexp2","path":"github.com/dlclark/regexp2"}
+{"checked_at":"2026-12-29T06:28:23Z","module":"github.com/dlclark/regexp2/v2","path":"github.com/dlclark/regexp2/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/buildx","path":"github.com/docker/buildx"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/cli","path":"github.com/docker/cli"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/docker/compose/v2","path":"github.com/docker/compose/v2"}
@@ -1394,6 +1395,7 @@
 {"checked_at":"2026-12-26T06:28:00Z","module":"github.com/xberg-io/html-to-markdown/packages/go/v3","path":"github.com/xberg-io/html-to-markdown/packages/go/v3"}
 {"checked_at":"2026-12-26T06:28:00Z","module":"github.com/xberg-io/html-to-markdown/packages/go/v4","path":"github.com/xberg-io/html-to-markdown/packages/go/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xddxdd/bird-lg-go","path":"github.com/xddxdd/bird-lg-go"}
+{"checked_at":"2026-12-29T06:28:23Z","module":"github.com/xddxdd/bird-lg-go/proxy","path":"github.com/xddxdd/bird-lg-go/proxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xtls/xray-core","path":"github.com/xtls/xray-core"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xuri/excelize","path":"github.com/xuri/excelize"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/xuri/excelize/v2","path":"github.com/xuri/excelize/v2"}
