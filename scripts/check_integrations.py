@@ -17,10 +17,10 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from e2e_advisory import BAD, GHSA, GO_MOD, MODULE
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE = "python:3.12-slim"
-GO_MOD = "module example.com/ci\n\ngo 1.22\n\nrequire github.com/andybalholm/brotli v1.2.1\n"
 
 
 def sh(*cmd: str) -> subprocess.CompletedProcess[str]:
@@ -80,7 +80,7 @@ def main() -> None:
             sys.exit(r.stderr)
         shutil.copytree(ROOT / "integrations/action", work / "action")
         (work / "proj").mkdir()
-        (work / "proj/go.mod").write_text(GO_MOD)
+        (work / "proj/go.mod").write_text(GO_MOD.format(v=BAD))
         local = {"limbowatch_source": "file:///work/src", "limbowatch_ref": "main"}
 
         # The component runs the Limbowatch image; here the job script runs after the Action's own installer (pip
@@ -99,7 +99,7 @@ def main() -> None:
         cq = out / "gl-code-quality-report.json"
         check(r.returncode == 1, "GitLab job fails on a finding (fail_on low)", r.stdout + r.stderr)
         check("FAILED" in r.stdout and "To fix: upgrade" in r.stdout, "GitLab job log has the table and verdict", r.stdout)
-        check(cq.exists() and "GHSA-c9gr-gmg4-2vqv" in cq.read_text(), "GitLab job writes the Code Quality report")
+        check(cq.exists() and GHSA in cq.read_text(), "GitLab job writes the Code Quality report")
         check("<failure" in (out / "junit.xml").read_text(), "GitLab job writes JUnit with the failing finding")
         check(all((out / n).exists() for n in ("report.html", "report.md", "report.json", "report.csv", "cyclonedx.json")),
               "GitLab job writes every report into limbowatch/")  # fmt: skip
@@ -113,9 +113,9 @@ def main() -> None:
         r = run("action", "mkdir -p /tmp/rt && touch /tmp/gh_path /tmp/gh_env && export PATH=/tmp/rt/limbowatch-bin:$PATH\n" + a,
                 work, env)  # fmt: skip
         check(r.returncode == 1 and "FAILED" in r.stdout, "Action fails on a finding", r.stdout + r.stderr)
-        check("GHSA-c9gr-gmg4-2vqv" in (work / "proj/results.sarif").read_text(), "Action writes SARIF")
-        check("GHSA-c9gr-gmg4-2vqv" in (work / "summary.md").read_text(), "Action writes the job summary")
-        annotations = re.findall(r"^::(?:error|warning|notice) file=go\.mod,line=\d+,title=github\.com/andybalholm/brotli",
+        check(GHSA in (work / "proj/results.sarif").read_text(), "Action writes SARIF")
+        check(GHSA in (work / "summary.md").read_text(), "Action writes the job summary")
+        annotations = re.findall(r"^::(?:error|warning|notice) file=go\.mod,line=\d+,title=" + re.escape(MODULE),
                                  r.stdout, re.M)  # fmt: skip
         check(len(annotations) == 1, "Action prints one annotation for the package, on go.mod", r.stdout)
         outputs = (work / "gh_output").read_text()

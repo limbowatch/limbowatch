@@ -6,8 +6,7 @@ mode (`limbowatch watch`) on a private org: listing and cloning with a token, pe
 
     uv run python scripts/e2e_gitea.py
 
-Uses a Go module pinned to github.com/andybalholm/brotli v1.2.1, affected by GHSA-c9gr-gmg4-2vqv
-(in limbo on 2026-11-05, FINDINGS F-082). If that advisory has been reviewed since, pick another.
+Uses the Go module and advisory in scripts/e2e_advisory.py. If that advisory has been reviewed since, pick another there.
 """
 
 from __future__ import annotations
@@ -24,13 +23,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+from e2e_advisory import BAD, GHSA, GO_MOD, GOOD
+
 IMAGE = "gitea/gitea:28.3.0"
 NAME = "limbowatch-e2e-gitea"
 PORT = 13001
 BASE = f"http://127.0.0.1:{PORT}"
 USER = "lwtest"
-GO_MOD = "module example.com/e2e\n\ngo 1.22\n\nrequire github.com/andybalholm/brotli {v}\n"
-GHSA = "GHSA-c9gr-gmg4-2vqv"
 
 
 def sh(*cmd: str, **kw: Any) -> subprocess.CompletedProcess[str]:
@@ -75,7 +74,7 @@ def org_wide(token: str, tmp: Path) -> None:
     for name in ("svc", "old"):
         api(token, "POST", "/orgs/lworg/repos", {"name": name, "private": True, "auto_init": True,
                                                  "default_branch": "main"})  # fmt: skip
-        content = base64.b64encode(GO_MOD.format(v="v1.2.1").encode()).decode()
+        content = base64.b64encode(GO_MOD.format(v=BAD).encode()).decode()
         api(token, "POST", f"/repos/lworg/{name}/contents/go.mod", {"content": content, "message": "go.mod"})
     api(token, "PATCH", "/repos/lworg/old", {"archived": True})
     api(token, "POST", "/orgs/lworg/repos", {"name": "empty", "private": True})
@@ -126,7 +125,7 @@ def main() -> None:
         with tempfile.TemporaryDirectory() as tmp:
             proj, st = Path(tmp) / "proj", Path(tmp) / "state.json"
             proj.mkdir()
-            (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+            (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
             repo = f"{USER}/app"
 
             r = scan(proj, repo, token, st)
@@ -139,13 +138,13 @@ def main() -> None:
             got2 = issues(token, repo)
             check(len(got2) == 1 and got2[0]["comments"] == got[0]["comments"], "a second run changes nothing")
 
-            (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.7"))
+            (proj / "go.mod").write_text(GO_MOD.format(v=GOOD))
             r = scan(proj, repo, token, st)
             print(r.stderr.strip())
             got3 = issues(token, repo)
             check(got3[0]["state"] == "closed" and got3[0]["comments"] == 1, "upgrading past the fix closes it")
 
-            (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+            (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
             scan(proj, repo, token, st)
             got4 = issues(token, repo)
             check(len(got4) == 1 and got4[0]["state"] == "open", "finding it again reopens the same issue")

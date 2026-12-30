@@ -5,10 +5,10 @@ a *private* repo and read the org (`gh auth token`, or LIMBOWATCH_ISSUES_TOKEN; 
 
     PATH=research/2026-10-state-of-the-gap/.cache/bin:$PATH uv run python scripts/e2e_github.py [--repo owner/name]
 
-The repo must exist and be private (limbowatch/limbowatch-e2e holds a go.mod pinned to brotli v1.2.1). Each run
+The repo must exist and be private (limbowatch/limbowatch-e2e holds a go.mod with the same pin). Each run
 closes the issues it opened. GitHub lists a new issue a few seconds late (F-147), so the script waits between runs,
 as two CI runs of one repo should never overlap (a `concurrency` group).
-Uses github.com/andybalholm/brotli v1.2.1 (GHSA-c9gr-gmg4-2vqv, in limbo on 2026-11-12).
+Uses the Go module and advisory in scripts/e2e_advisory.py. If that advisory has been reviewed since, pick another there.
 """
 
 from __future__ import annotations
@@ -23,8 +23,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-GO_MOD = "module example.com/e2e\n\ngo 1.22\n\nrequire github.com/andybalholm/brotli {v}\n"
-GHSA = "GHSA-c9gr-gmg4-2vqv"
+from e2e_advisory import BAD, GHSA, GO_MOD, GOOD
+
 API = "https://api.github.com"
 LAG = 10  # seconds: GitHub's issue list shows a new issue 3 to 7 seconds late (F-147)
 
@@ -82,7 +82,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         proj, st = Path(tmp) / "proj", Path(tmp) / "state.json"
         proj.mkdir()
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
 
         def scan(*extra: str) -> subprocess.CompletedProcess[str]:
             r = limbowatch("scan", str(proj), "--state", str(st), *issue_args, *extra, env=env)
@@ -105,13 +105,13 @@ def main() -> None:
         now = gh("GET", f"/repos/{a.repo}/issues/{issue['number']}")
         check(len(again) == 1 and now["comments"] == notes, "a second run changes nothing", r.stderr)
 
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.7"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=GOOD))
         r = scan()
         closed = gh("GET", f"/repos/{a.repo}/issues/{issue['number']}")
         check(closed["state"] == "closed" and closed["state_reason"] == "completed",
               "upgrading past the fix comments and closes it", r.stderr)  # fmt: skip
 
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
         r = scan()
         reopened = mine()
         check(len(reopened) == 1 and reopened[0]["state"] == "open" and reopened[0]["number"] == issue["number"],

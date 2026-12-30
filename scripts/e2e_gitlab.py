@@ -6,7 +6,7 @@ in LIMBOWATCH_ISSUES_TOKEN (never printed). It uses a *private* project, created
     LIMBOWATCH_ISSUES_TOKEN=… uv run python scripts/e2e_gitlab.py [--url https://gitlab.com] [--project group/name]
 
 Each run closes the issues it opened, so the project is left with closed confidential issues only.
-Uses a Go module pinned to github.com/andybalholm/brotli v1.2.1 (GHSA-c9gr-gmg4-2vqv, in limbo on 2026-11-06).
+Uses the Go module and advisory in scripts/e2e_advisory.py. If that advisory has been reviewed since, pick another there.
 """
 
 from __future__ import annotations
@@ -22,8 +22,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-GO_MOD = "module example.com/e2e\n\ngo 1.22\n\nrequire github.com/andybalholm/brotli {v}\n"
-GHSA = "GHSA-c9gr-gmg4-2vqv"
+from e2e_advisory import BAD, GHSA, GO_MOD, GOOD
 
 
 class GitLab:
@@ -86,7 +85,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         proj, st = Path(tmp) / "proj", Path(tmp) / "state.json"
         proj.mkdir()
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
 
         r = scan(proj, a.url, a.project, st)
         print(r.stderr.strip())
@@ -104,13 +103,13 @@ def main() -> None:
         notes2 = len(gl("GET", f"/projects/{p['id']}/issues/{issue['iid']}/notes?per_page=100"))
         check(len(again) == 1 and notes2 == notes, "a second run changes nothing")
 
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.7"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=GOOD))
         r = scan(proj, a.url, a.project, st)
         print(r.stderr.strip())
         closed = gl("GET", f"/projects/{p['id']}/issues/{issue['iid']}")
         check(closed["state"] == "closed", "upgrading past the fix closes it", r.stderr)
 
-        (proj / "go.mod").write_text(GO_MOD.format(v="v1.2.1"))
+        (proj / "go.mod").write_text(GO_MOD.format(v=BAD))
         r = scan(proj, a.url, a.project, st)
         reopened = mine()
         check(len(reopened) == 1 and reopened[0]["state"] == "opened" and reopened[0]["iid"] == issue["iid"],

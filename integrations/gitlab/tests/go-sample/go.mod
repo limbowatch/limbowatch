@@ -2,4 +2,4 @@ module example.com/limbowatch-component-test
 
 go 1.22
 
-require github.com/andybalholm/brotli v1.2.1
+require github.com/gofiber/storage/etcd/v2 v2.3.4
