@@ -107,6 +107,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/argoproj/argo-workflows/v3","path":"github.com/argoproj/argo-workflows/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/argoproj/argo-workflows/v4","path":"github.com/argoproj/argo-workflows/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/argoproj/gitops-engine","path":"github.com/argoproj/gitops-engine"}
+{"checked_at":"2026-12-30T06:27:34Z","module":"github.com/arkeep-io/arkeep/server","path":"github.com/arkeep-io/arkeep/server"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/arnika-project/arnika","path":"github.com/arnika-project/arnika"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/arslanbekov/terraform-provider-sendgrid","path":"github.com/arslanbekov/terraform-provider-sendgrid"}
 {"checked_at":"2026-12-10T06:43:39Z","module":"github.com/auth0/go-jwt-middleware","path":"github.com/auth0/go-jwt-middleware"}
@@ -1028,6 +1029,10 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/labstack/echo/v4","path":"github.com/labstack/echo/v4"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/labstack/echo/v5","path":"github.com/labstack/echo/v5"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/landlock-lsm/go-landlock","path":"github.com/landlock-lsm/go-landlock"}
+{"checked_at":"2026-12-30T06:27:34Z","module":"github.com/lestrrat-go/httpcc","path":"github.com/lestrrat-go/httpcc"}
+{"checked_at":"2026-12-30T06:27:34Z","module":"github.com/lestrrat-go/httprc","path":"github.com/lestrrat-go/httprc"}
+{"checked_at":"2026-12-30T06:27:34Z","module":"github.com/lestrrat-go/httprc/v2","path":"github.com/lestrrat-go/httprc/v2"}
+{"checked_at":"2026-12-30T06:27:34Z","module":"github.com/lestrrat-go/httprc/v3","path":"github.com/lestrrat-go/httprc/v3"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lestrrat-go/jwx","path":"github.com/lestrrat-go/jwx"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lestrrat-go/jwx","path":"github.com/lestrrat-go/jwx/jwe"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/lestrrat-go/jwx","path":"github.com/lestrrat-go/jwx/v1"}
