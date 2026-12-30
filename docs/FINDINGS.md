@@ -4398,6 +4398,15 @@ Answered:
 - **Implication:** corrects the wrong report noted in [F-275](#f-275)'s caveats. Each feed in the run report has a new key, `behind`.
 - **Sources:** index.golang.org; `sources/releases.py`, `tracker.py`.
 
+### F-278
+- **Date:** 2026-12-30 · **Status:** confirmed (direct observation)
+- **Question:** Is GHSA-c9gr-gmg4-2vqv (`github.com/andybalholm/brotli` below 1.2.7), which the e2e scripts rely on, still in limbo?
+- **Method:** `gh api advisories/GHSA-c9gr-gmg4-2vqv`, the repo advisory, `api.osv.dev/v1/vulns/GHSA-c9gr-gmg4-2vqv`, and this repository's Dependabot alerts, at about 01:30 UTC.
+- **Result:** No. Published by the maintainers 2026-10-26T22:41:35Z, reviewed by GitHub 2026-12-29T23:27:56Z, 64 days later. OSV has it (HTTP 200). Dependabot opened alert 4 (low) on `integrations/gitlab/tests/go-sample/go.mod` at 2026-12-30T01:28:15Z.
+- **Caveats:** the scripts weren't rerun. The live feed is rebuilt daily, so it can list the advisory for up to a day after review.
+- **Implication:** `scripts/e2e_gitea.py`, `e2e_gitlab.py`, `e2e_github.py`, `check_integrations.py` and the GitLab component's `go-sample` expect this finding and need another advisory still in limbo. The alert is on that deliberately old sample, not on anything Limbowatch ships.
+- **Sources:** GitHub Advisory Database, andybalholm/brotli repository advisory, OSV.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
