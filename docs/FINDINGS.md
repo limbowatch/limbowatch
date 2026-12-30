@@ -4407,6 +4407,17 @@ Answered:
 - **Implication:** `scripts/e2e_gitea.py`, `e2e_gitlab.py`, `e2e_github.py`, `check_integrations.py` and the GitLab component's `go-sample` expect this finding and need another advisory still in limbo. The alert is on that deliberately old sample, not on anything Limbowatch ships.
 - **Sources:** GitHub Advisory Database, andybalholm/brotli repository advisory, OSV.
 
+### F-279
+- **Date:** 2026-12-30 · **Status:** confirmed (observed; one run per script)
+- **Question:** Which advisory can replace brotli's ([F-278](#f-278)) in the e2e scripts, and do they pass with it?
+- **Method:** From `limbo.watch/tracker/data.json` (generated 2026-12-29T15:11:42Z), Go modules with a single advisory in limbo, a fix, and no record in OSV's query API: 169 of 254. Scanned three at an affected and a fixed version, then ran the scripts with one.
+- **Result:**
+  - **Chosen:** `github.com/gofiber/storage/etcd/v2` v2.3.4, GHSA-84pv-h72c-jqgx (low, published 2026-12-16T13:49:42Z, fixed in v2.3.5; 404 in GitHub's reviewed database). Limbowatch reports that one finding at v2.3.4 and none at v2.3.5; OSV-Scanner reports nothing at either.
+  - `e2e_gitea.py`, `e2e_github.py` and `check_integrations.py` pass, with `uv.lock` upgraded (typer 0.31.1).
+- **Caveats:** `e2e_gitlab.py` wasn't completed: GitLab answered 401 to the token `glab config get token` returned. The two e2e runs used OSV-Scanner 2.7.1 locally, not the tested 2.8.0. This advisory will be reviewed one day too.
+- **Implication:** the scripts share the pin in `scripts/e2e_advisory.py`. `go-sample` and the private `limbowatch-e2e` repo carry the same one. The GitLab component project gets it with the next subtree push.
+- **Sources:** limbo.watch, GitHub Advisory Database, gofiber/storage repository advisory, OSV, proxy.golang.org.
+
 ## Archive
 
 (Superseded and refuted entries move here during cleanup.)
