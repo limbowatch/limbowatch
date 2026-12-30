@@ -68,7 +68,11 @@ def delta_log() -> list[dict[str, Any]]:
 
 
 def mock_world(
-    router: respx.MockRouter, *, regexp2_reviewed: bool = False, also_reviewed: list[dict[str, Any]] | None = None
+    router: respx.MockRouter,
+    *,
+    regexp2_reviewed: bool = False,
+    also_reviewed: list[dict[str, Any]] | None = None,
+    gitpython: list[dict[str, Any]] | None = None,
 ) -> None:
     reviewed = [*load("reviewed_page.json"), *(also_reviewed or [])]
     if regexp2_reviewed:
@@ -93,7 +97,9 @@ def mock_world(
 
     router.get(url__startswith=f"{GH}/repos/dlclark/regexp2/security-advisories").mock(side_effect=regexp2)
     router.get(url__startswith=f"{GH}/repos/gitpython-developers/gitpython/security-advisories").mock(
-        return_value=httpx.Response(200, json=load("repo_advisories_gitpython.json"), headers={"etag": '"g"'})
+        return_value=httpx.Response(
+            200, json=gitpython or load("repo_advisories_gitpython.json"), headers={"etag": '"g"'}
+        )
     )
     router.get(url__startswith=f"{GH}/repos/").mock(return_value=httpx.Response(404, json={"message": "Not Found"}))
     router.get("https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/deltaLog.json").mock(
@@ -578,8 +584,11 @@ async def test_daily_report_tracks_changes(tmp_path: Path, no_sleep: Any) -> Non
     seed = tmp_path / "seed.txt"
     seed.write_text("dlclark/regexp2\ngitpython-developers/gitpython\n")
     store = Store()
+    # The report's "last 90 days" table is relative to today: a month old, whatever day the test runs
+    month_ago = (datetime.now(UTC) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    gitpython = [{**a, "published_at": month_ago} for a in load("repo_advisories_gitpython.json")]
     with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
-        mock_world(router)
+        mock_world(router, gitpython=gitpython)
         await run_once(store, seed, no_sleep)
     first = report.build(store, datetime.now(UTC))
     assert "first report" in first.markdown
@@ -588,7 +597,7 @@ async def test_daily_report_tracks_changes(tmp_path: Path, no_sleep: Any) -> Non
     report.commit(store, first)
 
     with respx.mock(assert_all_mocked=True, assert_all_called=False) as router:
-        mock_world(router, regexp2_reviewed=True)
+        mock_world(router, regexp2_reviewed=True, gitpython=gitpython)
         await run_once(store, seed, no_sleep)
     second = report.build(store, datetime.now(UTC))
     assert (
