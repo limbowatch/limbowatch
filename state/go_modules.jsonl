@@ -7,6 +7,7 @@
 {"checked_at":"2026-11-19T16:11:12Z","module":"chainguard.dev/sdk","path":"chainguard.dev/sdk"}
 {"checked_at":"2026-11-09T16:52:05Z","module":null,"path":"changedetection.io"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"charm.land/bubbletea/v2","path":"charm.land/bubbletea/v2"}
+{"checked_at":"2026-12-31T06:26:21Z","module":"charm.land/glamour/v2","path":"charm.land/glamour/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"charm.land/wish/v2","path":"charm.land/wish/v2"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"code.gitea.io/gitea","path":"code.gitea.io/gitea"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"code.vikunja.io/api","path":"code.vikunja.io/api"}
@@ -546,6 +547,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bablilayoub/openhole","path":"github.com/bablilayoub/openhole"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/babylonlabs-io/babylon","path":"github.com/babylonlabs-io/babylon"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/bank-vaults/vault-secrets-webhook","path":"github.com/bank-vaults/vault-secrets-webhook"}
+{"checked_at":"2026-12-31T06:26:21Z","module":"github.com/basecamp/kamal-proxy","path":"github.com/basecamp/kamal-proxy"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/basekick-labs/arc","path":"github.com/basekick-labs/arc"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/beego/beego","path":"github.com/beego/beego"}
 {"checked_at":"2026-11-09T22:39:40Z","module":"github.com/beevik/etree","path":"github.com/beevik/etree"}
@@ -578,6 +580,7 @@
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/chainguard-dev/kaniko","path":"github.com/chainguard-dev/kaniko"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/chainguard-dev/malcontent","path":"github.com/chainguard-dev/malcontent"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/charmbracelet/charm","path":"github.com/charmbracelet/charm"}
+{"checked_at":"2026-12-31T06:26:21Z","module":"github.com/charmbracelet/glamour","path":"github.com/charmbracelet/glamour"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/charmbracelet/soft-serve","path":"github.com/charmbracelet/soft-serve"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/charmbracelet/wish","path":"github.com/charmbracelet/wish"}
 {"checked_at":"2026-11-25T17:41:20Z","module":"github.com/charmbracelet/x/ansi","path":"github.com/charmbracelet/x/ansi"}
