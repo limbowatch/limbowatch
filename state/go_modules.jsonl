@@ -832,6 +832,7 @@
 {"checked_at":"2026-11-22T15:06:10Z","module":"github.com/go-openapi/runtime","path":"github.com/go-openapi/runtime"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/spec","path":"github.com/go-openapi/spec"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/swag/jsonutils","path":"github.com/go-openapi/swag/jsonutils"}
+{"checked_at":"2027-01-01T06:28:28Z","module":"github.com/go-openapi/swag/loading","path":"github.com/go-openapi/swag/loading"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/swag/yamlutils","path":"github.com/go-openapi/swag/yamlutils"}
 {"checked_at":"2026-11-09T16:52:05Z","module":"github.com/go-openapi/validate","path":"github.com/go-openapi/validate"}
 {"checked_at":"2026-11-10T01:23:11Z","module":"github.com/go-ozzo/ozzo-routing","path":"github.com/go-ozzo/ozzo-routing"}
