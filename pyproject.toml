@@ -23,7 +23,7 @@ dev = [
     "import-linter>=2.18",
     "pyyaml>=6.0.5",
     "pytest-cov>=6",
-    "types-pyyaml>=6.0.12.20261223",
+    "types-pyyaml>=6.0.12.20261230",
 ]
 
 [tool.ruff]
